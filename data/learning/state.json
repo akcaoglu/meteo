@@ -1,0 +1,3871 @@
+{
+  "schema": 1,
+  "algorithm": "adaptive-ensemble-v1",
+  "evaluated_at": "2026-12-13T20:48:14.808970+03:00",
+  "cells": {
+    "cankaya|1|tmin|DWD ICON|ECMWF IFS": {
+      "target": "cankaya",
+      "lead": 1,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|1|tmin|DWD ICON|NOAA GFS": {
+      "target": "cankaya",
+      "lead": 1,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|1|tmin|ECMWF IFS|NOAA GFS": {
+      "target": "cankaya",
+      "lead": 1,
+      "field": "tmin",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|1|tmin|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "cankaya",
+      "lead": 1,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|1|tmax|DWD ICON|ECMWF IFS": {
+      "target": "cankaya",
+      "lead": 1,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|1|tmax|DWD ICON|NOAA GFS": {
+      "target": "cankaya",
+      "lead": 1,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|1|tmax|ECMWF IFS|NOAA GFS": {
+      "target": "cankaya",
+      "lead": 1,
+      "field": "tmax",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|1|tmax|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "cankaya",
+      "lead": 1,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|2|tmin|DWD ICON|ECMWF IFS": {
+      "target": "cankaya",
+      "lead": 2,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|2|tmin|DWD ICON|NOAA GFS": {
+      "target": "cankaya",
+      "lead": 2,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|2|tmin|ECMWF IFS|NOAA GFS": {
+      "target": "cankaya",
+      "lead": 2,
+      "field": "tmin",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|2|tmin|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "cankaya",
+      "lead": 2,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|2|tmax|DWD ICON|ECMWF IFS": {
+      "target": "cankaya",
+      "lead": 2,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|2|tmax|DWD ICON|NOAA GFS": {
+      "target": "cankaya",
+      "lead": 2,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|2|tmax|ECMWF IFS|NOAA GFS": {
+      "target": "cankaya",
+      "lead": 2,
+      "field": "tmax",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|2|tmax|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "cankaya",
+      "lead": 2,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|3|tmin|DWD ICON|ECMWF IFS": {
+      "target": "cankaya",
+      "lead": 3,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|3|tmin|DWD ICON|NOAA GFS": {
+      "target": "cankaya",
+      "lead": 3,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|3|tmin|ECMWF IFS|NOAA GFS": {
+      "target": "cankaya",
+      "lead": 3,
+      "field": "tmin",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|3|tmin|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "cankaya",
+      "lead": 3,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|3|tmax|DWD ICON|ECMWF IFS": {
+      "target": "cankaya",
+      "lead": 3,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|3|tmax|DWD ICON|NOAA GFS": {
+      "target": "cankaya",
+      "lead": 3,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|3|tmax|ECMWF IFS|NOAA GFS": {
+      "target": "cankaya",
+      "lead": 3,
+      "field": "tmax",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|3|tmax|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "cankaya",
+      "lead": 3,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|4|tmin|DWD ICON|ECMWF IFS": {
+      "target": "cankaya",
+      "lead": 4,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|4|tmin|DWD ICON|NOAA GFS": {
+      "target": "cankaya",
+      "lead": 4,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|4|tmin|ECMWF IFS|NOAA GFS": {
+      "target": "cankaya",
+      "lead": 4,
+      "field": "tmin",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|4|tmin|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "cankaya",
+      "lead": 4,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|4|tmax|DWD ICON|ECMWF IFS": {
+      "target": "cankaya",
+      "lead": 4,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|4|tmax|DWD ICON|NOAA GFS": {
+      "target": "cankaya",
+      "lead": 4,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|4|tmax|ECMWF IFS|NOAA GFS": {
+      "target": "cankaya",
+      "lead": 4,
+      "field": "tmax",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|4|tmax|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "cankaya",
+      "lead": 4,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|5|tmin|DWD ICON|ECMWF IFS": {
+      "target": "cankaya",
+      "lead": 5,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|5|tmin|DWD ICON|NOAA GFS": {
+      "target": "cankaya",
+      "lead": 5,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|5|tmin|ECMWF IFS|NOAA GFS": {
+      "target": "cankaya",
+      "lead": 5,
+      "field": "tmin",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|5|tmin|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "cankaya",
+      "lead": 5,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|5|tmax|DWD ICON|ECMWF IFS": {
+      "target": "cankaya",
+      "lead": 5,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|5|tmax|DWD ICON|NOAA GFS": {
+      "target": "cankaya",
+      "lead": 5,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|5|tmax|ECMWF IFS|NOAA GFS": {
+      "target": "cankaya",
+      "lead": 5,
+      "field": "tmax",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|5|tmax|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "cankaya",
+      "lead": 5,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|6|tmin|DWD ICON|ECMWF IFS": {
+      "target": "cankaya",
+      "lead": 6,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|6|tmin|DWD ICON|NOAA GFS": {
+      "target": "cankaya",
+      "lead": 6,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|6|tmin|ECMWF IFS|NOAA GFS": {
+      "target": "cankaya",
+      "lead": 6,
+      "field": "tmin",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|6|tmin|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "cankaya",
+      "lead": 6,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|6|tmax|DWD ICON|ECMWF IFS": {
+      "target": "cankaya",
+      "lead": 6,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|6|tmax|DWD ICON|NOAA GFS": {
+      "target": "cankaya",
+      "lead": 6,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|6|tmax|ECMWF IFS|NOAA GFS": {
+      "target": "cankaya",
+      "lead": 6,
+      "field": "tmax",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|6|tmax|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "cankaya",
+      "lead": 6,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|7|tmin|DWD ICON|ECMWF IFS": {
+      "target": "cankaya",
+      "lead": 7,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|7|tmin|DWD ICON|NOAA GFS": {
+      "target": "cankaya",
+      "lead": 7,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|7|tmin|ECMWF IFS|NOAA GFS": {
+      "target": "cankaya",
+      "lead": 7,
+      "field": "tmin",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|7|tmin|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "cankaya",
+      "lead": 7,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|7|tmax|DWD ICON|ECMWF IFS": {
+      "target": "cankaya",
+      "lead": 7,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|7|tmax|DWD ICON|NOAA GFS": {
+      "target": "cankaya",
+      "lead": 7,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|7|tmax|ECMWF IFS|NOAA GFS": {
+      "target": "cankaya",
+      "lead": 7,
+      "field": "tmax",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "cankaya|7|tmax|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "cankaya",
+      "lead": 7,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|1|tmin|DWD ICON|ECMWF IFS": {
+      "target": "17130",
+      "lead": 1,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|1|tmin|DWD ICON|NOAA GFS": {
+      "target": "17130",
+      "lead": 1,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|1|tmin|ECMWF IFS|NOAA GFS": {
+      "target": "17130",
+      "lead": 1,
+      "field": "tmin",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|1|tmin|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "17130",
+      "lead": 1,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|1|tmax|DWD ICON|ECMWF IFS": {
+      "target": "17130",
+      "lead": 1,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|1|tmax|DWD ICON|NOAA GFS": {
+      "target": "17130",
+      "lead": 1,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|1|tmax|ECMWF IFS|NOAA GFS": {
+      "target": "17130",
+      "lead": 1,
+      "field": "tmax",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|1|tmax|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "17130",
+      "lead": 1,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|2|tmin|DWD ICON|ECMWF IFS": {
+      "target": "17130",
+      "lead": 2,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|2|tmin|DWD ICON|NOAA GFS": {
+      "target": "17130",
+      "lead": 2,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|2|tmin|ECMWF IFS|NOAA GFS": {
+      "target": "17130",
+      "lead": 2,
+      "field": "tmin",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|2|tmin|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "17130",
+      "lead": 2,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|2|tmax|DWD ICON|ECMWF IFS": {
+      "target": "17130",
+      "lead": 2,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|2|tmax|DWD ICON|NOAA GFS": {
+      "target": "17130",
+      "lead": 2,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|2|tmax|ECMWF IFS|NOAA GFS": {
+      "target": "17130",
+      "lead": 2,
+      "field": "tmax",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|2|tmax|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "17130",
+      "lead": 2,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|3|tmin|DWD ICON|ECMWF IFS": {
+      "target": "17130",
+      "lead": 3,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|3|tmin|DWD ICON|NOAA GFS": {
+      "target": "17130",
+      "lead": 3,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|3|tmin|ECMWF IFS|NOAA GFS": {
+      "target": "17130",
+      "lead": 3,
+      "field": "tmin",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|3|tmin|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "17130",
+      "lead": 3,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|3|tmax|DWD ICON|ECMWF IFS": {
+      "target": "17130",
+      "lead": 3,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|3|tmax|DWD ICON|NOAA GFS": {
+      "target": "17130",
+      "lead": 3,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|3|tmax|ECMWF IFS|NOAA GFS": {
+      "target": "17130",
+      "lead": 3,
+      "field": "tmax",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|3|tmax|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "17130",
+      "lead": 3,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|4|tmin|DWD ICON|ECMWF IFS": {
+      "target": "17130",
+      "lead": 4,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|4|tmin|DWD ICON|NOAA GFS": {
+      "target": "17130",
+      "lead": 4,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|4|tmin|ECMWF IFS|NOAA GFS": {
+      "target": "17130",
+      "lead": 4,
+      "field": "tmin",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|4|tmin|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "17130",
+      "lead": 4,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|4|tmax|DWD ICON|ECMWF IFS": {
+      "target": "17130",
+      "lead": 4,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|4|tmax|DWD ICON|NOAA GFS": {
+      "target": "17130",
+      "lead": 4,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|4|tmax|ECMWF IFS|NOAA GFS": {
+      "target": "17130",
+      "lead": 4,
+      "field": "tmax",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|4|tmax|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "17130",
+      "lead": 4,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|5|tmin|DWD ICON|ECMWF IFS": {
+      "target": "17130",
+      "lead": 5,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|5|tmin|DWD ICON|NOAA GFS": {
+      "target": "17130",
+      "lead": 5,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|5|tmin|ECMWF IFS|NOAA GFS": {
+      "target": "17130",
+      "lead": 5,
+      "field": "tmin",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|5|tmin|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "17130",
+      "lead": 5,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|5|tmax|DWD ICON|ECMWF IFS": {
+      "target": "17130",
+      "lead": 5,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|5|tmax|DWD ICON|NOAA GFS": {
+      "target": "17130",
+      "lead": 5,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|5|tmax|ECMWF IFS|NOAA GFS": {
+      "target": "17130",
+      "lead": 5,
+      "field": "tmax",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|5|tmax|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "17130",
+      "lead": 5,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|6|tmin|DWD ICON|ECMWF IFS": {
+      "target": "17130",
+      "lead": 6,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|6|tmin|DWD ICON|NOAA GFS": {
+      "target": "17130",
+      "lead": 6,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|6|tmin|ECMWF IFS|NOAA GFS": {
+      "target": "17130",
+      "lead": 6,
+      "field": "tmin",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|6|tmin|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "17130",
+      "lead": 6,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|6|tmax|DWD ICON|ECMWF IFS": {
+      "target": "17130",
+      "lead": 6,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|6|tmax|DWD ICON|NOAA GFS": {
+      "target": "17130",
+      "lead": 6,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|6|tmax|ECMWF IFS|NOAA GFS": {
+      "target": "17130",
+      "lead": 6,
+      "field": "tmax",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|6|tmax|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "17130",
+      "lead": 6,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|7|tmin|DWD ICON|ECMWF IFS": {
+      "target": "17130",
+      "lead": 7,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|7|tmin|DWD ICON|NOAA GFS": {
+      "target": "17130",
+      "lead": 7,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|7|tmin|ECMWF IFS|NOAA GFS": {
+      "target": "17130",
+      "lead": 7,
+      "field": "tmin",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|7|tmin|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "17130",
+      "lead": 7,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|7|tmax|DWD ICON|ECMWF IFS": {
+      "target": "17130",
+      "lead": 7,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|7|tmax|DWD ICON|NOAA GFS": {
+      "target": "17130",
+      "lead": 7,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|7|tmax|ECMWF IFS|NOAA GFS": {
+      "target": "17130",
+      "lead": 7,
+      "field": "tmax",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "17130|7|tmax|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "17130",
+      "lead": 7,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|1|tmin|DWD ICON|ECMWF IFS": {
+      "target": "LTAD",
+      "lead": 1,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|1|tmin|DWD ICON|NOAA GFS": {
+      "target": "LTAD",
+      "lead": 1,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|1|tmin|ECMWF IFS|NOAA GFS": {
+      "target": "LTAD",
+      "lead": 1,
+      "field": "tmin",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|1|tmin|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "LTAD",
+      "lead": 1,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|1|tmax|DWD ICON|ECMWF IFS": {
+      "target": "LTAD",
+      "lead": 1,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|1|tmax|DWD ICON|NOAA GFS": {
+      "target": "LTAD",
+      "lead": 1,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|1|tmax|ECMWF IFS|NOAA GFS": {
+      "target": "LTAD",
+      "lead": 1,
+      "field": "tmax",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|1|tmax|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "LTAD",
+      "lead": 1,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|2|tmin|DWD ICON|ECMWF IFS": {
+      "target": "LTAD",
+      "lead": 2,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|2|tmin|DWD ICON|NOAA GFS": {
+      "target": "LTAD",
+      "lead": 2,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|2|tmin|ECMWF IFS|NOAA GFS": {
+      "target": "LTAD",
+      "lead": 2,
+      "field": "tmin",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|2|tmin|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "LTAD",
+      "lead": 2,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|2|tmax|DWD ICON|ECMWF IFS": {
+      "target": "LTAD",
+      "lead": 2,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|2|tmax|DWD ICON|NOAA GFS": {
+      "target": "LTAD",
+      "lead": 2,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|2|tmax|ECMWF IFS|NOAA GFS": {
+      "target": "LTAD",
+      "lead": 2,
+      "field": "tmax",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|2|tmax|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "LTAD",
+      "lead": 2,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|3|tmin|DWD ICON|ECMWF IFS": {
+      "target": "LTAD",
+      "lead": 3,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|3|tmin|DWD ICON|NOAA GFS": {
+      "target": "LTAD",
+      "lead": 3,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|3|tmin|ECMWF IFS|NOAA GFS": {
+      "target": "LTAD",
+      "lead": 3,
+      "field": "tmin",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|3|tmin|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "LTAD",
+      "lead": 3,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|3|tmax|DWD ICON|ECMWF IFS": {
+      "target": "LTAD",
+      "lead": 3,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|3|tmax|DWD ICON|NOAA GFS": {
+      "target": "LTAD",
+      "lead": 3,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|3|tmax|ECMWF IFS|NOAA GFS": {
+      "target": "LTAD",
+      "lead": 3,
+      "field": "tmax",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|3|tmax|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "LTAD",
+      "lead": 3,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|4|tmin|DWD ICON|ECMWF IFS": {
+      "target": "LTAD",
+      "lead": 4,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|4|tmin|DWD ICON|NOAA GFS": {
+      "target": "LTAD",
+      "lead": 4,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|4|tmin|ECMWF IFS|NOAA GFS": {
+      "target": "LTAD",
+      "lead": 4,
+      "field": "tmin",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|4|tmin|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "LTAD",
+      "lead": 4,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|4|tmax|DWD ICON|ECMWF IFS": {
+      "target": "LTAD",
+      "lead": 4,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|4|tmax|DWD ICON|NOAA GFS": {
+      "target": "LTAD",
+      "lead": 4,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|4|tmax|ECMWF IFS|NOAA GFS": {
+      "target": "LTAD",
+      "lead": 4,
+      "field": "tmax",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|4|tmax|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "LTAD",
+      "lead": 4,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|5|tmin|DWD ICON|ECMWF IFS": {
+      "target": "LTAD",
+      "lead": 5,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|5|tmin|DWD ICON|NOAA GFS": {
+      "target": "LTAD",
+      "lead": 5,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|5|tmin|ECMWF IFS|NOAA GFS": {
+      "target": "LTAD",
+      "lead": 5,
+      "field": "tmin",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|5|tmin|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "LTAD",
+      "lead": 5,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|5|tmax|DWD ICON|ECMWF IFS": {
+      "target": "LTAD",
+      "lead": 5,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|5|tmax|DWD ICON|NOAA GFS": {
+      "target": "LTAD",
+      "lead": 5,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|5|tmax|ECMWF IFS|NOAA GFS": {
+      "target": "LTAD",
+      "lead": 5,
+      "field": "tmax",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|5|tmax|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "LTAD",
+      "lead": 5,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|6|tmin|DWD ICON|ECMWF IFS": {
+      "target": "LTAD",
+      "lead": 6,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|6|tmin|DWD ICON|NOAA GFS": {
+      "target": "LTAD",
+      "lead": 6,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|6|tmin|ECMWF IFS|NOAA GFS": {
+      "target": "LTAD",
+      "lead": 6,
+      "field": "tmin",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|6|tmin|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "LTAD",
+      "lead": 6,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|6|tmax|DWD ICON|ECMWF IFS": {
+      "target": "LTAD",
+      "lead": 6,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|6|tmax|DWD ICON|NOAA GFS": {
+      "target": "LTAD",
+      "lead": 6,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|6|tmax|ECMWF IFS|NOAA GFS": {
+      "target": "LTAD",
+      "lead": 6,
+      "field": "tmax",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|6|tmax|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "LTAD",
+      "lead": 6,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|7|tmin|DWD ICON|ECMWF IFS": {
+      "target": "LTAD",
+      "lead": 7,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|7|tmin|DWD ICON|NOAA GFS": {
+      "target": "LTAD",
+      "lead": 7,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|7|tmin|ECMWF IFS|NOAA GFS": {
+      "target": "LTAD",
+      "lead": 7,
+      "field": "tmin",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|7|tmin|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "LTAD",
+      "lead": 7,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|7|tmax|DWD ICON|ECMWF IFS": {
+      "target": "LTAD",
+      "lead": 7,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|7|tmax|DWD ICON|NOAA GFS": {
+      "target": "LTAD",
+      "lead": 7,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|7|tmax|ECMWF IFS|NOAA GFS": {
+      "target": "LTAD",
+      "lead": 7,
+      "field": "tmax",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAD|7|tmax|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "LTAD",
+      "lead": 7,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|1|tmin|DWD ICON|ECMWF IFS": {
+      "target": "LTAC",
+      "lead": 1,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|1|tmin|DWD ICON|NOAA GFS": {
+      "target": "LTAC",
+      "lead": 1,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|1|tmin|ECMWF IFS|NOAA GFS": {
+      "target": "LTAC",
+      "lead": 1,
+      "field": "tmin",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|1|tmin|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "LTAC",
+      "lead": 1,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|1|tmax|DWD ICON|ECMWF IFS": {
+      "target": "LTAC",
+      "lead": 1,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|1|tmax|DWD ICON|NOAA GFS": {
+      "target": "LTAC",
+      "lead": 1,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|1|tmax|ECMWF IFS|NOAA GFS": {
+      "target": "LTAC",
+      "lead": 1,
+      "field": "tmax",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|1|tmax|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "LTAC",
+      "lead": 1,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|2|tmin|DWD ICON|ECMWF IFS": {
+      "target": "LTAC",
+      "lead": 2,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|2|tmin|DWD ICON|NOAA GFS": {
+      "target": "LTAC",
+      "lead": 2,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|2|tmin|ECMWF IFS|NOAA GFS": {
+      "target": "LTAC",
+      "lead": 2,
+      "field": "tmin",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|2|tmin|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "LTAC",
+      "lead": 2,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|2|tmax|DWD ICON|ECMWF IFS": {
+      "target": "LTAC",
+      "lead": 2,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|2|tmax|DWD ICON|NOAA GFS": {
+      "target": "LTAC",
+      "lead": 2,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|2|tmax|ECMWF IFS|NOAA GFS": {
+      "target": "LTAC",
+      "lead": 2,
+      "field": "tmax",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|2|tmax|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "LTAC",
+      "lead": 2,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|3|tmin|DWD ICON|ECMWF IFS": {
+      "target": "LTAC",
+      "lead": 3,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|3|tmin|DWD ICON|NOAA GFS": {
+      "target": "LTAC",
+      "lead": 3,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|3|tmin|ECMWF IFS|NOAA GFS": {
+      "target": "LTAC",
+      "lead": 3,
+      "field": "tmin",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|3|tmin|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "LTAC",
+      "lead": 3,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|3|tmax|DWD ICON|ECMWF IFS": {
+      "target": "LTAC",
+      "lead": 3,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|3|tmax|DWD ICON|NOAA GFS": {
+      "target": "LTAC",
+      "lead": 3,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|3|tmax|ECMWF IFS|NOAA GFS": {
+      "target": "LTAC",
+      "lead": 3,
+      "field": "tmax",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|3|tmax|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "LTAC",
+      "lead": 3,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|4|tmin|DWD ICON|ECMWF IFS": {
+      "target": "LTAC",
+      "lead": 4,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|4|tmin|DWD ICON|NOAA GFS": {
+      "target": "LTAC",
+      "lead": 4,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|4|tmin|ECMWF IFS|NOAA GFS": {
+      "target": "LTAC",
+      "lead": 4,
+      "field": "tmin",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|4|tmin|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "LTAC",
+      "lead": 4,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|4|tmax|DWD ICON|ECMWF IFS": {
+      "target": "LTAC",
+      "lead": 4,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|4|tmax|DWD ICON|NOAA GFS": {
+      "target": "LTAC",
+      "lead": 4,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|4|tmax|ECMWF IFS|NOAA GFS": {
+      "target": "LTAC",
+      "lead": 4,
+      "field": "tmax",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|4|tmax|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "LTAC",
+      "lead": 4,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|5|tmin|DWD ICON|ECMWF IFS": {
+      "target": "LTAC",
+      "lead": 5,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|5|tmin|DWD ICON|NOAA GFS": {
+      "target": "LTAC",
+      "lead": 5,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|5|tmin|ECMWF IFS|NOAA GFS": {
+      "target": "LTAC",
+      "lead": 5,
+      "field": "tmin",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|5|tmin|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "LTAC",
+      "lead": 5,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|5|tmax|DWD ICON|ECMWF IFS": {
+      "target": "LTAC",
+      "lead": 5,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|5|tmax|DWD ICON|NOAA GFS": {
+      "target": "LTAC",
+      "lead": 5,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|5|tmax|ECMWF IFS|NOAA GFS": {
+      "target": "LTAC",
+      "lead": 5,
+      "field": "tmax",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|5|tmax|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "LTAC",
+      "lead": 5,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|6|tmin|DWD ICON|ECMWF IFS": {
+      "target": "LTAC",
+      "lead": 6,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|6|tmin|DWD ICON|NOAA GFS": {
+      "target": "LTAC",
+      "lead": 6,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|6|tmin|ECMWF IFS|NOAA GFS": {
+      "target": "LTAC",
+      "lead": 6,
+      "field": "tmin",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|6|tmin|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "LTAC",
+      "lead": 6,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|6|tmax|DWD ICON|ECMWF IFS": {
+      "target": "LTAC",
+      "lead": 6,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|6|tmax|DWD ICON|NOAA GFS": {
+      "target": "LTAC",
+      "lead": 6,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|6|tmax|ECMWF IFS|NOAA GFS": {
+      "target": "LTAC",
+      "lead": 6,
+      "field": "tmax",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|6|tmax|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "LTAC",
+      "lead": 6,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|7|tmin|DWD ICON|ECMWF IFS": {
+      "target": "LTAC",
+      "lead": 7,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|7|tmin|DWD ICON|NOAA GFS": {
+      "target": "LTAC",
+      "lead": 7,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|7|tmin|ECMWF IFS|NOAA GFS": {
+      "target": "LTAC",
+      "lead": 7,
+      "field": "tmin",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|7|tmin|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "LTAC",
+      "lead": 7,
+      "field": "tmin",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|7|tmax|DWD ICON|ECMWF IFS": {
+      "target": "LTAC",
+      "lead": 7,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|7|tmax|DWD ICON|NOAA GFS": {
+      "target": "LTAC",
+      "lead": 7,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|7|tmax|ECMWF IFS|NOAA GFS": {
+      "target": "LTAC",
+      "lead": 7,
+      "field": "tmax",
+      "models": [
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    },
+    "LTAC|7|tmax|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "target": "LTAC",
+      "lead": 7,
+      "field": "tmax",
+      "models": [
+        "DWD ICON",
+        "ECMWF IFS",
+        "NOAA GFS"
+      ],
+      "train_n": 0,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null,
+      "recent_baseline_mae": null,
+      "recent_candidate_mae": null,
+      "status": "collecting",
+      "params": null
+    }
+  }
+}

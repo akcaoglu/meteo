@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-13T19:43:54.153725+03:00",
+  "checked_at": "2026-12-13T20:48:14.756302+03:00",
   "sources": [
     {
       "source": "IEM LTAC",
@@ -17,8 +17,10 @@
     },
     {
       "source": "IEM LTAD",
-      "status": "failed",
-      "error_type": "HTTPError"
+      "status": "empty",
+      "days": 0,
+      "qc_days": 0,
+      "new_or_improved": 0
     },
     {
       "source": "AWC LTAD",
@@ -26,8 +28,18 @@
       "error_type": "JSONDecodeError"
     },
     {
+      "source": "Ankara Bölge / Meteostat",
+      "status": "failed",
+      "error_type": "ValueError"
+    },
+    {
       "source": "ECMWF IFS cankaya",
       "status": "retained"
+    },
+    {
+      "source": "ECMWF IFS 17130",
+      "status": "available",
+      "days": 7
     },
     {
       "source": "ECMWF IFS LTAC",
@@ -42,6 +54,11 @@
       "status": "retained"
     },
     {
+      "source": "NOAA GFS 17130",
+      "status": "available",
+      "days": 7
+    },
+    {
       "source": "NOAA GFS LTAC",
       "status": "retained"
     },
@@ -52,6 +69,11 @@
     {
       "source": "DWD ICON cankaya",
       "status": "retained"
+    },
+    {
+      "source": "DWD ICON 17130",
+      "status": "available",
+      "days": 6
     },
     {
       "source": "DWD ICON LTAC",
