@@ -1,3 +1,5 @@
 # METEO arayüzü
 
 Güncel hava → yedi günlük tahmin → gerçek ölçümlere göre başarı → veri laboratuvarı → arşiv. Ana ekran kısa, teknik ayrıntılar açılır bölümlerde. Grafiklerde sayısal veri tablosu, ayrı renkler ve çizgi biçimleri, eksik veride boşluk; mobilde tek sütuna akış. Kaynaklar: [WCAG 2.2](https://www.w3.org/TR/WCAG22/), [USWDS tasarım ilkeleri](https://designsystem.digital.gov/design-principles/), [Material responsive layout](https://m1.material.io/layout/responsive-ui.html), [Government Analysis Function grafik renkleri](https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-colours-in-charts/). Otomatik Chromium kontrolleri dört ekran genişliğini sınar; tam erişilebilirlik sertifikası değildir.
+
+1.0: Lacivert, kış mavisi, gün doğumu kehribarı ve mor-gri; yeşil/turkuaz kullanılmaz. Veri olmayan başarı tabloları gizlenir, ancak gerçek ölçümler biriktikçe otomatik açılır. Don riski ikonu kar yağışı anlamına gelmez. Atmosfer görseli stilize dekoratif çizimdir.
