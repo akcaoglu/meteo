@@ -8,7 +8,7 @@
 <title>METEO | Ankara hava tahmini</title>
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="stylesheet" href="style.css?v=5">
-<script src="app.js?v=6" defer></script>
+<script src="app.js?v=7" defer></script>
 </head>
 <body>
 <a class="skip" href="#forecast">İçeriğe geç</a>
@@ -29,12 +29,14 @@
 <div id="cards" class="forecast-grid" role="group" aria-label="Gün seçimi"></div>
 <div id="featured" class="featured" aria-live="polite"></div>
 <div class="panel graph-panel"><div class="panel-head"><div><h3>Sıcaklık değişimi</h3><p class="muted">Günlere göre beklenen sıcaklıklar (°C)</p></div><div class="legend"><span><i class="cold-dot"></i> En düşük</span><span><i class="warm-dot"></i> En yüksek</span></div></div><div id="temperature-chart"></div><p class="muted chart-note">Aralıklar tahminin alt ve üst sınırlarını gösterir; eksik değerler çizilmez.</p></div>
+<details class="subdetails"><summary>Sayısal modeller ve gözlem ağı</summary><div id="reference-data"></div></details>
 <details class="subdetails"><summary>Rapor ve kaynaklar</summary><div id="report-detail"></div></details>
 </section>
 <section id="performance">
 <div class="section-title"><div><p class="eyebrow">ÖLÇÜMLERLE KARŞILAŞTIRMA</p><h2>Tahmin başarısı</h2><p class="muted">Geçmiş tahminleri gerçekleşen ölçümlerle karşılaştırıyoruz.</p></div><label class="filter">Dönem <select id="period"><option value="all">Tüm dönem</option><option value="30">Son 30 gün</option><option value="90">Son 90 gün</option></select></label></div>
 <div id="performance-state" class="performance-state"></div><div id="kpis" class="kpi-grid"></div>
 <div class="panel graph-panel"><div class="panel-head"><div><h3>Sıcaklık tahminindeki ortalama hata</h3><p class="muted">Kaç gün önceden yapılan tahmin, ortalama kaç derece saptı?</p></div><div class="legend"><span><i class="cold-dot"></i> En düşük</span><span><i class="warm-dot"></i> En yüksek</span></div></div><div id="error-chart"></div></div>
+<details class="subdetails"><summary>Havalimanı ölçümleriyle ayrı model karşılaştırması</summary><div id="reference-scores"></div></details>
 <details class="subdetails"><summary>Ayrıntılı başarı istatistikleri</summary><div class="table-scroll"><table id="scores"><caption>Sıcaklık ve olay tahminleri</caption><thead><tr><th>Kaç gün önce</th><th>Beklenen / ölçülen</th><th>Min. MAE / n</th><th>Maks. MAE / n</th><th>Min. bias</th><th>Maks. RMSE</th><th>Yağış Brier / n</th><th>Don Brier / n</th></tr></thead><tbody></tbody></table></div><div id="extra"></div></details>
 <details class="subdetails"><summary>Geçmiş bir günün tahminleri</summary><label class="filter">Gün <select id="target-date"></select></label><div id="history"></div></details>
 <details class="subdetails"><summary>Tahmin yöntemini nasıl iyileştiriyoruz?</summary><div id="calibration"></div></details>

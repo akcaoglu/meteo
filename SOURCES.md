@@ -21,3 +21,10 @@ Ankara yakın çevresinin yanı sıra Kırıkkale, Bolu ve Eskişehir yönlerind
 - [Open-Meteo](https://open-meteo.com/): erişilebilir koordinat bazlı model verileri ve model bilgileri.
 
 Her raporda gerçekten kullanılan ürünlerin bağlantıları, model koşum/geçerlilik zamanları (mevcutsa) ve erişim zamanları belirtilir. Veri kaynaklarının yeniden kullanım şartları gözetilir; kamuya açık erişim, yeniden dağıtım izni olarak yorumlanmaz. İzin doğrulanmadıkça ham veri veya üçüncü taraf grafiklerinin kopyaları yerine kaynak bağlantısı ve özgün analiz yayımlanır.
+
+## Otomatik açık veri toplama
+
+- [Iowa Environmental Mesonet – Türkiye METAR arşivi](https://mesonet.agron.iastate.edu/request/download.phtml?network=TR__ASOS) ([kullanım koşulları](https://mesonet.agron.iastate.edu/disclaimer.php)): LTAC ve LTAD gerçek ölçüm arşivi, kamu malı olarak belirtilen IEM ürünleri. Kaynakta sınırlı kalite kontrolü vardır; yerel gün kapsamı ayrıca sınanır.
+- [Open-Meteo](https://open-meteo.com/) ([CC BY 4.0](https://open-meteo.com/en/license)): ECMWF IFS, NOAA GFS ve DWD ICON; ayrı model anlık erişim kayıtları. Model çıktıları gözlem değildir. Ücretsiz amatör, ticari olmayan kullanım.
+- [Geçmiş model koşumları](https://open-meteo.com/en/docs/single-runs-api) ve [önceki gün tahminleri](https://open-meteo.com/en/docs/previous-runs-api): geriye dönük bağımsız araştırma adayı; fiili erişim teyit edilmeden kullanılmaz.
+- [NOAA GHCNh](https://www.ncei.noaa.gov/access/search/datasets/global-historical-climatology-network-hourly/) ve [MADIS](https://madis-data.ncep.noaa.gov/): ilave gözlem ve kalite kontrolü araştırma kaynakları; otomatik alım henüz kurulmadı.
