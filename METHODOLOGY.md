@@ -53,3 +53,7 @@ ECMWF IFS, GFS ve ICON için Çankaya genel konumunda ve her iki havalimanında 
 ## Otomatik günlük yayın (0.9)
 
 GitHub Actions 06.17 TSİ hedefiyle veri alır, erişilebilen aynı gün model değerlerinin medyanından günlük tahmin üretir ve doğrulama hesaplarını çalıştırır. 07.17 ve 12.17 yedek çalışmaları yeni günün tahmini yoksa yeniden dener; özgün tahmini değiştirmez. Tek modelde model aralığı verilmez. Olasılık ve gözlem uydurulmaz; otomatik tahminde yerel ölçüm yoksa açıkça belirtilir. Model doğrulaması ve Çankaya doğrulaması ayrı kalır. Pages, tamamlanan veri akışından güncel ana dalı yayımlar. Ayrı günlük araştırma yalnız yerel ölçüm ve ek değerlendirme sağlayabilir; özgün tahminin yerine geçmez. PVE kullanılmaz.
+
+## Güncel gerçek gözlem paneli
+
+Yalnız ölçüm zamanı doğrulanmış, 90 dakikayı aşmamış gerçek istasyon verisi. Yerel anonim ölçüm önceliklidir; yoksa Etimesgut veya Esenboğa METAR ölçümü konumu belirtilerek gösterilir. Havalimanı ölçümü Çankaya ölçümü olarak sunulmaz. Tahmin verisi bu panele girmez. GitHub zamanlaması kesin değildir; eskimiş veri tarayıcıda reddedilir.
