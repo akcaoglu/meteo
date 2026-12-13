@@ -31,6 +31,6 @@ Her raporda gerçekten kullanılan ürünlerin bağlantıları, model koşum/ge�
 
 Aviation Weather Center METAR JSON API, IEM arşivine ek olarak son 96 saat için denenir. İki sağlayıcıda aynı istasyon ve zaman aynı gözlemdir; kabul edilmiş günlük kayıt değiştirilmez.
 
-## Güncel hava görünümü
+## Son gerçek ölçüm
 
-[Open-Meteo güncel koşullar API'si](https://open-meteo.com/en/docs) 15 dakikalık model verisine dayanır. Site açılışında ve görünürken 15 dakikada bir yenilenir; gerçek istasyon ölçümü veya doğrulama girdisi değildir. Sabit genel Çankaya koordinatı kullanılır, ziyaretçi konumu istenmez. Veri ve lisans: Open-Meteo, CC BY 4.0.
+[NOAA Aviation Weather Center](https://aviationweather.gov/data/api/) ve [IEM](https://mesonet.agron.iastate.edu/) METAR gözlemleri. Ölçüm konumu ve zamanı gösterilir, 90 dakikadan eski veri gizlenir. Nem çiy noktasından hesaplanır. Model verisi canlı ölçüm yerine kullanılmaz. GitHub Actions 15 dakikada bir veri almayı dener; ziyaretçi tarayıcısı yayımlanan kayıtları beş dakikada bir okur. Yerel gözlem ancak gerçek ölçüm zamanı ve yeniden kullanım uygunluğu doğrulanırsa ayrı anonim kayıt olarak eklenir.
