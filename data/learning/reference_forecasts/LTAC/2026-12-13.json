@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "target": "LTAC",
+  "issued_at": "2026-12-13T20:48:14.907589+03:00",
+  "algorithm": "adaptive-ensemble-v1",
+  "days": [
+    {
+      "lead": 1,
+      "date": "2026-12-14",
+      "tmin": -4.3,
+      "tmin_baseline": -4.3,
+      "tmin_adaptive": false,
+      "tmax": 3.0,
+      "tmax_baseline": 3.0,
+      "tmax_adaptive": false
+    },
+    {
+      "lead": 2,
+      "date": "2026-12-15",
+      "tmin": -1.9,
+      "tmin_baseline": -1.9,
+      "tmin_adaptive": false,
+      "tmax": 3.7,
+      "tmax_baseline": 3.7,
+      "tmax_adaptive": false
+    },
+    {
+      "lead": 3,
+      "date": "2026-12-16",
+      "tmin": -4.5,
+      "tmin_baseline": -4.5,
+      "tmin_adaptive": false,
+      "tmax": 3.1,
+      "tmax_baseline": 3.1,
+      "tmax_adaptive": false
+    },
+    {
+      "lead": 4,
+      "date": "2026-12-17",
+      "tmin": -6.3,
+      "tmin_baseline": -6.3,
+      "tmin_adaptive": false,
+      "tmax": 1.2,
+      "tmax_baseline": 1.2,
+      "tmax_adaptive": false
+    },
+    {
+      "lead": 5,
+      "date": "2026-12-18",
+      "tmin": -4.4,
+      "tmin_baseline": -4.4,
+      "tmin_adaptive": false,
+      "tmax": 2.9,
+      "tmax_baseline": 2.9,
+      "tmax_adaptive": false
+    },
+    {
+      "lead": 6,
+      "date": "2026-12-19",
+      "tmin": -4.6,
+      "tmin_baseline": -4.6,
+      "tmin_adaptive": false,
+      "tmax": 3.5,
+      "tmax_baseline": 3.5,
+      "tmax_adaptive": false
+    },
+    {
+      "lead": 7,
+      "date": "2026-12-20",
+      "tmin": -0.5,
+      "tmin_baseline": -0.5,
+      "tmin_adaptive": false,
+      "tmax": 5.8,
+      "tmax_baseline": 5.8,
+      "tmax_adaptive": false
+    }
+  ]
+}
