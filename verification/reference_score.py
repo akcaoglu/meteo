@@ -12,7 +12,7 @@ def evaluate(observations,models,asof):
     obs={(o["station"],o["date"]):o for o in observations if o["temp_qc"] and o["date"]<asof and datetime.fromisoformat(o["available_at"]).astimezone(TZ).date().isoformat()<=asof}
     pairs=defaultdict(dict)
     for r in models:
-        if r["point"] not in ("LTAC","LTAD"):continue
+        if r["point"] not in ("LTAC","LTAD","17130"):continue
         issued=datetime.fromisoformat(r["retrieved_at"]).astimezone(TZ).date()
         for d in r["days"]:
             if d["date"]!=(issued+timedelta(days=d["lead"])).isoformat() or d["date"]>=asof:continue
@@ -35,7 +35,7 @@ def build_reference(root,asof):
     base=root/"data"/"reference"
     obs=load(base/"observations");models=load(base/"models")
     status=base/"status.json"
-    qc={s:sum(o["station"]==s and o["temp_qc"] for o in obs) for s in ("LTAC","LTAD")}
+    qc={s:sum(o["station"]==s and o["temp_qc"] for o in obs) for s in ("LTAC","LTAD","17130")}
     latest={s:max((o["date"] for o in obs if o["station"]==s and o["temp_qc"]),default=None) for s in qc}
     current=[m for m in models if m["point"]=="cankaya" and datetime.fromisoformat(m["retrieved_at"]).astimezone(TZ).date().isoformat()==asof]
-    return {"status":json.loads(status.read_text()) if status.exists() else None,"quality_days":qc,"observations":[{"station":o["station"],"date":o["date"],"tmin":o["tmin"],"tmax":o["tmax"],"hour_bins":o["hour_bins"],"temp_qc":o["temp_qc"]} for o in obs if o["date"]<asof],"latest":latest,"current_models":current,"scores":evaluate(obs,models,asof),"observation_definition":"METAR sampled extrema; distinct airport target, not Çankaya"}
+    return {"status":json.loads(status.read_text()) if status.exists() else None,"quality_days":qc,"observations":[{"station":o["station"],"date":o["date"],"tmin":o["tmin"],"tmax":o["tmax"],"hour_bins":o["hour_bins"],"temp_qc":o["temp_qc"]} for o in obs if o["date"]<asof],"latest":latest,"current_models":current,"scores":evaluate(obs,models,asof),"observation_definition":"METAR sampled extrema; distinct reference station target, not Çankaya"}

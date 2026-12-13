@@ -189,6 +189,8 @@ def main():
     payload['reference_network']=build_reference(ROOT,asof)
     payload["generated_at"]=datetime.now(TZ).isoformat()
     payload["reviews"]={r["id"]:r for r in load("reviews")}
+    lp=ROOT/"data/learning/state.json"
+    payload["learning"]=json.loads(lp.read_text()) if lp.exists() else None
     revisions={r["id"]:r for r in load("revisions")}
     for r in payload["runs"]:
         if r["id"] in revisions and r["status"]=="deneme":

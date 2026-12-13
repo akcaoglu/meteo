@@ -34,3 +34,5 @@ Aviation Weather Center METAR JSON API, IEM arşivine ek olarak son 96 saat içi
 ## Son gerçek ölçüm
 
 [NOAA Aviation Weather Center](https://aviationweather.gov/data/api/) ve [IEM](https://mesonet.agron.iastate.edu/) METAR gözlemleri. Ölçüm konumu ve zamanı gösterilir, 90 dakikadan eski veri gizlenir. Nem çiy noktasından hesaplanır. Model verisi canlı ölçüm yerine kullanılmaz. GitHub Actions 15 dakikada bir veri almayı dener; ziyaretçi tarayıcısı yayımlanan kayıtları beş dakikada bir okur. Yerel gözlem ancak gerçek ölçüm zamanı ve yeniden kullanım uygunluğu doğrulanırsa ayrı anonim kayıt olarak eklenir.
+
+- [Ankara Bölge WMO 17130](https://meteostat.net/en/station/17130): [Meteostat ve veri sağlayıcıları](https://meteostat.net/docs/providers), [CC BY 4.0](https://meteostat.net/docs/license). Saatlik istasyon verilerinde yalnız açıkça gözlemsel kaynak etiketi kabul edilir, model dolgusu reddedilir. Veriler yerel gün için örneklenmiş uç değerlere dönüştürülür; Çankaya yerine kullanılmaz. [MGM resmi uyarıları](https://www.mgm.gov.tr/).
