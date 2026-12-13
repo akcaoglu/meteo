@@ -1,5 +1,10 @@
 # Yöntem ve yayın değişiklikleri
 
+## 0.9 — Otomatik yayın ve veri laboratuvarı
+
+- Günlük tahmin üretimi, yeniden deneme ve Pages dağıtımı GitHub Actions üzerinde çalışır.
+- Mobil öncelikli yeni site, canlı görünüm, tahmin grafiği, filtreli ölçüm/tahmin analizi, aylık hata, model ayrışması, yerel katkı ve CSV dışa aktarımı.
+
 ## 2026-12-13 — 0.8 güncel görünüm
 
 - İlk raporun akşam güncellemesi üç modelin gerçek kayıtlarından üretildi; özgün tahmin ve skor dışı statüsü korundu.

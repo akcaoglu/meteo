@@ -187,6 +187,7 @@ def main():
     payload=build(runs,obs,asof)
     from reference_score import build_reference
     payload['reference_network']=build_reference(ROOT,asof)
+    payload["generated_at"]=datetime.now(TZ).isoformat()
     payload["reviews"]={r["id"]:r for r in load("reviews")}
     revisions={r["id"]:r for r in load("revisions")}
     for r in payload["runs"]:

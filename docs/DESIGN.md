@@ -1,7 +1,3 @@
-# Arayüz ilkeleri
+# METEO arayüzü
 
-- [WCAG 2.2](https://www.w3.org/TR/WCAG22/): normal metinde 4,5:1 kontrast hedefi, görünür odak, 44 CSS piksel dokunma hedefi, ekran boyutuna uyum ve azaltılmış hareket tercihi.
-- [NN/g – Progressive disclosure](https://www.nngroup.com/articles/progressive-disclosure/): tahmin ve risk önce, teknik istatistikler sonra.
-- [Government Analysis Function – Grafikler](https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/): açık etiket, birim, sayısal değer; renk tek başına anlam taşımaz.
-
-Açık ve koyu tema sistem tercihini izleyebilir. Tahmin arşivi güncel hava durumundan ayrılır, eksik veri sıfır olarak gösterilmez. Erişilebilirlik hedefleri tam WCAG uygunluğu sertifikası değildir.
+Güncel hava → yedi günlük tahmin → gerçek ölçümlere göre başarı → veri laboratuvarı → arşiv. Ana ekran kısa, teknik ayrıntılar açılır bölümlerde. Grafiklerde sayısal veri tablosu, ayrı renkler ve çizgi biçimleri, eksik veride boşluk; mobilde tek sütuna akış. Kaynaklar: [WCAG 2.2](https://www.w3.org/TR/WCAG22/), [USWDS tasarım ilkeleri](https://designsystem.digital.gov/design-principles/), [Material responsive layout](https://m1.material.io/layout/responsive-ui.html), [Government Analysis Function grafik renkleri](https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-colours-in-charts/). Otomatik Chromium kontrolleri dört ekran genişliğini sınar; tam erişilebilirlik sertifikası değildir.

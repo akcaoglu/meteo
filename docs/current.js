@@ -18,7 +18,7 @@ let last=null,busy=false;
 function render(v){
  const main=make("div",undefined,"current-main");main.append(make("strong",format(v.temperature,"°C")),make("span",v.condition,"current-condition"),make("span","Veri zamanı: "+new Date(v.time*1000).toLocaleString("tr-TR",{timeZone:"Europe/Istanbul",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+" TSİ","current-time"));
  const facts=make("div",undefined,"current-facts");for(const [name,value] of [["Hissedilen",format(v.feels,"°C")],["Nem",format(v.humidity,"%")],["Rüzgar",format(v.wind," km/sa")]]){const fact=make("div",undefined,"current-fact");fact.append(make("small",name),make("strong",value));facts.append(fact)}
- body.replaceChildren(main,facts);
+ const heading=make("div",undefined,"current-weather-head");heading.append(main);if(typeof weatherIcon==="function")heading.append(weatherIcon(v.condition,true));body.replaceChildren(heading,facts);
 }
 async function refresh(){
  if(busy)return;busy=true;button.disabled=true;

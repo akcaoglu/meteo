@@ -6,7 +6,7 @@ Ankara ve özellikle Çankaya için **deneysel, amatör bir meteoroloji projesi*
 
 [Son rapor](reports/2026/12/2026-12-13-update.md) · [Rapor arşivi](reports/README.md) · [Tahmin başarısı](https://akcaoglu.github.io/meteo/#performance)
 
-Günlük yayın saati: 06.30 (Türkiye saati).
+Günlük otomatik yayın hedefi: 06.30 (Türkiye saati).
 
 [Yöntem](METHODOLOGY.md) · [Kaynaklar](SOURCES.md) · [Doğrulama](verification/README.md) · [Açık veri](data/README.md) · [Değişiklikler](CHANGELOG.md)
 

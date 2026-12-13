@@ -38,4 +38,4 @@ def build_reference(root,asof):
     qc={s:sum(o["station"]==s and o["temp_qc"] for o in obs) for s in ("LTAC","LTAD")}
     latest={s:max((o["date"] for o in obs if o["station"]==s and o["temp_qc"]),default=None) for s in qc}
     current=[m for m in models if m["point"]=="cankaya" and datetime.fromisoformat(m["retrieved_at"]).astimezone(TZ).date().isoformat()==asof]
-    return {"status":json.loads(status.read_text()) if status.exists() else None,"quality_days":qc,"latest":latest,"current_models":current,"scores":evaluate(obs,models,asof),"observation_definition":"METAR sampled extrema; distinct airport target, not Çankaya"}
+    return {"status":json.loads(status.read_text()) if status.exists() else None,"quality_days":qc,"observations":[{"station":o["station"],"date":o["date"],"tmin":o["tmin"],"tmax":o["tmax"],"hour_bins":o["hour_bins"],"temp_qc":o["temp_qc"]} for o in obs if o["date"]<asof],"latest":latest,"current_models":current,"scores":evaluate(obs,models,asof),"observation_definition":"METAR sampled extrema; distinct airport target, not Çankaya"}
