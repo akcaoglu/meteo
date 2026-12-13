@@ -101,9 +101,38 @@ def apply(state,target,lead,field,values):
     if cell.get("status")!="active":return base(values),False
     p=predict(cell["params"],values)
     return (p,True) if p is not None else (base(values),False)
+
+def operational(root,now):
+    from build import valid_obs
+    obs=read(root,"data/reference/observations")
+    for o in read(root,"data/observations"):
+        valid_obs(o)
+        if o["source_code"]=="A" and o["temp_qc"]:obs.append({**o,"station":"cankaya"})
+    lookup={(o["station"],o["date"]):o for o in obs if o["temp_qc"] and stamp(o["available_at"])<=now and date.fromisoformat(o["date"])<now.astimezone(TZ).date()}
+    rows=defaultdict(list)
+    def add(target,issued,d,field,p,b,active):
+        o=lookup.get((target,d["date"]))
+        if not o or not all(num(v) for v in (p,b,o.get(field))) or not active:return
+        if d["date"]!=(issued.astimezone(TZ).date()+timedelta(days=d["lead"])).isoformat():return
+        if stamp(o["available_at"])<=issued:return
+        rows[(target,d["lead"],field)].append((abs(p-o[field]),abs(b-o[field])))
+    for r in read(root,"data/learning/reference_forecasts"):
+        issued=stamp(r["issued_at"])
+        if issued>now:continue
+        for d in r["days"]:
+            for f in FIELDS:add(r["target"],issued,d,f,d.get(f),d.get(f+"_baseline"),d.get(f+"_adaptive"))
+    for r in read(root,"data/forecasts"):
+        if r.get("status")=="deneme" or not r.get("issued_at"):continue
+        issued=stamp(r["issued_at"])
+        if issued>now:continue
+        for d in r["days"]:
+            for f in FIELDS:add("cankaya",issued,d,f,d.get(f),(d.get("local_baseline") or {}).get(f),d.get("adaptive"))
+    return [{"target":k[0],"lead":k[1],"field":k[2],"n":len(v),"production_mae":round(st.mean(x[0] for x in v),4),"baseline_mae":round(st.mean(x[1] for x in v),4)} for k,v in sorted(rows.items())]
+
 def main():
     from reference_collect import ROOT,write
     now=datetime.now(TZ);state=train(ROOT,now)
+    state["operational"]=operational(ROOT,now)
     write(ROOT/"data/learning/state.json",state)
     write(ROOT/"data/learning/history"/(now.date().isoformat()+".json"),{"schema":1,"evaluated_at":now.isoformat(),"algorithm":state["algorithm"],"cells":{k:{p:v[p] for p in ("status","train_n","test_n","baseline_mae","candidate_mae")} for k,v in state["cells"].items() if v["train_n"] or v["test_n"]}})
     print("Learning status:",{s:sum(v["status"]==s for v in state["cells"].values()) for s in ("collecting","active","baseline")})

@@ -6,14 +6,20 @@ from collections import defaultdict
 from reference_collect import ROOT,TZ,number,daily,write
 UTC=timezone.utc
 # Only explicitly documented observation providers; unknown sources fail closed.
-ALLOWED={"metar","gsa_synop","dwd_poi"}
+ALLOWED={"metar","gsa_synop","dwd_poi","ghcnh","isd_lite","dwd_hourly"}
 def parse(body,now):
     reader=csv.DictReader(io.StringIO(body))
-    if not {"time","temp","temp_source"}.issubset(reader.fieldnames or []):raise ValueError("unsupported schema")
+    fields=set(reader.fieldnames or [])
+    if not {"temp","temp_source"}<=fields or not ("time" in fields or "date" in fields):
+        print("Public Meteostat column names:",reader.fieldnames)
+        raise ValueError("unsupported schema")
     seen=defaultdict(set)
     for r in reader:
-        if r["temp_source"] not in ALLOWED:continue
-        try:t=datetime.fromisoformat(r["time"])
+        if r["temp_source"].strip().lower() not in ALLOWED:continue
+        try:
+            value=r.get("time") or r.get("date")
+            if "hour" in fields and len(value)==10:value+="T"+str(r["hour"]).zfill(2)+":00:00"
+            t=datetime.fromisoformat(value)
         except ValueError:continue
         if t.tzinfo is None:t=t.replace(tzinfo=UTC)
         t=t.astimezone(UTC);v=number(r["temp"])
