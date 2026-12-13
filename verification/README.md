@@ -11,3 +11,5 @@ Tahminin üretim zamanı, hedef istasyon veya alan, geçerlilik günü, tahmin u
 - Kalibrasyon: yalnızca geçmiş veriye dayanır; bağımsız ve zaman sıralı doğrulama ile sınanır. Küçük örneklemde başarı iddiasında bulunulmaz.
 
 Kamuya paylaşılması uygun türetilmiş doğrulama kayıtları yeterli veri biriktikçe bu dizinde makine okunabilir biçimde yayımlanabilir. Üçüncü taraf ham veri dağıtım şartları ve kişisel veri sınırları gözetilir.
+
+Amatör gözlem istasyonları kamuya açık doğrulama kayıtlarında sabit anonim kodlarla temsil edilir; kimlik eşleştirmeleri ve doğrudan istasyon bağlantıları yayımlanmaz.
