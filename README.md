@@ -7,7 +7,7 @@ Amaç, önümüzdeki yedi günün meteorolojik koşullarını gerçekçi biçimd
 ## Raporlar
 
 - [Günlük rapor arşivi](reports/README.md)
-- Güncel rapor: İlk düzenli rapor henüz yayımlanmadı. İlk çalışma 14 Aralık 2026 için planlanmıştır.
+- Güncel rapor: [13 Aralık 2026 — Deneme yayını](reports/2026/12/2026-12-13.md). İlk düzenli çalışma 14 Aralık 2026 için planlanmıştır.
 
 Raporların günlük üretim saati 06.30 Türkiye saatidir (UTC+3); yayın zamanı kaynakların erişilebilirliğine ve işlemin tamamlanmasına bağlıdır.
 
