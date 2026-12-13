@@ -24,6 +24,8 @@ jobs:
       - name: Verify data and tests
         run: |
           node --check docs/app.js
+          node --check docs/current.js
+          node docs/current.test.cjs
           python3 -m unittest discover -s verification -p 'test_*.py'
           python3 verification/build.py
       - uses: actions/configure-pages@v5

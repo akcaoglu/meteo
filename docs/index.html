@@ -7,8 +7,9 @@
 <meta name="theme-color" content="#f2f6fa">
 <title>METEO | Ankara hava tahmini</title>
 <link rel="icon" type="image/svg+xml" href="icon.svg">
-<link rel="stylesheet" href="style.css?v=5">
-<script src="app.js?v=7" defer></script>
+<link rel="stylesheet" href="style.css?v=8">
+<script src="app.js?v=8" defer></script>
+<script src="current.js?v=8" defer></script>
 </head>
 <body>
 <a class="skip" href="#forecast">İçeriğe geç</a>
@@ -22,6 +23,11 @@
 <div class="hero-art" aria-hidden="true"></div>
 <div class="hero-copy"><p class="eyebrow">YEREL HAVA TAHMİNİ</p><span class="project-tag">Deneysel · Amatör proje</span><h1 id="title">Ankara<span>Çankaya</span></h1><div id="status" class="status" role="status">Tahmin yükleniyor…</div><div id="summary" class="hero-summary"></div><a id="hero-report" class="primary-link" href="https://github.com/akcaoglu/meteo/tree/main/reports">Günlük rapor <span aria-hidden="true">↗</span></a></div>
 <div id="hero-day" class="hero-day"><p>Tahmin yükleniyor…</p></div>
+</section>
+<section id="current-weather" class="current-weather" aria-labelledby="current-heading">
+<div class="current-top"><div><p class="eyebrow">ŞU ANDA · ÇANKAYA</p><h2 id="current-heading">Güncel hava durumu</h2></div><button id="current-refresh" type="button" class="refresh-button">Yenile</button></div>
+<div id="current-body" aria-live="polite" class="current-body"><p class="muted">Güncel hava bilgisi alınıyor…</p></div>
+<p class="muted current-source">Güncel model tahmini · İstasyon ölçümü değildir · <a href="https://open-meteo.com/">Open-Meteo</a></p>
 </section>
 <section id="forecast">
 <div class="section-title"><div><p class="eyebrow">HAFTA GÖRÜNÜMÜ</p><h2 id="forecast-title">7 günlük tahmin</h2></div><label class="filter">Rapor tarihi <select id="run-select" aria-label="Rapor tarihi"></select></label></div>

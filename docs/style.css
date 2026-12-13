@@ -8,3 +8,16 @@
 @media(max-width:360px){.wrap{padding-left:12px;padding-right:12px}.hero{padding:18px}.mast nav{gap:5px 10px}.mast nav a{font-size:.82rem}.day .temp{font-size:1.06rem}.chart-item{grid-template-columns:48px minmax(0,1fr) 70px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.day{transition:none}}
 @media(forced-colors:active){.day[aria-pressed=true]{border:3px solid Highlight}.track .segment{forced-color-adjust:none;background:CanvasText}.hero,.hero-day{border:1px solid CanvasText}}
+
+/* Current conditions, independent of the selected historical report */
+.current-weather{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px 24px;box-shadow:var(--shadow);margin-top:-15px}
+.current-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.refresh-button{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:10px;min-height:44px;padding:8px 14px;cursor:pointer;font-weight:650}
+.refresh-button:disabled{opacity:.65;cursor:default}
+.current-body{display:grid;grid-template-columns:1.1fr 2fr;align-items:center;gap:20px;margin-top:16px}
+.current-main{display:flex;flex-direction:column;gap:4px}.current-main strong{font-size:clamp(2.2rem,5vw,3.7rem);font-weight:740;letter-spacing:-.06em;line-height:1.1}
+.current-condition{font-size:1.06rem;font-weight:650}.current-time{font-size:.82rem;color:var(--muted)}
+.current-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.current-fact{border-left:1px solid var(--line);padding:4px 12px;min-width:0}
+.current-fact small{display:block;font-size:.8rem;color:var(--muted)}.current-fact strong{display:block;font-size:1.12rem;overflow-wrap:anywhere}
+.current-source{margin-top:14px;font-size:.8rem}
+@media(max-width:700px){.current-weather{padding:18px 16px;margin-top:-8px}.current-body{grid-template-columns:1fr;gap:15px}.current-facts{gap:5px}.current-fact{padding:4px 8px}.current-fact strong{font-size:.98rem}}

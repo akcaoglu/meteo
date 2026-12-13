@@ -1,5 +1,10 @@
 # Yöntem ve yayın değişiklikleri
 
+## 2026-12-13 — 0.8 güncel görünüm
+
+- İlk raporun akşam güncellemesi üç modelin gerçek kayıtlarından üretildi; özgün tahmin ve skor dışı statüsü korundu.
+- Güncel model koşulları ziyaret sırasında doğrudan Open-Meteo üzerinden alınır; ölçüm olarak sunulmaz.
+
 ## 2026-12-13 — 0.7 açık veri ağı
 
 - GitHub Actions üzerinden günlük METAR arşivi ve üç bağımsız model ailesi için ayrı anlık kayıtlar; kaynak erişim durumu ve ölçüm kalitesi kaydı.

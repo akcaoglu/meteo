@@ -188,6 +188,12 @@ def main():
     from reference_score import build_reference
     payload['reference_network']=build_reference(ROOT,asof)
     payload["reviews"]={r["id"]:r for r in load("reviews")}
+    revisions={r["id"]:r for r in load("revisions")}
+    for r in payload["runs"]:
+        if r["id"] in revisions and r["status"]=="deneme":
+            revision=revisions[r["id"]]
+            valid_run(revision)
+            r.update(revision)
     output=ROOT/"docs"/"data"/"site.json";output.parent.mkdir(parents=True,exist_ok=True)
     output.write_text(json.dumps(payload,ensure_ascii=False,allow_nan=False,indent=2)+"\n",encoding="utf-8")
     print("Built",len(runs),"runs;",len(payload["metrics"]["daily"]),"due matches;",payload["metrics"]["unique_observation_days"],"verified temperature days.")
