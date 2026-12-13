@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "station": "LTAC",
+  "date": "2026-12-03",
+  "available_at": "2026-12-13T19:23:00.242525+03:00",
+  "source": "Iowa Environmental Mesonet / METAR",
+  "source_url": "https://mesonet.agron.iastate.edu/request/download.phtml?network=TR__ASOS",
+  "kind": "sampled_temperature_extrema",
+  "count": 49,
+  "hour_bins": 24,
+  "max_gap_hours": 0.5,
+  "temp_qc": true,
+  "tmin": 1.0,
+  "tmax": 4.0
+}
