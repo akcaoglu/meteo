@@ -2,17 +2,14 @@
 
 Bu liste başvuru kaynaklarını gösterir; bir kaynağın listede bulunması her gün erişildiği veya kullanıldığı anlamına gelmez. Kullanılan veri, zaman ve erişim sınırlılıkları günlük raporlarda belirtilir.
 
-## Yerel istasyonlar
+## Yerel ve bölgesel gözlem ağı
 
-| Dönem | istasyon-b | istasyon-a |
-|---|---|---|
-| Güncel | [APRS.fi](https://aprs.fi/weather/a/istasyon-b) | [APRS.fi](https://aprs.fi/weather/a/istasyon-a) |
-| Günlük | [APRS.fi](https://aprs.fi/weather/a/istasyon-b?range=day) | [APRS.fi](https://aprs.fi/weather/a/istasyon-a?range=day) |
-| Haftalık | [APRS.fi](https://aprs.fi/weather/a/istasyon-b?range=week) | [APRS.fi](https://aprs.fi/weather/a/istasyon-a?range=week) |
-| Aylık | [APRS.fi](https://aprs.fi/weather/a/istasyon-b?range=month) | [APRS.fi](https://aprs.fi/weather/a/istasyon-a?range=month) |
-| Yıllık | [APRS.fi](https://aprs.fi/weather/a/istasyon-b?range=year) | [APRS.fi](https://aprs.fi/weather/a/istasyon-a?range=year) |
+- [APRS.fi](https://aprs.fi/): Ankara ve çevresindeki amatör meteoroloji istasyonlarının erişilebilir güncel ve tarihsel gözlemleri. İstasyonlar kamusal raporlarda anonim kodlarla belirtilir. Çağrı işaretleri ve doğrudan istasyon bağlantıları yayımlanmaz.
+- [APRS Track Direct](https://aprs-map.info/): doğrulanabilir alternatif APRS paketleri, erişilebildiğinde.
+- [MGM Ankara Bölge Müdürlüğü gözlem şebekesi](https://ankara.mgm.gov.tr/gozlem-sebekesi.aspx): resmi istasyonların kapsamı ve gözlem türleri. Ankara Bölge (17130), Esenboğa (17128/LTAC) ve diğer erişilebilir Ankara istasyonları referans olarak değerlendirilir.
+- [Aviation Weather Center](https://aviationweather.gov/): erişilebilen havalimanı METAR gözlemleri. Aynı gözlemin APRS üzerinden aktarımı ayrı kaynak olarak sayılmaz.
 
-APRS.fi erişilemediğinde aynı istasyonların doğrulanabilir paketlerini sunan [APRS Track Direct](https://www.aprsdirect.com/) gibi alternatif kaynaklar kullanılabilir.
+Ankara yakın çevresinin yanı sıra Kırıkkale, Bolu ve Eskişehir yönlerindeki aday gözlemler, güncellik ve kalite kontrolüne bağlı olarak bölgesel analizde değerlendirilir. Adayların sürekli veri sağladığı henüz teyit edilmemiştir.
 
 ## Tahmin ve bölgesel analiz
 
