@@ -10,7 +10,7 @@ ROOT=Path(__file__).resolve().parents[1]
 TZ=ZoneInfo("Europe/Istanbul")
 UTC=timezone.utc
 STATIONS={"LTAC":(40.1281,32.9951,949),"LTAD":(39.9498,32.6886,809)}
-TARGETS={"cankaya":(39.90,32.85,None),**STATIONS} # public district point, not amateur station
+TARGETS={"cankaya":(39.90,32.85,None),"17130":(39.95,32.8833,891),**STATIONS} # public district point, not amateur station
 MODELS={"ECMWF IFS":("ecmwf","ecmwf_ifs025"),"NOAA GFS":("gfs","gfs_seamless"),"DWD ICON":("dwd-icon","icon_seamless")}
 IEM="https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py"
 OM="https://open-meteo.com/"
@@ -124,6 +124,10 @@ def main():
                 write(path,r);new+=1
             states.append({"source":"AWC "+station,"status":"available" if recent else "empty","days":len(recent),"qc_days":sum(r["temp_qc"] for r in recent),"new_or_improved":new})
         except Exception as e:states.append({"source":"AWC "+station,"status":"failed","error_type":type(e).__name__})
+    try:
+        from central_collect import collect
+        states.append(collect(now))
+    except Exception as e:states.append({"source":"Ankara Bölge / Meteostat","status":"failed","error_type":type(e).__name__})
     for model in MODELS:
         for point in TARGETS:
             path=base/"models"/day/(MODELS[model][1]+"-"+point+".json")
