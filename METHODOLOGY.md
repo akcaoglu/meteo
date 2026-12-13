@@ -1,5 +1,7 @@
 # Tahmin metodolojisi
 
+METEO, tahminleri ve gerçekleşen ölçümleri karşılaştıran deneysel, amatör bir meteoroloji projesidir; resmi meteoroloji hizmeti değildir.
+
 Sürüm 0.3 — 13 Aralık 2026. Standart veri sözleşmesi ve deterministik doğrulama altyapısı eklenmiştir; sürekli veri erişimi ve tahmin becerisi henüz doğrulanmamıştır. Raporlarda gerçekten kullanılan kaynak ve yöntemler ayrıca belirtilir.
 
 ## Kapsam

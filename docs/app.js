@@ -8,26 +8,28 @@ const dayfmt=s=>new Intl.DateTimeFormat("tr-TR",{weekday:"short",day:"numeric",m
 const val=(x,r)=>num(x)?fmt(x)+"°":Array.isArray(r)?fmt(r[0])+"…"+fmt(r[1])+"°":"—";
 const svg=(tag,attrs={},txt)=>{const e=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(txt!==undefined)e.textContent=txt;return e};
 function plot(id,rows,series,unit){
- const root=clear(id), valid=rows.flatMap(r=>series.flatMap(s=>{let v=s.get(r);return Array.isArray(v)?v.filter(num):num(v)?[v]:[]}));
- if(!valid.length){root.append(el("p","Grafik için henüz yeterli veri yok.","muted"));return}
- const w=690,h=rows.length*35+68,left=95,right=34,lo=Math.floor(Math.min(0,...valid)),hi=Math.ceil(Math.max(1,...valid)),x=v=>left+(v-lo)/(hi-lo)*(w-left-right);
- const chart=svg("svg",{viewBox:"0 0 "+w+" "+h,role:"img","aria-label":id==="temperature-chart"?"Günlere göre minimum ve maksimum sıcaklık":"Günlere göre ortalama mutlak sıcaklık hatası"});
- for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4;chart.append(svg("line",{x1:x(v),x2:x(v),y1:24,y2:h-27,class:"gridline","stroke-dasharray":"3 3"}),svg("text",{x:x(v),y:17,"text-anchor":"middle","font-size":"11",fill:"#a7b9cb"},fmt(v)+unit))}
- rows.forEach((r,i)=>{const y=39+i*35;chart.append(svg("text",{x:4,y:y+5,fill:"#b5c9d9","font-size":"12"},r.label));
- series.forEach((s,j)=>{let v=s.get(r),yy=y+(j-.5)*9;if(Array.isArray(v)&&v.length===2&&v.every(num)){chart.append(svg("line",{x1:x(v[0]),x2:x(v[1]),y1:yy,y2:yy,stroke:s.color,"stroke-width":"8","stroke-linecap":"round"}));}
- else if(num(v)){chart.append(svg("line",{x1:x(0),x2:x(v),y1:yy,y2:yy,stroke:s.color,"stroke-width":"4","stroke-opacity":".45"}),svg("circle",{cx:x(v),cy:yy,r:4,fill:s.color}));}
- })});root.append(chart);
+ const root=clear(id),valid=rows.flatMap(r=>series.flatMap(s=>{const v=s.get(r);return Array.isArray(v)?v.filter(num):num(v)?[v]:[]}));
+ if(!valid.length){root.append(el("p","Grafik için henüz yeterli ölçüm yok.","muted"));return}
+ const lo=Math.floor(Math.min(0,...valid)),hi=Math.ceil(Math.max(1,...valid)),pos=v=>100*(v-lo)/(hi-lo);
+ const grid=el("div",undefined,"chart-grid");
+ for(const r of rows){const row=el("div",undefined,"chart-row"),items=el("div",undefined,"chart-series");row.append(el("div",r.label,"chart-date"),items);
+ series.forEach((s,j)=>{const v=s.get(r),pair=Array.isArray(v)&&v.length===2&&v.every(num)?v:num(v)?[v,v]:null,c=j===0?"cool":"warm",item=el("div",undefined,"chart-item"),track=el("div",undefined,"track");
+ track.setAttribute("aria-hidden","true");
+ if(pair){const bar=el("span",undefined,"segment "+c);const a=pos(Array.isArray(v)?pair[0]:id==="error-chart"?0:pair[0]),b=pos(pair[1]);bar.style.left=Math.min(98,Math.min(a,b))+"%";bar.style.width=Math.max(0,Math.abs(b-a))+"%";track.append(bar)}
+ item.append(el("span",j===0?"En düşük":"En yüksek","chart-label"),track,el("span",pair?(pair[0]===pair[1]?fmt(pair[0]):fmt(pair[0])+"…"+fmt(pair[1]))+unit:"—","chart-value "+c));items.append(item);
+ });grid.append(row)}
+ root.append(grid);
 }
 let data;
 function weatherIcon(s,large=false){
  const n=svg("svg",{viewBox:"0 0 80 70",class:large?"featured-icon":"weather-icon","aria-hidden":"true"});
- const unknown=/yetersiz|bilinmiyor|veri yok/i.test(s),snow=/kar/i.test(s)&&!/parçalı/i.test(s),rain=/yağmur|sağanak/i.test(s),clearSky=/açık|güneş|az bulut/i.test(s)&&!rain&&!snow,part=/parçalı|az bulut/i.test(s);
+ const unknown=/yetersiz|bilinmiyor|veri yok/i.test(s),snow=/(^|[\s;,.])kar(?:la|lı| yağışı| ihtimali|$|[\s;,.])/i.test(s),rain=/yağmur|sağanak/i.test(s),clearSky=/açık|güneş|az bulut/i.test(s)&&!rain&&!snow,part=/parçalı|az bulut/i.test(s);
  const add=(t,a)=>n.append(svg(t,a));
  if(unknown){add("circle",{cx:40,cy:35,r:19,fill:"none",stroke:"#91a9bb","stroke-width":2,"stroke-dasharray":"4 5"});n.append(svg("text",{x:40,y:42,"text-anchor":"middle",fill:"#b9ccd9","font-size":22},"?"));return n}
  if(clearSky||part){const cx=part?46:40,cy=part?25:35;add("circle",{cx,cy,r:12,fill:"#ffc477"});for(let i=0;i<8;i++){const a=i*Math.PI/4;add("line",{x1:cx+17*Math.cos(a),y1:cy+17*Math.sin(a),x2:cx+22*Math.cos(a),y2:cy+22*Math.sin(a),stroke:"#ffc477","stroke-width":2.5,"stroke-linecap":"round"})}if(clearSky&&!part)return n}
  add("path",{d:"M21 49h36a11 11 0 0 0 1-22 17 17 0 0 0-32-1 12 12 0 0 0-5 23Z",fill:part?"#cce9f2":"#a7c7de",stroke:"#e0f0f9","stroke-width":1.5,"stroke-linejoin":"round"});
- if(rain&&!snow){for(const x of [28,40,52])add("path",{d:"M"+x+" 54l-4 8",stroke:"#86c9ff","stroke-width":3,"stroke-linecap":"round"})}
- if(snow){for(const x of [28,42,56]){add("path",{d:"M"+(x-4)+" 59h8 M"+x+" 55v8 M"+(x-3)+" 56l6 6 M"+(x+3)+" 56l-6 6",stroke:"#e0f5ff","stroke-width":1.5,"stroke-linecap":"round"})}}
+ if(rain){for(const x of (snow?[28]:[28,40,52]))add("path",{d:"M"+x+" 54l-4 8",stroke:"#86c9ff","stroke-width":3,"stroke-linecap":"round"})}
+ if(snow){for(const x of (rain?[43,56]:[28,42,56])){add("path",{d:"M"+(x-4)+" 59h8 M"+x+" 55v8 M"+(x-3)+" 56l6 6 M"+(x+3)+" 56l-6 6",stroke:"#e0f5ff","stroke-width":1.5,"stroke-linecap":"round"})}}
  if(/sis/i.test(s))for(const y of [54,60])add("line",{x1:22,x2:58,y1:y,y2:y,stroke:"#c2d4e3","stroke-width":2,"stroke-linecap":"round"});
  return n
 }
@@ -36,7 +38,7 @@ const rainText=d=>num(d.rain_probability)?pct(d.rain_probability):(d.rain_label|
 function showDay(r,d){
  const f=clear("featured"),top=el("div",undefined,"featured-top"),left=el("div");
  left.append(el("p",longDay(d.date)+" · Tahmin","featured-date"),el("p",val(d.tmax,d.tmax_range),"featured-temp warm"),el("p","En düşük "+val(d.tmin,d.tmin_range),"featured-min cool"));
- top.append(left,weatherIcon(d.weather||"",true));f.append(top,el("p",d.weather,"featured-weather"));
+ top.append(left,weatherIcon(d.weather||"",true));left.append(el("p",d.weather,"featured-weather"));f.append(top);
  const facts=el("div",undefined,"featured-facts");
  for(const [name,value] of [["Yağış ihtimali",rainText(d)],["Tahmin güveni",d.confidence||"Bilinmiyor"],["Rüzgar",num(d.wind_kmh)?fmt(d.wind_kmh)+" km/sa "+(d.wind_direction||""):"Veri yok"],["Yağış miktarı",num(d.rain_mm)?fmt(d.rain_mm)+" mm":"Veri yok"]]){const a=el("div",undefined,"fact");a.append(el("small",name),el("strong",value));facts.append(a)}
  f.append(facts);document.querySelectorAll(".day").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.date===d.date)));
@@ -44,11 +46,12 @@ function showDay(r,d){
 function renderRun(r){
  const today=new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Istanbul"}),status=$("status"),isOld=r.issued_date<today,selected=r.id!==data.runs[0].id;
  status.textContent=(selected?"Arşiv raporu":isOld?"Son yayın":"Yayın tarihi")+" · "+new Intl.DateTimeFormat("tr-TR",{dateStyle:"long",timeZone:"UTC"}).format(new Date(r.issued_date+"T12:00:00Z"))+(r.status==="deneme"?" · İlk rapor":"");
- const sum=clear("summary");sum.append(el("p",r.summary));if(!selected&&isOld)sum.append(el("p","Bugün için yeni rapor henüz yayımlanmadı.","muted"));
+ const sum=clear("summary");sum.append(el("p",r.summary));if(r.status==="deneme")sum.append(el("p","İlk rapor, sınırlı veriyle hazırlandı.","muted"));else if(r.limitations)sum.append(el("p",r.limitations,"muted"));if(!selected&&isOld)sum.append(el("p","Bugün için yeni rapor henüz yayımlanmadı.","muted"));
  $("hero-report").href=repo+r.report;$("forecast-title").textContent=selected||isOld?"7 günlük görünüm":"7 günlük tahmin";
  const cards=clear("cards");
- for(const d of r.days){const a=el("button",undefined,"day");a.type="button";a.dataset.date=d.date;a.setAttribute("aria-pressed","false");a.append(el("span",dayfmt(d.date),"day-date"),weatherIcon(d.weather||""));const t=el("span",undefined,"temp");t.append(el("span",val(d.tmax,d.tmax_range),"warm"),el("span",val(d.tmin,d.tmin_range),"cool"));a.append(t,el("span",d.weather,"condition"),el("span","Yağış: "+rainText(d),"rain"));a.setAttribute("aria-label",longDay(d.date)+", "+d.weather+", en yüksek "+val(d.tmax,d.tmax_range)+", en düşük "+val(d.tmin,d.tmin_range));a.addEventListener("click",()=>showDay(r,d));cards.append(a)}
+ for(const d of r.days){const a=el("button",undefined,"day");a.type="button";a.dataset.date=d.date;a.setAttribute("aria-pressed","false");a.append(el("span",dayfmt(d.date),"day-date"),weatherIcon(d.weather||""));const t=el("span",undefined,"temp");for(const [name,value,cls] of [["Maks.",val(d.tmax,d.tmax_range),"warm"],["Min.",val(d.tmin,d.tmin_range),"cool"]]){const part=el("span",undefined,cls);part.append(el("small",name),document.createTextNode(value));t.append(part)}a.append(t,el("span",d.weather,"condition"),el("span","Yağış: "+rainText(d),"rain"));a.setAttribute("aria-label",longDay(d.date)+", "+d.weather+", en yüksek "+val(d.tmax,d.tmax_range)+", en düşük "+val(d.tmin,d.tmin_range));a.setAttribute("aria-controls","featured");a.addEventListener("click",()=>{showDay(r,d);if(window.matchMedia("(max-width:700px)").matches){const f=$("featured");if(f.getBoundingClientRect().bottom>window.innerHeight)f.scrollIntoView({block:"nearest",behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"})}});cards.append(a)}
  showDay(r,r.days[0]);
+ const first=r.days[0],hero=clear("hero-day"),weather=el("div",undefined,"hero-weather"),numbers=el("div");numbers.append(el("div",longDay(first.date)+" · Tahmin","hero-day-date"),el("div",val(first.tmax,first.tmax_range),"hero-temp"),el("div","En düşük "+val(first.tmin,first.tmin_range),"hero-low"));weather.append(numbers,weatherIcon(first.weather||"",true));hero.append(weather,el("p",first.weather,"hero-condition"),el("p","Yağış ihtimali: "+rainText(first),"hero-day-date"));
  plot("temperature-chart",r.days.map(d=>({...d,label:dayfmt(d.date)})),[{label:"En düşük",color:"#86c9ff",get:d=>d.tmin_range||d.tmin},{label:"En yüksek",color:"#ffc17d",get:d=>d.tmax_range||d.tmax}],"°");
  const detail=clear("report-detail");detail.append(el("p",r.limitations,"muted"),link("Raporun tamamı ↗",repo+r.report));for(const s of r.sources||[]){const p=el("p");p.append(link(s.label,s.url));detail.append(p)}
 }
@@ -58,7 +61,7 @@ function renderMetrics(){
  const three=rows.find(x=>x.lead===3);
  const k=clear("kpis");
  $("performance-state").textContent=rows.some(r=>r.observed)?"Yalnızca ölçümü doğrulanmış günler hesaba katılır. Düşük hata daha iyi tahmin demektir.":"Henüz tahminlerle karşılaştırılabilecek yeterli ölçüm yok.";
- for(const [label,value,n] of [["1 gün önce · sıcaklık hatası",fmt(one.tmax.mae)+" °C",one.tmax.n],["3 gün önce · sıcaklık hatası",fmt(three.tmax.mae)+" °C",three.tmax.n],["7 gün önce · sıcaklık hatası",fmt(seven.tmax.mae)+" °C",seven.tmax.n],["Ölçümü bulunan günler",String(m.unique_observation_days),m.unique_observation_days]]){const a=el("div",undefined,"kpi"),last=label==="Ölçümü bulunan günler";a.append(el("small",label),el("strong",n||last?value:"—",n||last?"":"empty"),el("small",last?"Tüm dönem":n?n+" karşılaştırma":"Ölçüm bekleniyor"));k.append(a)}
+ for(const [label,value,n] of [["1 gün önce · en yüksek sıcaklık hatası",fmt(one.tmax.mae)+" °C",one.tmax.n],["3 gün önce · en yüksek sıcaklık hatası",fmt(three.tmax.mae)+" °C",three.tmax.n],["7 gün önce · en yüksek sıcaklık hatası",fmt(seven.tmax.mae)+" °C",seven.tmax.n],["Ölçümü bulunan günler",String(m.unique_observation_days),m.unique_observation_days]]){const a=el("div",undefined,"kpi"),last=label==="Ölçümü bulunan günler";a.append(el("small",label),el("strong",n||last?value:"—",n||last?"":"empty"),el("small",last?"Tüm dönem":n?n+" karşılaştırma":"Ölçüm bekleniyor"));k.append(a)}
  plot("error-chart",rows.map(r=>({...r,label:r.lead+". gün"})),[{label:"En düşük",color:"#86c9ff",get:r=>r.tmin.mae},{label:"En yüksek",color:"#ffc17d",get:r=>r.tmax.mae}],"°");
  const body=$("scores").querySelector("tbody");body.replaceChildren();
  for(const r of rows){const tr=el("tr");[r.lead+" gün",r.due+" / "+r.observed,fmt(r.tmin.mae)+" / "+r.tmin.n,fmt(r.tmax.mae)+" / "+r.tmax.n,fmt(r.tmin.bias),fmt(r.tmax.rmse),fmt(r.rain.brier,3)+" / "+r.rain.n,fmt(r.frost.brier,3)+" / "+r.frost.n].forEach(x=>tr.append(el("td",x)));body.append(tr)}
@@ -69,4 +72,9 @@ function renderMetrics(){
  if(!m.calibration.length)cal.append(el("p","Yöntemi değerlendirmek için henüz yeterli ölçüm yok.","muted"));else table(cal,["Referans","Değişken","Ufuk","Test n","Ham MAE","Düzeltilmiş MAE","Durum"],m.calibration.map(c=>[c.reference,c.field,c.lead,c.n,fmt(c.raw_mae),fmt(c.corrected_mae),c.status==="review_candidate"?"İnceleme adayı":"Yetersiz veri / kazanç yok"]));
 }
 function renderHistory(){const root=clear("history"),date=$("target-date").value;const rows=data.metrics.daily.filter(r=>r.date===date).sort((a,b)=>b.lead-a.lead);if(!rows.length){root.append(el("p","Henüz karşılaştırmaya hazır geçmiş tahmin yok.","muted"));return}table(root,["Yayın","Ufuk","Min. tahmin / ölçüm","Maks. tahmin / ölçüm","Yağış olasılığı / ölçüm mm"],rows.map(r=>[r.issue,r.lead,fmt(r.tmin)+" / "+fmt(r.tmin_observed),fmt(r.tmax)+" / "+fmt(r.tmax_observed),pct(r.rain_probability)+" / "+fmt(r.rain_observed)]))}
-fetch("data/site.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("veri");return r.json()}).then(d=>{data=d;if(!d.runs.length)throw Error("rapor yok");const s=$("run-select"),archive=clear("archive-list");for(const r of d.runs){const opt=el("option",r.issued_date+(r.status==="deneme"?" · ilk rapor":""));opt.value=r.id;s.append(opt);const a=link(undefined,repo+r.report);a.className="archive-row";a.append(el("strong",longDay(r.issued_date)+" "+r.issued_date.slice(0,4)+" ↗"),el("span",r.summary));archive.append(a)}s.addEventListener("change",()=>renderRun(d.runs.find(r=>r.id===s.value)));renderRun(d.runs[0]);$("period").addEventListener("change",renderMetrics);renderMetrics();const target=$("target-date");for(const date of [...new Set(d.metrics.daily.map(r=>r.date))].sort().reverse()){const option=el("option",date);option.value=date;target.append(option)}target.disabled=!target.options.length;target.addEventListener("change",renderHistory);renderHistory()}).catch(()=>{$("status").textContent="Tahmin şu anda yüklenemiyor.";clear("summary").append(link("Rapor arşivini aç ↗","https://github.com/akcaoglu/meteo/tree/main/reports"));clear("featured").append(el("p","Tahmin verisi kullanılamıyor.","muted"))});
+
+const theme=$("theme");
+function setTheme(value){if(value==="light"||value==="dark")document.documentElement.dataset.theme=value;else delete document.documentElement.dataset.theme;theme.value=value;try{localStorage.setItem("meteo-theme",value)}catch{}}
+let preference="system";try{const s=localStorage.getItem("meteo-theme");if(["system","light","dark"].includes(s))preference=s}catch{}setTheme(preference);theme.addEventListener("change",()=>setTheme(theme.value));
+
+fetch("data/site.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("veri");return r.json()}).then(d=>{data=d;if(!d.runs.length)throw Error("rapor yok");const s=$("run-select"),archive=clear("archive-list");for(const r of d.runs){const opt=el("option",r.issued_date+(r.status==="deneme"?" · ilk rapor":""));opt.value=r.id;s.append(opt);const a=link(undefined,repo+r.report);a.className="archive-row";a.append(el("strong",longDay(r.issued_date)+" "+r.issued_date.slice(0,4)+" ↗"),el("span",r.summary));archive.append(a)}s.addEventListener("change",()=>renderRun(d.runs.find(r=>r.id===s.value)));renderRun(d.runs[0]);$("period").addEventListener("change",renderMetrics);renderMetrics();const target=$("target-date");for(const date of [...new Set(d.metrics.daily.map(r=>r.date))].sort().reverse()){const option=el("option",date);option.value=date;target.append(option)}target.disabled=!target.options.length;target.addEventListener("change",renderHistory);renderHistory()}).catch(()=>{$("status").textContent="Tahmin şu anda yüklenemiyor.";clear("summary").append(link("Rapor arşivini aç ↗","https://github.com/akcaoglu/meteo/tree/main/reports"));clear("featured").append(el("p","Tahmin verisi kullanılamıyor.","muted"));clear("hero-day").append(el("p","Tahmin verisi kullanılamıyor."))});
