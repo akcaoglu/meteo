@@ -1,0 +1,62 @@
+{
+  "checked_at": "2026-12-13T19:23:02.091410+03:00",
+  "sources": [
+    {
+      "source": "IEM LTAC",
+      "status": "available",
+      "days": 31,
+      "qc_days": 30,
+      "new_or_improved": 31
+    },
+    {
+      "source": "IEM LTAD",
+      "status": "failed",
+      "error_type": "HTTPError"
+    },
+    {
+      "source": "ECMWF IFS cankaya",
+      "status": "available",
+      "days": 7
+    },
+    {
+      "source": "ECMWF IFS LTAC",
+      "status": "available",
+      "days": 7
+    },
+    {
+      "source": "ECMWF IFS LTAD",
+      "status": "available",
+      "days": 7
+    },
+    {
+      "source": "NOAA GFS cankaya",
+      "status": "available",
+      "days": 7
+    },
+    {
+      "source": "NOAA GFS LTAC",
+      "status": "available",
+      "days": 7
+    },
+    {
+      "source": "NOAA GFS LTAD",
+      "status": "available",
+      "days": 7
+    },
+    {
+      "source": "DWD ICON cankaya",
+      "status": "available",
+      "days": 6
+    },
+    {
+      "source": "DWD ICON LTAC",
+      "status": "available",
+      "days": 6
+    },
+    {
+      "source": "DWD ICON LTAD",
+      "status": "available",
+      "days": 6
+    }
+  ]
+}
