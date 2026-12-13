@@ -27,6 +27,13 @@ def valid_run(r):
     assert r["schema"] == 1 and r["target"] == TARGET
     assert r["id"] == r["issued_date"]
     d0 = date.fromisoformat(r["issued_date"])
+    if r["status"]!="deneme" and d0>=date(2026,12,14):
+        evidence=r["aprs"]
+        assert evidence["status"] in ("used","limited","unavailable")
+        assert isinstance(evidence["summary"],str) and evidence["summary"].strip()
+        assert isinstance(evidence["effect"],str) and evidence["effect"].strip()
+        if evidence["status"]=="used":
+            assert evidence.get("verified_stations",0)>=1
     if r["status"] != "deneme":
         dt = datetime.fromisoformat(r["issued_at"])
         assert dt.tzinfo and dt.astimezone(TZ).date() == d0
@@ -91,7 +98,7 @@ def matches(runs,observations,asof):
             if d["date"]>=asof: continue
             o=obs.get(d["date"])
             if o and o.get("available_at") and datetime.fromisoformat(o["available_at"]).astimezone(TZ).date().isoformat()>asof: o=None
-            out.append({"issue":r["issued_date"],"issued_at":issued.isoformat(),"date":d["date"],"lead":d["lead"],"forecast":d,"obs":o,"method":r["method"]})
+            out.append({"issue":r["issued_date"],"issued_at":issued.isoformat(),"date":d["date"],"lead":d["lead"],"forecast":d,"obs":o,"method":r["method"],"aprs_status":(r.get("aprs") or {}).get("status","unavailable")})
     return out
 
 def scored(rows,field):
@@ -149,6 +156,20 @@ def calibration(rows,field,lead):
         results.append({"reference":name,"field":field,"lead":lead,"n":n,"raw_mae":a,"corrected_mae":b,"status":"review_candidate" if n>=MIN_TEST and a is not None and a-b>=0.1 else "insufficient_or_no_gain","first_test":used[0] if used else None,"last_test":used[-1] if used else None})
     return results
 
+def local_comparison(rows):
+    out=[]
+    for k in range(1,8):
+        result={"lead":k}
+        for field in ("tmin","tmax"):
+            paired=[]
+            for r,p,a in scored([r for r in rows if r["lead"]==k and r["aprs_status"]=="used"],field):
+                b=r["forecast"].get("local_baseline") or {}
+                if b.get("name") and number(b.get(field)):paired.append((p,a,b[field]))
+            final=mean([abs(p-a) for p,a,b in paired]);base=mean([abs(b-a) for p,a,b in paired])
+            result[field]={"n":len(paired),"with_aprs_mae":final,"baseline_mae":base,"gain":round(base-final,4) if base is not None and final is not None else None}
+        out.append(result)
+    return out
+
 def build(runs,obs,asof):
     rows=matches(runs,obs,asof)
     leads=[{"lead":k,**summary([r for r in rows if r["lead"]==k])} for k in range(1,8)]
@@ -158,12 +179,13 @@ def build(runs,obs,asof):
     for r in rows:
         o=r["obs"]; f=r["forecast"]
         daily.append({"issue":r["issue"],"date":r["date"],"lead":r["lead"],"method":r["method"],"tmin":f.get("tmin"),"tmax":f.get("tmax"),"tmin_observed":o["tmin"] if o and o["temp_qc"] else None,"tmax_observed":o["tmax"] if o and o["temp_qc"] else None,"rain_probability":f.get("rain_probability"),"rain_observed":o["rain_mm"] if o and o["rain_qc"] else None})
-    return {"schema":1,"asof":asof,"runs":sorted(runs,key=lambda r:r["issued_date"],reverse=True),"metrics":{"all":leads,"rolling":rolling,"monthly":months,"unique_observation_days":len({r["date"] for r in rows if r["obs"] and r["obs"]["temp_qc"]}),"calibration":[x for k in range(1,8) for f in ("tmin","tmax") for x in calibration(rows,f,k)],"daily":daily}}
+    return {"schema":1,"asof":asof,"runs":sorted(runs,key=lambda r:r["issued_date"],reverse=True),"metrics":{"local_comparison":local_comparison(rows),"all":leads,"rolling":rolling,"monthly":months,"unique_observation_days":len({r["date"] for r in rows if r["obs"] and r["obs"]["temp_qc"]}),"calibration":[x for k in range(1,8) for f in ("tmin","tmax") for x in calibration(rows,f,k)],"daily":daily}}
 
 def main():
     runs=load("forecasts"); obs=load("observations")
     asof=datetime.now(TZ).date().isoformat()
     payload=build(runs,obs,asof)
+    payload["reviews"]={r["id"]:r for r in load("reviews")}
     output=ROOT/"docs"/"data"/"site.json";output.parent.mkdir(parents=True,exist_ok=True)
     output.write_text(json.dumps(payload,ensure_ascii=False,allow_nan=False,indent=2)+"\n",encoding="utf-8")
     print("Built",len(runs),"runs;",len(payload["metrics"]["daily"]),"due matches;",payload["metrics"]["unique_observation_days"],"verified temperature days.")

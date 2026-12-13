@@ -1,5 +1,11 @@
 # Yöntem ve yayın değişiklikleri
 
+## 2026-12-13 — 0.6 yerel gözlem
+
+- Alternatif APRS paket erişimi doğrulandı; zaman damgası uyuşmazlıkları tespit edildi.
+- Paket çözümleme ve kalite kontrolleri, zorunlu gözlem katkısı kaydı ve aynı örneklemde model karşılaştırması eklendi.
+- İlk rapora sonradan yapılan gözlem incelemesi eklendi; özgün tahmin korunuyor. Sürekli veri alımı ve gerçek gözlemle kalibrasyon henüz doğrulanmadı.
+
 ## 2026-12-13 — 0.5 site
 
 - Açık/koyu/sistem teması, okunabilir renkler, dokunmatik ve klavye kullanımı, etiketli grafikler ve mobil gün ayrıntıları.
