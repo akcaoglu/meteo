@@ -1,6 +1,6 @@
 # Ankara yerel meteoroloji projesi
 
-Ankara, özellikle Çankaya ve YM2KA-13 ile TA2NC-13 meteoroloji istasyonlarının temsil ettiği çevre için gözlem ve sayısal hava tahminine dayalı, AI destekli deneysel bir yerel tahmin çalışması.
+Ankara, özellikle Çankaya ve yerel meteoroloji istasyonlarının temsil ettiği çevre için gözlem ve sayısal hava tahminine dayalı, AI destekli deneysel bir yerel tahmin çalışması.
 
 Amaç, önümüzdeki yedi günün meteorolojik koşullarını gerçekçi biçimde değerlendirmek, belirsizliği görünür kılmak ve tahmin performansını gerçekleşen gözlemlerle sınamaktır.
 
@@ -16,6 +16,8 @@ Raporların günlük üretim saati 06.30 Türkiye saatidir (UTC+3); yayın zaman
 - [Tahmin metodolojisi](METHODOLOGY.md)
 - [Veri kaynakları](SOURCES.md)
 - [Tahmin doğrulama ilkeleri](verification/README.md)
+
+Amatör gözlem istasyonları kamusal raporlarda anonim kodlarla gösterilir; kaynak ağına genel atıf yapılır.
 
 Raporlar, yöntem değişiklikleri ve paylaşılması uygun performans verileri bu depoda yayımlanır. Ham çalışma kayıtları, kişisel bilgiler, özel talimatlar, erişim bilgileri ve yeniden dağıtım izni doğrulanmamış üçüncü taraf veri setleri yayımlanmaz.
 
