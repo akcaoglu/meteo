@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-13T19:24:34.980507+03:00",
+  "checked_at": "2026-12-13T19:43:54.153725+03:00",
   "sources": [
     {
       "source": "IEM LTAC",
@@ -17,10 +17,8 @@
     },
     {
       "source": "IEM LTAD",
-      "status": "empty",
-      "days": 0,
-      "qc_days": 0,
-      "new_or_improved": 0
+      "status": "failed",
+      "error_type": "HTTPError"
     },
     {
       "source": "AWC LTAD",
