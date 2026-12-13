@@ -4,6 +4,13 @@ Ankara, özellikle Çankaya ve yerel meteoroloji istasyonlarının temsil ettiğ
 
 Amaç, önümüzdeki yedi günün meteorolojik koşullarını gerçekçi biçimde değerlendirmek, belirsizliği görünür kılmak ve tahmin performansını gerçekleşen gözlemlerle sınamaktır.
 
+## Web sitesi ve performans
+
+- [METEO web sitesi](https://akcaoglu.github.io/meteo/) — GitHub Pages etkinleştirildiğinde günlük otomatik yayın.
+- [Veri sözleşmesi](data/README.md) · [Değişiklikler](CHANGELOG.md) · [Site kaynakları](docs/)
+
+Şu anda doğrulanmış performans örneklemi yok; boş değerler başarı olarak gösterilmez.
+
 ## Raporlar
 
 - [Günlük rapor arşivi](reports/README.md)

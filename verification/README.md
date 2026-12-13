@@ -13,3 +13,7 @@ Tahminin üretim zamanı, hedef istasyon veya alan, geçerlilik günü, tahmin u
 Kamuya paylaşılması uygun türetilmiş doğrulama kayıtları yeterli veri biriktikçe bu dizinde makine okunabilir biçimde yayımlanabilir. Üçüncü taraf ham veri dağıtım şartları ve kişisel veri sınırları gözetilir.
 
 Amatör gözlem istasyonları kamuya açık doğrulama kayıtlarında sabit anonim kodlarla temsil edilir; kimlik eşleştirmeleri ve doğrudan istasyon bağlantıları yayımlanmaz.
+
+## Uygulama
+
+[Veri sözleşmesi](../data/README.md) ve [hesaplama motoru](build.py) kanonik alanları ve eşleştirme kurallarını belirler. `python3 -m unittest discover -s verification -p 'test_*.py'` testleri; `python3 verification/build.py` site verisini üretir. MAE, RMSE, bias, Brier ve eşleşmiş referans beceri skorları, POD/FAR/CSI, aralık kapsaması, örnek sayısı ve eksik veri bilgisi sunulur. Aylık ve 30/90 günlük özetler üretilir. 13 Aralık deneme yayını skor dışıdır. Kalibrasyon yalnız aday raporudur; insan/meteorolojik değerlendirme ve sürümlü kabul olmadan tahmin üretimine uygulanmaz.

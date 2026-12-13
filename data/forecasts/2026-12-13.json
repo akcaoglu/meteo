@@ -1,0 +1,223 @@
+{
+  "schema": 1,
+  "id": "2026-12-13",
+  "issued_date": "2026-12-13",
+  "issued_at": null,
+  "target": "cankaya",
+  "method": "0.2",
+  "status": "deneme",
+  "summary": "Gece donu ve buzlanma riski; 15–16 Aralık karla karışık yağmur ve kar ihtimali. 17–18 Aralık soğuk geceler.",
+  "limitations": "Kısmi kaynak erişimi; yaklaşık aralıklar ve farklı gece tanımları. Bu ilk deneme, standart günlük eşleştirme puanına dahil edilmez.",
+  "report": "reports/2026/12/2026-12-13.md",
+  "sources": [
+    {
+      "label": "MGM Ankara ilçe tahmini",
+      "url": "https://ankara.mgm.gov.tr/tahmin-tum-merkezler.aspx?i=ANKARA"
+    },
+    {
+      "label": "APRS gözlem ağı (yeniden teyit edilemedi)",
+      "url": "https://aprs.fi/"
+    }
+  ],
+  "days": [
+    {
+      "date": "2026-12-14",
+      "lead": 1,
+      "weather": "Parçalı bulutlu",
+      "rain_label": "Düşük",
+      "confidence": "Orta",
+      "tmin_range": [
+        -5,
+        -3
+      ],
+      "tmax_range": [
+        3,
+        5
+      ],
+      "tmin": null,
+      "tmax": null,
+      "rain_probability": null,
+      "rain_mm": null,
+      "rain_event": null,
+      "frost_probability": null,
+      "frost_event": null,
+      "wind_kmh": null,
+      "wind_direction": null,
+      "reference": {
+        "name": "MGM",
+        "tmin": -3,
+        "tmax": 5,
+        "rain_probability": null,
+        "frost_probability": null
+      }
+    },
+    {
+      "date": "2026-12-15",
+      "lead": 2,
+      "weather": "Karla karışık yağmur",
+      "rain_label": "Orta–yüksek",
+      "confidence": "Orta",
+      "tmin_range": [
+        -2,
+        -1
+      ],
+      "tmax_range": [
+        5,
+        6
+      ],
+      "tmin": null,
+      "tmax": null,
+      "rain_probability": null,
+      "rain_mm": null,
+      "rain_event": null,
+      "frost_probability": null,
+      "frost_event": null,
+      "wind_kmh": null,
+      "wind_direction": null,
+      "reference": {
+        "name": "MGM",
+        "tmin": -2,
+        "tmax": 6,
+        "rain_probability": null,
+        "frost_probability": null
+      }
+    },
+    {
+      "date": "2026-12-16",
+      "lead": 3,
+      "weather": "Çok bulutlu; erken kar ihtimali",
+      "rain_label": "Düşük–orta",
+      "confidence": "Orta–düşük",
+      "tmin_range": [
+        -2,
+        0
+      ],
+      "tmax_range": [
+        1,
+        3
+      ],
+      "tmin": null,
+      "tmax": null,
+      "rain_probability": null,
+      "rain_mm": null,
+      "rain_event": null,
+      "frost_probability": null,
+      "frost_event": null,
+      "wind_kmh": null,
+      "wind_direction": null,
+      "reference": {
+        "name": "MGM",
+        "tmin": -1,
+        "tmax": 3,
+        "rain_probability": null,
+        "frost_probability": null
+      }
+    },
+    {
+      "date": "2026-12-17",
+      "lead": 4,
+      "weather": "Az bulutlu; don",
+      "rain_label": "Düşük",
+      "confidence": "Orta",
+      "tmin_range": [
+        -7,
+        -5
+      ],
+      "tmax_range": [
+        1,
+        2
+      ],
+      "tmin": null,
+      "tmax": null,
+      "rain_probability": null,
+      "rain_mm": null,
+      "rain_event": null,
+      "frost_probability": null,
+      "frost_event": null,
+      "wind_kmh": null,
+      "wind_direction": null,
+      "reference": {
+        "name": "MGM",
+        "tmin": -7,
+        "tmax": 1,
+        "rain_probability": null,
+        "frost_probability": null
+      }
+    },
+    {
+      "date": "2026-12-18",
+      "lead": 5,
+      "weather": "Açık/parçalı bulutlu; don",
+      "rain_label": "Düşük",
+      "confidence": "Orta",
+      "tmin_range": [
+        -8,
+        -5
+      ],
+      "tmax_range": [
+        2,
+        3
+      ],
+      "tmin": null,
+      "tmax": null,
+      "rain_probability": null,
+      "rain_mm": null,
+      "rain_event": null,
+      "frost_probability": null,
+      "frost_event": null,
+      "wind_kmh": null,
+      "wind_direction": null,
+      "reference": {
+        "name": "MGM",
+        "tmin": -5,
+        "tmax": 3,
+        "rain_probability": null,
+        "frost_probability": null
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "lead": 6,
+      "weather": "Bulutlanma; yağış belirsiz",
+      "rain_label": "Belirsiz",
+      "confidence": "Düşük",
+      "tmin_range": [
+        -4,
+        -3
+      ],
+      "tmax_range": [
+        3,
+        6
+      ],
+      "tmin": null,
+      "tmax": null,
+      "rain_probability": null,
+      "rain_mm": null,
+      "rain_event": null,
+      "frost_probability": null,
+      "frost_event": null,
+      "wind_kmh": null,
+      "wind_direction": null,
+      "reference": null
+    },
+    {
+      "date": "2026-12-20",
+      "lead": 7,
+      "weather": "Güncel veri yetersiz",
+      "rain_label": "Belirsiz",
+      "confidence": "Çok düşük",
+      "tmin_range": null,
+      "tmax_range": null,
+      "tmin": null,
+      "tmax": null,
+      "rain_probability": null,
+      "rain_mm": null,
+      "rain_event": null,
+      "frost_probability": null,
+      "frost_event": null,
+      "wind_kmh": null,
+      "wind_direction": null,
+      "reference": null
+    }
+  ]
+}
