@@ -28,3 +28,5 @@ Her raporda gerçekten kullanılan ürünlerin bağlantıları, model koşum/ge�
 - [Open-Meteo](https://open-meteo.com/) ([CC BY 4.0](https://open-meteo.com/en/license)): ECMWF IFS, NOAA GFS ve DWD ICON; ayrı model anlık erişim kayıtları. Model çıktıları gözlem değildir. Ücretsiz amatör, ticari olmayan kullanım.
 - [Geçmiş model koşumları](https://open-meteo.com/en/docs/single-runs-api) ve [önceki gün tahminleri](https://open-meteo.com/en/docs/previous-runs-api): geriye dönük bağımsız araştırma adayı; fiili erişim teyit edilmeden kullanılmaz.
 - [NOAA GHCNh](https://www.ncei.noaa.gov/access/search/datasets/global-historical-climatology-network-hourly/) ve [MADIS](https://madis-data.ncep.noaa.gov/): ilave gözlem ve kalite kontrolü araştırma kaynakları; otomatik alım henüz kurulmadı.
+
+Aviation Weather Center METAR JSON API, IEM arşivine ek olarak son 96 saat için denenir. İki sağlayıcıda aynı istasyon ve zaman aynı gözlemdir; kabul edilmiş günlük kayıt değiştirilmez.
