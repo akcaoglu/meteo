@@ -4,42 +4,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Ankara ve Çankaya için yedi günlük hava tahmini ve tahmin başarısı.">
-<meta name="theme-color" content="#091522">
+<meta name="theme-color" content="#f2f6fa">
 <title>METEO | Ankara hava tahmini</title>
 <link rel="icon" type="image/svg+xml" href="icon.svg">
-<link rel="stylesheet" href="style.css?v=4">
-<script src="app.js?v=4" defer></script>
+<link rel="stylesheet" href="style.css?v=5">
+<script src="app.js?v=5" defer></script>
 </head>
 <body>
 <a class="skip" href="#forecast">İçeriğe geç</a>
 <header class="top"><div class="wrap mast">
 <a class="brand" href="./" aria-label="METEO ana sayfa"><img src="icon.svg" alt="" width="36" height="36"><span>meteo<span class="brand-dot">.</span></span></a>
 <nav aria-label="Ana menü"><a href="#forecast">Hava tahmini</a><a href="#performance">Tahmin başarısı</a><a href="#archive">Arşiv</a></nav>
-<span class="location"><span class="loc-dot"></span> Ankara, Türkiye</span>
+<label class="theme-control"><span>Tema</span><select id="theme" aria-label="Renk teması"><option value="system">Sistem</option><option value="light">Açık</option><option value="dark">Koyu</option></select></label>
 </div></header>
 <main class="wrap">
 <section class="hero" aria-labelledby="title">
 <div class="hero-art" aria-hidden="true"></div>
-<div class="hero-copy"><p class="eyebrow">YEREL HAVA TAHMİNİ</p><h1 id="title">Ankara<span>Çankaya</span></h1><div id="status" class="status" role="status">Tahmin yükleniyor…</div><div id="summary" class="hero-summary"></div><a id="hero-report" class="primary-link" href="https://github.com/akcaoglu/meteo/tree/main/reports">Günlük rapor <span aria-hidden="true">↗</span></a></div>
-<div id="featured" class="featured" aria-live="polite"><p class="muted">Tahmin yükleniyor…</p></div>
+<div class="hero-copy"><p class="eyebrow">YEREL HAVA TAHMİNİ</p><span class="project-tag">Deneysel · Amatör proje</span><h1 id="title">Ankara<span>Çankaya</span></h1><div id="status" class="status" role="status">Tahmin yükleniyor…</div><div id="summary" class="hero-summary"></div><a id="hero-report" class="primary-link" href="https://github.com/akcaoglu/meteo/tree/main/reports">Günlük rapor <span aria-hidden="true">↗</span></a></div>
+<div id="hero-day" class="hero-day"><p>Tahmin yükleniyor…</p></div>
 </section>
 <section id="forecast">
 <div class="section-title"><div><p class="eyebrow">HAFTA GÖRÜNÜMÜ</p><h2 id="forecast-title">7 günlük tahmin</h2></div><label class="filter">Rapor tarihi <select id="run-select" aria-label="Rapor tarihi"></select></label></div>
-<p class="hint">Ayrıntıları görmek için bir güne dokunun.</p>
-<div id="cards" class="forecast-grid" aria-label="Gün seçimi"></div>
-<div class="panel graph-panel"><div class="panel-head"><div><h3>Sıcaklık değişimi</h3><p class="muted">En düşük ve en yüksek sıcaklıklar</p></div><div class="legend"><span><i class="cold-dot"></i> En düşük</span><span><i class="warm-dot"></i> En yüksek</span></div></div><div id="temperature-chart"></div></div>
+<p class="hint">Bir gün seçerek sıcaklık, yağış ve rüzgar ayrıntılarına bakabilirsiniz.</p>
+<div id="cards" class="forecast-grid" role="group" aria-label="Gün seçimi"></div>
+<div id="featured" class="featured" aria-live="polite"></div>
+<div class="panel graph-panel"><div class="panel-head"><div><h3>Sıcaklık değişimi</h3><p class="muted">Günlere göre beklenen sıcaklıklar (°C)</p></div><div class="legend"><span><i class="cold-dot"></i> En düşük</span><span><i class="warm-dot"></i> En yüksek</span></div></div><div id="temperature-chart"></div><p class="muted chart-note">Aralıklar tahminin alt ve üst sınırlarını gösterir; eksik değerler çizilmez.</p></div>
 <details class="subdetails"><summary>Rapor ve kaynaklar</summary><div id="report-detail"></div></details>
 </section>
 <section id="performance">
-<div class="section-title"><div><p class="eyebrow">GERÇEK SONUÇLAR</p><h2>Tahmin başarısı</h2><p class="muted">Geçmiş tahminleri gerçekleşen ölçümlerle karşılaştırıyoruz.</p></div><label class="filter">Dönem <select id="period"><option value="all">Tüm dönem</option><option value="30">Son 30 gün</option><option value="90">Son 90 gün</option></select></label></div>
+<div class="section-title"><div><p class="eyebrow">ÖLÇÜMLERLE KARŞILAŞTIRMA</p><h2>Tahmin başarısı</h2><p class="muted">Geçmiş tahminleri gerçekleşen ölçümlerle karşılaştırıyoruz.</p></div><label class="filter">Dönem <select id="period"><option value="all">Tüm dönem</option><option value="30">Son 30 gün</option><option value="90">Son 90 gün</option></select></label></div>
 <div id="performance-state" class="performance-state"></div><div id="kpis" class="kpi-grid"></div>
-<div class="panel graph-panel"><div class="panel-head"><div><h3>Tahmin hatası</h3><p class="muted">Kaç gün önceden yapılan tahmin, ortalama kaç derece saptı?</p></div><div class="legend"><span><i class="cold-dot"></i> En düşük</span><span><i class="warm-dot"></i> En yüksek</span></div></div><div id="error-chart"></div></div>
+<div class="panel graph-panel"><div class="panel-head"><div><h3>Sıcaklık tahminindeki ortalama hata</h3><p class="muted">Kaç gün önceden yapılan tahmin, ortalama kaç derece saptı?</p></div><div class="legend"><span><i class="cold-dot"></i> En düşük</span><span><i class="warm-dot"></i> En yüksek</span></div></div><div id="error-chart"></div></div>
 <details class="subdetails"><summary>Ayrıntılı başarı istatistikleri</summary><div class="table-scroll"><table id="scores"><caption>Sıcaklık ve olay tahminleri</caption><thead><tr><th>Kaç gün önce</th><th>Beklenen / ölçülen</th><th>Min. MAE / n</th><th>Maks. MAE / n</th><th>Min. bias</th><th>Maks. RMSE</th><th>Yağış Brier / n</th><th>Don Brier / n</th></tr></thead><tbody></tbody></table></div><div id="extra"></div></details>
 <details class="subdetails"><summary>Geçmiş bir günün tahminleri</summary><label class="filter">Gün <select id="target-date"></select></label><div id="history"></div></details>
 <details class="subdetails"><summary>Tahmin yöntemini nasıl iyileştiriyoruz?</summary><div id="calibration"></div></details>
 </section>
 <section id="archive"><div class="section-title"><div><p class="eyebrow">GEÇMİŞ YAYINLAR</p><h2>Rapor arşivi</h2></div></div><div id="archive-list" class="archive-list"></div></section>
 </main>
-<footer class="wrap foot"><div class="foot-top"><a class="brand" href="./"><img src="icon.svg" width="32" height="32" alt=""><span>meteo<span class="brand-dot">.</span></span></a><nav aria-label="Proje bağlantıları"><a href="https://github.com/akcaoglu/meteo/blob/main/METHODOLOGY.md">Yöntem</a><a href="https://github.com/akcaoglu/meteo/blob/main/SOURCES.md">Kaynaklar</a><a href="https://github.com/akcaoglu/meteo">GitHub</a><a href="data/site.json">Açık veri</a></nav></div><p>Yapay zeka destekli deneysel hava tahmini. Resmi uyarılar için <a href="https://www.mgm.gov.tr/">Meteoroloji Genel Müdürlüğü</a>.</p></footer>
+<footer class="wrap foot"><div class="foot-top"><a class="brand" href="./"><img src="icon.svg" width="32" height="32" alt=""><span>meteo<span class="brand-dot">.</span></span></a><nav aria-label="Proje bağlantıları"><a href="https://github.com/akcaoglu/meteo/blob/main/METHODOLOGY.md">Yöntem</a><a href="https://github.com/akcaoglu/meteo/blob/main/SOURCES.md">Kaynaklar</a><a href="https://github.com/akcaoglu/meteo">GitHub</a><a href="data/site.json">Açık veri</a></nav></div><div class="about-project"><h2>Deneysel, amatör bir meteoroloji projesi</h2><p>METEO, yapay zeka desteğiyle hava tahminlerini ve bunların ne kadar isabetli olduğunu araştırır. Resmi bir meteoroloji hizmeti değildir. Önemli kararlar ve tehlikeli hava koşulları için <a href="https://www.mgm.gov.tr/">Meteoroloji Genel Müdürlüğünün</a> güncel tahmin ve uyarılarını esas alın.</p></div></footer>
 <noscript><p class="wrap">Günlük raporlar için <a href="https://github.com/akcaoglu/meteo/tree/main/reports">rapor arşivini açın.</a></p></noscript>
 </body></html>

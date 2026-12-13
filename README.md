@@ -1,6 +1,6 @@
 # METEO
 
-Ankara ve özellikle Çankaya için günlük, yerel hava tahmini.
+Ankara ve özellikle Çankaya için **deneysel, amatör bir meteoroloji projesi**. Günlük hava tahmini ve tahminlerin gerçekleşen ölçümlerle karşılaştırılması.
 
 **[Web sitesini aç →](https://akcaoglu.github.io/meteo/)**
 
@@ -10,4 +10,4 @@ Günlük yayın saati: 06.30 (Türkiye saati).
 
 [Yöntem](METHODOLOGY.md) · [Kaynaklar](SOURCES.md) · [Doğrulama](verification/README.md) · [Açık veri](data/README.md) · [Değişiklikler](CHANGELOG.md)
 
-Yapay zeka destekli deneysel tahmin. Resmi uyarılar için [Meteoroloji Genel Müdürlüğü](https://www.mgm.gov.tr/).
+METEO yapay zeka desteğiyle yürütülür; resmi meteoroloji hizmeti değildir. Önemli kararlar ve tehlikeli hava koşullarında [Meteoroloji Genel Müdürlüğünün](https://www.mgm.gov.tr/) güncel tahmin ve uyarılarını esas alın.

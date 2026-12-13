@@ -1,5 +1,10 @@
 # Yöntem ve yayın değişiklikleri
 
+## 2026-12-13 — 0.5 site
+
+- Açık/koyu/sistem teması, okunabilir renkler, dokunmatik ve klavye kullanımı, etiketli grafikler ve mobil gün ayrıntıları.
+- Projenin deneysel ve amatör niteliği açıkça belirtiliyor. Tahminler ve hesaplama yöntemi değişmedi.
+
 ## 2026-12-13 — 0.4 site
 
 - Mobil uyumlu yeni görünüm; gün seçimi, sıcaklık kartları ve sadeleştirilmiş başarı paneli.
