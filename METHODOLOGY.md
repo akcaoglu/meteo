@@ -1,6 +1,6 @@
 # Tahmin metodolojisi
 
-Sürüm 0.2 — 13 Aralık 2026. Başlangıç yöntem çerçevesidir; sürekli veri erişimi, uygulama ve tahmin becerisi henüz doğrulanmamıştır. Raporlarda gerçekten kullanılan kaynak ve yöntemler ayrıca belirtilir.
+Sürüm 0.3 — 13 Aralık 2026. Standart veri sözleşmesi ve deterministik doğrulama altyapısı eklenmiştir; sürekli veri erişimi ve tahmin becerisi henüz doğrulanmamıştır. Raporlarda gerçekten kullanılan kaynak ve yöntemler ayrıca belirtilir.
 
 ## Kapsam
 
@@ -29,6 +29,10 @@ Her raporda yayın ve veri zamanları, temel beklenti, son gözlemler, yedi gün
 ## Doğrulama ve değişiklik yönetimi
 
 [Doğrulama ilkeleri](verification/README.md) uyarınca tahminler eşleşen zaman ve konumdaki gözlemlerle karşılaştırılır. Sonuçları iyileştirdiği gösterilmedikçe yeni kalibrasyon yöntemi üretime alınmaz. Yöntem değişiklikleri tarih ve gerekçeyle kaydedilir. Rapor düzeltmeleri özgün tahminin izini korur.
+
+## Standart veri ve sayısal doğrulama
+
+[Veri sözleşmesi](data/README.md) ve [Python doğrulama motoru](verification/build.py) kullanılır. Birincil sabit anonim istasyon A yerel karşılaştırma hedefidir; istasyon B ve diğer gözlemler destekleyicidir, A yerine sessizce geçirilmez. Alan tahmini ile tek nokta ölçümü arasındaki temsil hatası dikkate alınır. D+1…D+7 yerel takvim günleri ayrı kaydedilir. 13 Aralık deneme raporu standart zaman eşleşmesine uygun olmadığından puanlanmaz. Olasılık, yağış ≥1 mm/gün veya don min <0 °C olay tanımıyla eşleşmiyorsa sayısal skor hesaplanmaz. İleri-zaman testinde ölçümün kullanılabilirlik zamanı denetlenir. Kalibrasyon adayları yeterli bağımsız veri ve ayrı inceleme olmadan yürürlüğe girmez. [Yöntem değişiklikleri](CHANGELOG.md).
 
 ## Sınırlılıklar
 

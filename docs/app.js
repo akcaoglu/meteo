@@ -1,0 +1,45 @@
+"use strict";
+const $=id=>document.getElementById(id), repo="https://github.com/akcaoglu/meteo/blob/main/";
+const num=x=>typeof x==="number"&&Number.isFinite(x), fmt=(x,n=1)=>num(x)?x.toLocaleString("tr-TR",{maximumFractionDigits:n}):"—", pct=x=>num(x)?fmt(x*100,0)+"%":"—";
+const el=(tag,txt,cls)=>{const x=document.createElement(tag);if(txt!==undefined)x.textContent=txt;if(cls)x.className=cls;return x};
+const link=(label,url)=>{const x=el("a",label);if(typeof url==="string"&&/^https:\/\//.test(url))x.href=url;return x};
+const clear=(id)=>{const x=$(id);x.replaceChildren();return x};
+const dayfmt=s=>new Intl.DateTimeFormat("tr-TR",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"}).format(new Date(s+"T12:00:00Z"));
+const val=(x,r)=>num(x)?fmt(x)+"°":Array.isArray(r)?fmt(r[0])+"…"+fmt(r[1])+"°":"—";
+const symbol=s=>/kar|donan yağmur/i.test(s)?"❄":/yağmur|sağanak/i.test(s)?"☂":/az bulut|açık|güneş/i.test(s)?"☀":/bulut/i.test(s)?"☁":"·";
+const svg=(tag,attrs={},txt)=>{const e=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(txt!==undefined)e.textContent=txt;return e};
+function plot(id,rows,series,unit){
+ const root=clear(id), valid=rows.flatMap(r=>series.flatMap(s=>{let v=s.get(r);return Array.isArray(v)?v.filter(num):num(v)?[v]:[]}));
+ if(!valid.length){root.append(el("p","Gösterilecek yeterli ölçüm veya tahmin henüz yok.","muted"));return}
+ const w=690,h=rows.length*35+68,left=95,right=34,lo=Math.floor(Math.min(0,...valid)),hi=Math.ceil(Math.max(1,...valid)),x=v=>left+(v-lo)/(hi-lo)*(w-left-right);
+ const chart=svg("svg",{viewBox:"0 0 "+w+" "+h,role:"img","aria-label":id==="temperature-chart"?"Günlere göre minimum ve maksimum sıcaklık":"Günlere göre ortalama mutlak sıcaklık hatası"});
+ for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4;chart.append(svg("line",{x1:x(v),x2:x(v),y1:24,y2:h-27,stroke:"#d6e0e7","stroke-dasharray":"3 3"}),svg("text",{x:x(v),y:17,"text-anchor":"middle","font-size":"11",fill:"#526879"},fmt(v)+unit))}
+ rows.forEach((r,i)=>{const y=39+i*35;chart.append(svg("text",{x:4,y:y+5,fill:"#183247","font-size":"12"},r.label));
+ series.forEach((s,j)=>{let v=s.get(r),yy=y+(j-.5)*9;if(Array.isArray(v)&&v.length===2&&v.every(num)){chart.append(svg("line",{x1:x(v[0]),x2:x(v[1]),y1:yy,y2:yy,stroke:s.color,"stroke-width":"6","stroke-linecap":"round"}));}
+ else if(num(v)){chart.append(svg("line",{x1:x(0),x2:x(v),y1:yy,y2:yy,stroke:s.color,"stroke-width":"4","stroke-opacity":".45"}),svg("circle",{cx:x(v),cy:yy,r:4,fill:s.color}));}
+ })});root.append(chart,el("p",series.map(s=>s.label).join(" · "),"muted"));
+}
+let data;
+function renderRun(r){
+ const today=new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Istanbul"}),status=$("status");
+ status.textContent=(r.status==="deneme"?"Deneme yayını":"Yayın")+" · "+r.issued_date+(r.issued_date<today?" · Arşiv / son yayın eski":"")+" · "+(r.issued_at?new Date(r.issued_at).toLocaleString("tr-TR",{timeZone:"Europe/Istanbul"}):"Saat kaydı yok");
+ const sum=clear("summary");sum.append(el("strong",r.summary),el("p",r.limitations,"muted"));
+ const cards=clear("cards");for(const d of r.days){const a=el("article",undefined,"day");a.append(el("h3",dayfmt(d.date)),el("div",symbol(d.weather),"symbol"),el("p",d.weather));let t=el("div",undefined,"temp");t.append(el("span",val(d.tmin,d.tmin_range),"cool"),document.createTextNode(" / "),el("span",val(d.tmax,d.tmax_range),"warm"));a.append(t,el("small","Yağış: "+(num(d.rain_probability)?pct(d.rain_probability):d.rain_label)),el("small","Rüzgar: "+(num(d.wind_kmh)?fmt(d.wind_kmh)+" km/sa "+(d.wind_direction||""):"—")),el("small","Güven: "+d.confidence));cards.append(a)}
+ plot("temperature-chart",r.days.map(d=>({...d,label:dayfmt(d.date)})),[{label:"Mavi: minimum",color:"#246bb2",get:d=>d.tmin_range||d.tmin},{label:"Turuncu: maksimum",color:"#a65c16",get:d=>d.tmax_range||d.tmax}],"°");
+ const detail=clear("report-detail");detail.append(el("h3","Rapor ve veri kaynakları"),link("Günlük raporun tamamı ↗",repo+r.report),el("p","Yöntem sürümü: "+r.method,"muted"));for(const s of r.sources||[])detail.append(el("p").appendChild(link(s.label,s.url)).parentNode);
+}
+function table(root,heads,rows){const wrap=el("div",undefined,"table-scroll"),t=el("table"),thead=el("thead"),tr=el("tr");heads.forEach(h=>tr.append(el("th",h)));thead.append(tr);t.append(thead);const body=el("tbody");rows.forEach(row=>{const line=el("tr");row.forEach(v=>line.append(el("td",String(v))));body.append(line)});t.append(body);wrap.append(t);root.append(wrap)}
+function renderMetrics(){
+ const m=data.metrics,period=$("period").value,rows=period==="all"?m.all:m.rolling[period],one=rows.find(x=>x.lead===1),seven=rows.find(x=>x.lead===7);
+ const k=clear("kpis");for(const [label,value,n] of [["1 gün min. MAE",fmt(one.tmin.mae)+" °C",one.tmin.n],["1 gün maks. MAE",fmt(one.tmax.mae)+" °C",one.tmax.n],["7 gün maks. MAE",fmt(seven.tmax.mae)+" °C",seven.tmax.n],["1 gün yağış Brier",fmt(one.rain.brier,3),one.rain.n]]){const a=el("div",undefined,"kpi");a.append(el("small",label,"muted"),el("strong",n?value:"Veri bekleniyor"),el("small","n = "+n,"muted"));k.append(a)}
+ plot("error-chart",rows.map(r=>({...r,label:r.lead+". gün"})),[{label:"Mavi: min. MAE",color:"#246bb2",get:r=>r.tmin.mae},{label:"Turuncu: maks. MAE",color:"#a65c16",get:r=>r.tmax.mae}],"°");
+ const body=$("scores").querySelector("tbody");body.replaceChildren();
+ for(const r of rows){const tr=el("tr");[r.lead+" gün",r.due+" / "+r.observed,fmt(r.tmin.mae)+" / "+r.tmin.n,fmt(r.tmax.mae)+" / "+r.tmax.n,fmt(r.tmin.bias),fmt(r.tmax.rmse),fmt(r.rain.brier,3)+" / "+r.rain.n,fmt(r.frost.brier,3)+" / "+r.frost.n].forEach(x=>tr.append(el("td",x)));body.append(tr)}
+ const extra=clear("extra");extra.append(el("p","Referans karşılaştırmaları aynı örneklemde hesaplanır. Kapsama oranı, tahmin aralıklarının kalibrasyon garantisi değildir.","muted"));
+ table(extra,["Ufuk","Min. RMSE","Maks. bias","Min./maks. kapsama (n)","Maks. referans MAE / n","Maks. MAE skill","Yağış BSS","Yağış POD/FAR/CSI","Don POD/FAR/CSI","Yağış mm MAE / n","Rüzgar MAE / n"],rows.map(r=>[r.lead,fmt(r.tmin.rmse),fmt(r.tmax.bias),pct(r.tmin.range_coverage)+" ("+r.tmin.range_n+") / "+pct(r.tmax.range_coverage)+" ("+r.tmax.range_n+")",fmt(r.tmax.reference_mae)+" / "+r.tmax.paired_n,pct(r.tmax.mae_skill),fmt(r.rain.brier_skill,3),[r.rain.pod,r.rain.far,r.rain.csi].map(pct).join(" / "),[r.frost.pod,r.frost.far,r.frost.csi].map(pct).join(" / "),fmt(r.rain_mm.mae)+" / "+r.rain_mm.n,fmt(r.wind_kmh.mae)+" / "+r.wind_kmh.n]));
+ extra.append(el("h3","Aylık gelişim (tüm ufuklar, örneklem karışımı değişebilir)"));table(extra,["Ay","Min. MAE / n","Maks. MAE / n","Yağış Brier / n"],m.monthly.map(r=>[r.month,fmt(r.tmin.mae)+" / "+r.tmin.n,fmt(r.tmax.mae)+" / "+r.tmax.n,fmt(r.rain.brier,3)+" / "+r.rain.n]));
+ const cal=clear("calibration");cal.append(el("p","Doğrulanmış sıcaklık günü: "+m.unique_observation_days+". Adaylar geçmiş veriye dayalı ileri-zaman testinde değerlendirilir; otomatik olarak etkinleştirilmez."));
+ if(!m.calibration.length)cal.append(el("p","Henüz kalibrasyon için eşleşmiş ham model ve gözlem yok.","muted"));else table(cal,["Referans","Değişken","Ufuk","Test n","Ham MAE","Düzeltilmiş MAE","Durum"],m.calibration.map(c=>[c.reference,c.field,c.lead,c.n,fmt(c.raw_mae),fmt(c.corrected_mae),c.status==="review_candidate"?"İnceleme adayı":"Yetersiz veri / kazanç yok"]));
+}
+function renderHistory(){const root=clear("history"),date=$("target-date").value;const rows=data.metrics.daily.filter(r=>r.date===date).sort((a,b)=>b.lead-a.lead);if(!rows.length){root.append(el("p","Henüz vadesi gelmiş standart tahmin kaydı yok.","muted"));return}table(root,["Yayın","Ufuk","Min. tahmin / ölçüm","Maks. tahmin / ölçüm","Yağış olasılığı / ölçüm mm"],rows.map(r=>[r.issue,r.lead,fmt(r.tmin)+" / "+fmt(r.tmin_observed),fmt(r.tmax)+" / "+fmt(r.tmax_observed),pct(r.rain_probability)+" / "+fmt(r.rain_observed)]))}
+fetch("data/site.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("veri");return r.json()}).then(d=>{data=d;if(!d.runs.length)throw Error("rapor yok");const s=$("run-select"),archive=clear("archive-list");for(const r of d.runs){const opt=el("option",r.issued_date+(r.status==="deneme"?" · deneme":""));opt.value=r.id;s.append(opt);const a=link(r.issued_date+" — "+r.summary,repo+r.report);a.className="archive-row";archive.append(a)}s.addEventListener("change",()=>renderRun(d.runs.find(r=>r.id===s.value)));renderRun(d.runs[0]);$("period").addEventListener("change",renderMetrics);renderMetrics();const target=$("target-date");for(const date of [...new Set(d.metrics.daily.map(r=>r.date))].sort().reverse()){const option=el("option",date);option.value=date;target.append(option)}target.disabled=!target.options.length;target.addEventListener("change",renderHistory);renderHistory()}).catch(()=>{$("status").textContent="Site verisi yüklenemedi. Günlük rapor arşivine bakın.";clear("summary").append(link("GitHub rapor arşivi ↗","https://github.com/akcaoglu/meteo/tree/main/reports"))});
