@@ -25,12 +25,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 0
       - name: Test and collect real data
         run: |
           python3 -m unittest discover -s verification -p 'test_*.py'
           python3 verification/reference_collect.py
           python3 verification/auto_forecast.py
           python3 verification/build.py
+          git restore -- docs/data/site.json
       - name: Commit data and original daily forecast
         run: |
           git config user.name 'meteo-data[bot]'
