@@ -56,6 +56,23 @@ def archive(station,asof,days):
     end=asof.astimezone(UTC).date()+timedelta(days=1);start=end-timedelta(days=days+2)
     params={"station":station,"data":"tmpc","year1":start.year,"month1":start.month,"day1":start.day,"year2":end.year,"month2":end.month,"day2":end.day,"tz":"Etc/UTC","format":"onlycomma","latlon":"no","elev":"no","missing":"M","trace":"T","direct":"no","report_type":[3,4]}
     return daily(parse_iem(get(IEM,params),station,asof),station,asof)
+def awc(station,asof):
+    raw=json.loads(get("https://aviationweather.gov/api/data/metar",{"ids":station,"format":"json","hours":96}))
+    if not isinstance(raw,list):raise ValueError("unexpected METAR format")
+    bytime=defaultdict(set)
+    for r in raw:
+        if r.get("icaoId")!=station:continue
+        value=number(r.get("temp"));epoch=number(r.get("obsTime"))
+        if epoch is None or value is None or not -55<=value<=55:continue
+        try:t=datetime.fromtimestamp(epoch,UTC)
+        except (ValueError,OverflowError,OSError):continue
+        if t<=asof:bytime[t].add(value)
+    rows=daily([(t,next(iter(v))) for t,v in sorted(bytime.items()) if len(v)==1],station,asof)
+    for r in rows:
+        r["source"]="NOAA Aviation Weather Center / METAR"
+        r["source_url"]="https://aviationweather.gov/data/api/"
+    return rows
+
 def normalize_model(raw,day,model,point,asof):
     if raw.get("timezone")!="Europe/Istanbul" or raw.get("utc_offset_seconds")!=10800:raise ValueError("timezone mismatch")
     units=raw["daily_units"]
@@ -97,6 +114,16 @@ def main():
                 write(path,r);new+=1
             states.append({"source":"IEM "+station,"status":"available" if rows else "empty","days":len(rows),"qc_days":sum(r["temp_qc"] for r in rows),"new_or_improved":new})
         except Exception as e:states.append({"source":"IEM "+station,"status":"failed","error_type":type(e).__name__})
+        try:
+            recent=awc(station,now); new=0
+            for r in recent:
+                path=base/"observations"/station/(r["date"]+".json")
+                if path.exists():
+                    old=json.loads(path.read_text())
+                    if old.get("temp_qc") or old["hour_bins"]>=r["hour_bins"] and not r["temp_qc"]:continue
+                write(path,r);new+=1
+            states.append({"source":"AWC "+station,"status":"available" if recent else "empty","days":len(recent),"qc_days":sum(r["temp_qc"] for r in recent),"new_or_improved":new})
+        except Exception as e:states.append({"source":"AWC "+station,"status":"failed","error_type":type(e).__name__})
     for model in MODELS:
         for point in TARGETS:
             path=base/"models"/day/(MODELS[model][1]+"-"+point+".json")
