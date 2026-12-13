@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "id": "2026-12-13",
+  "status": "limited",
+  "summary": "Yerel APRS paketleri sonradan incelendi. Soğuma ve bir istasyonda yükselen basınç sinyali gece donu riskini destekliyor. Paket saati uyumsuzluğu nedeniyle kesin ölçüm zamanı ve günlük ekstrem değerler doğrulanamadı.",
+  "effect": "İlk yayımlanan tahmin değiştirilmedi; gözlemler kısa vadeli nitel değerlendirmeyi destekliyor. Bu inceleme özgün tahminin APRS ile üretildiği anlamına gelmez.",
+  "source": "https://aprs.fi/",
+  "reviewed_at": "2026-12-13T18:12:31+03:00"
+}

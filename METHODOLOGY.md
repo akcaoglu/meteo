@@ -2,7 +2,7 @@
 
 METEO, tahminleri ve gerçekleşen ölçümleri karşılaştıran deneysel, amatör bir meteoroloji projesidir; resmi meteoroloji hizmeti değildir.
 
-Sürüm 0.3 — 13 Aralık 2026. Standart veri sözleşmesi ve deterministik doğrulama altyapısı eklenmiştir; sürekli veri erişimi ve tahmin becerisi henüz doğrulanmamıştır. Raporlarda gerçekten kullanılan kaynak ve yöntemler ayrıca belirtilir.
+Sürüm 0.6 — 13 Aralık 2026. Standart veri sözleşmesi ve deterministik doğrulama altyapısı eklenmiştir; sürekli veri erişimi ve tahmin becerisi henüz doğrulanmamıştır. Raporlarda gerçekten kullanılan kaynak ve yöntemler ayrıca belirtilir.
 
 ## Kapsam
 
@@ -17,6 +17,10 @@ Yerel APRS meteoroloji istasyonlarının güncel, günlük, haftalık, aylık ve
 Ankara merkezinden yaklaşık 50 km içindeki sabit meteoroloji istasyonları yerel gözlem adayıdır; 50–200 km çevresindeki istasyonlar hava akışı ve cephelerin bölgesel gelişimi için değerlendirilir. Yeni adaylar periyodik olarak araştırılır. Bir istasyonun WX sembolüyle işaretlenmesi, gerçek ve güvenilir dış hava ölçümü yaptığını kanıtlamaz. Son ölçüm zamanı, 24 saatlik ve haftalık süreklilik, sensör koşulları ve bağımsız referanslarla uyum parametre bazında kontrol edilir. Üç saatten eski veri anlık gözlem olarak kullanılmaz; 24 saatten eski veri yalnız tarihsel bağlamda değerlendirilir. Cihaz içi sıcaklık, farklı basınç referansı, hareketli istasyon, yinelenen veya model kökenli yayın ayrıştırılır. Bölgesel gözlemler Ankara'nın yerel sıcaklığına doğrudan ortalanmaz. MGM istasyonları ve erişilebilen havalimanı METAR gözlemleri bağımsız referans olarak değerlendirilir; aynı verinin farklı ağlardan tekrarı bağımsız gözlem değildir. Adayların fiili veri erişimi ve performansı henüz doğrulanmamıştır.
 
 Kamusal raporlarda amatör istasyonlar sabit anonim kodlarla gösterilir; çağrı işaretleri, doğrudan istasyon bağlantıları ve gereksiz kesin konum bilgileri yayımlanmaz. Kaynak ağına genel atıf yapılır.
+
+## Yerel gözlemlerin tahmine katkısı
+
+APRS gözlemleri ilk araştırma adımıdır. Ana web grafikleri erişilemediğinde meşru alternatif arşivde son paketler ve sayfalanmış geçmiş incelenir. Paket zamanı, alım zamanı ve erişim zamanı ayrılır; UTC ve TSİ dönüştürülür. Zaman uyumsuzluğu ölçüm bazlı skoru engeller; alım sırasına göre eğilim yalnız nitel bağlam olarak işaretlenir. [Paket çözümleyici](verification/aprs_weather.py) birimleri dönüştürür, yinelenen kayıtları ayıklar, zaman uygunluğunu kontrol eder. Ham paketler özel çalışma alanında kalır. Her rapor yerel verinin kullanılıp kullanılmadığını ve tahmine etkisini belirtir. Yerel gözlem öncesi aynı koşuma ait model tahmini saklanır; ölçüm geldiğinde iki tahmin aynı örneklemde karşılaştırılır. İlk günden gözleme dayalı bir sayısal düzeltme varsayılmaz.
 
 ## Bölgesel modeller ve tahmin
 
