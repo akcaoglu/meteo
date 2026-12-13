@@ -185,6 +185,8 @@ def main():
     runs=load("forecasts"); obs=load("observations")
     asof=datetime.now(TZ).date().isoformat()
     payload=build(runs,obs,asof)
+    from reference_score import build_reference
+    payload['reference_network']=build_reference(ROOT,asof)
     payload["reviews"]={r["id"]:r for r in load("reviews")}
     output=ROOT/"docs"/"data"/"site.json";output.parent.mkdir(parents=True,exist_ok=True)
     output.write_text(json.dumps(payload,ensure_ascii=False,allow_nan=False,indent=2)+"\n",encoding="utf-8")

@@ -1,0 +1,110 @@
+"""Public reference network and prospective model snapshots. No APRS identities."""
+import csv, io, json, math, statistics, time
+from collections import defaultdict
+from datetime import datetime, timedelta, timezone, date
+from pathlib import Path
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
+from zoneinfo import ZoneInfo
+ROOT=Path(__file__).resolve().parents[1]
+TZ=ZoneInfo("Europe/Istanbul")
+UTC=timezone.utc
+STATIONS={"LTAC":(40.1281,32.9951,949),"LTAD":(39.9498,32.6886,809)}
+TARGETS={"cankaya":(39.90,32.85,None),**STATIONS} # public district point, not amateur station
+MODELS={"ECMWF IFS":("ecmwf","ecmwf_ifs025"),"NOAA GFS":("gfs","gfs_seamless"),"DWD ICON":("dwd-icon","icon_seamless")}
+IEM="https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py"
+OM="https://open-meteo.com/"
+def get(url,params):
+    request=Request(url+"?"+urlencode(params,doseq=True),headers={"User-Agent":"METEO amateur research (github.com/akcaoglu/meteo)"})
+    with urlopen(request,timeout=40) as r:
+        return r.read(12_000_000).decode("utf-8-sig")
+def number(v):
+    try:
+        x=float(v)
+        return x if math.isfinite(x) else None
+    except (ValueError,TypeError):return None
+def parse_iem(body,station,asof):
+    # UTC archive; report types 3/4; exact duplicate reports are not separate samples.
+    clean="\n".join(line for line in body.splitlines() if not line.startswith("#"))
+    reader=csv.DictReader(io.StringIO(clean))
+    if not {"station","valid","tmpc"}.issubset(reader.fieldnames or []):raise ValueError("unexpected IEM schema")
+    bytime=defaultdict(set)
+    for r in reader:
+        if r["station"]!=station:continue
+        try:t=datetime.strptime(r["valid"],"%Y-%m-%d %H:%M").replace(tzinfo=UTC)
+        except ValueError:continue
+        temp=number(r["tmpc"])
+        if t<=asof and temp is not None and -55<=temp<=55:bytime[t].add(temp)
+    # Disagreeing duplicate temperature for one timestamp is not resolved arbitrarily.
+    return [(t,next(iter(v))) for t,v in sorted(bytime.items()) if len(v)==1]
+def daily(rows,station,asof):
+    groups=defaultdict(list)
+    for t,v in rows:
+        local=t.astimezone(TZ)
+        if local.date()<asof.astimezone(TZ).date():groups[local.date()].append((local,v))
+    out=[]
+    for d,a in sorted(groups.items()):
+        start=datetime.combine(d,datetime.min.time(),TZ);end=start+timedelta(days=1)
+        times=[start]+[t for t,_ in a]+[end]
+        gap=max((y-x).total_seconds()/3600 for x,y in zip(times,times[1:]))
+        bins=len({t.hour for t,_ in a})
+        # Sampled extrema only, not continuous instrument min/max.
+        qc=bins>=22 and gap<=2.5
+        out.append({"schema":1,"station":station,"date":d.isoformat(),"available_at":asof.isoformat(),"source":"Iowa Environmental Mesonet / METAR","source_url":"https://mesonet.agron.iastate.edu/request/download.phtml?network=TR__ASOS","kind":"sampled_temperature_extrema","count":len(a),"hour_bins":bins,"max_gap_hours":round(gap,3),"temp_qc":qc,"tmin":min(v for _,v in a) if qc else None,"tmax":max(v for _,v in a) if qc else None})
+    return out
+def archive(station,asof,days):
+    end=asof.astimezone(UTC).date()+timedelta(days=1);start=end-timedelta(days=days+2)
+    params={"station":station,"data":"tmpc","year1":start.year,"month1":start.month,"day1":start.day,"year2":end.year,"month2":end.month,"day2":end.day,"tz":"Etc/UTC","format":"onlycomma","latlon":"no","elev":"no","missing":"M","trace":"T","direct":"no","report_type":[3,4]}
+    return daily(parse_iem(get(IEM,params),station,asof),station,asof)
+def normalize_model(raw,day,model,point,asof):
+    if raw.get("timezone")!="Europe/Istanbul" or raw.get("utc_offset_seconds")!=10800:raise ValueError("timezone mismatch")
+    units=raw["daily_units"]
+    if units["temperature_2m_min"]!="°C" or units["temperature_2m_max"]!="°C" or units["precipitation_sum"]!="mm":raise ValueError("unit mismatch")
+    d=raw["daily"]; index={s:i for i,s in enumerate(d["time"])}
+    days=[]
+    for k in range(1,8):
+        valid=(day+timedelta(days=k)).isoformat();i=index.get(valid)
+        def at(f):
+            return number(d[f][i]) if i is not None else None
+        lo,hi,rain=at("temperature_2m_min"),at("temperature_2m_max"),at("precipitation_sum")
+        if lo is not None and hi is not None and lo>hi:lo=hi=None
+        days.append({"date":valid,"lead":k,"tmin":lo,"tmax":hi,"rain_mm":rain if rain is not None and rain>=0 else None})
+    if not any(x["tmin"] is not None and x["tmax"] is not None for x in days):raise ValueError("empty forecast")
+    return {"model":model,"point":point,"retrieved_at":asof.isoformat(),"run_initialized_at":None,"kind":"prospective_live_api_snapshot","source_url":"https://open-meteo.com/","days":days}
+def snapshot(model,point,asof):
+    endpoint,code=MODELS[model];lat,lon,elev=TARGETS[point]
+    params={"latitude":lat,"longitude":lon,"timezone":"Europe/Istanbul","forecast_days":8,"daily":"temperature_2m_min,temperature_2m_max,precipitation_sum","models":code}
+    if elev is not None:params["elevation"]=elev
+    raw=json.loads(get("https://api.open-meteo.com/v1/"+endpoint,params))
+    retrieved=datetime.now(TZ)
+    if retrieved.date()!=asof.date():raise ValueError("publication day changed")
+    return normalize_model(raw,asof.date(),model,point,retrieved)
+def write(path,value):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    path.write_text(json.dumps(value,ensure_ascii=False,indent=2,allow_nan=False)+"\n",encoding="utf-8")
+def main():
+    now=datetime.now(TZ);day=now.date().isoformat(); base=ROOT/"data"/"reference"
+    states=[]
+    for station in STATIONS:
+        try:
+            rows=archive(station,now,30); new=0
+            for r in rows:
+                path=base/"observations"/station/(r["date"]+".json")
+                if path.exists():
+                    old=json.loads(path.read_text())
+                    # Keep first accepted version; fill missing days, never overwrite accepted extrema.
+                    if old.get("temp_qc") or old["hour_bins"]>=r["hour_bins"] and not r["temp_qc"]:continue
+                write(path,r);new+=1
+            states.append({"source":"IEM "+station,"status":"available" if rows else "empty","days":len(rows),"qc_days":sum(r["temp_qc"] for r in rows),"new_or_improved":new})
+        except Exception as e:states.append({"source":"IEM "+station,"status":"failed","error_type":type(e).__name__})
+    for model in MODELS:
+        for point in TARGETS:
+            path=base/"models"/day/(MODELS[model][1]+"-"+point+".json")
+            if path.exists():
+                states.append({"source":model+" "+point,"status":"retained"});continue
+            try:
+                r=snapshot(model,point,now);write(path,r);states.append({"source":model+" "+point,"status":"available","days":sum(d["tmin"] is not None and d["tmax"] is not None for d in r["days"])})
+            except Exception as e:states.append({"source":model+" "+point,"status":"failed","error_type":type(e).__name__})
+    write(base/"status.json",{"checked_at":datetime.now(TZ).isoformat(),"sources":states})
+    print(json.dumps(states,ensure_ascii=False))
+if __name__=="__main__":main()

@@ -1,5 +1,10 @@
 # Yöntem ve yayın değişiklikleri
 
+## 2026-12-13 — 0.7 açık veri ağı
+
+- GitHub Actions üzerinden günlük METAR arşivi ve üç bağımsız model ailesi için ayrı anlık kayıtlar; kaynak erişim durumu ve ölçüm kalitesi kaydı.
+- Havalimanı konumuna özgü model doğrulaması, ortak örneklem karşılaştırması ve siteye ayrı sonuç bölümü. İlk gerçek erişim ve ölçüm birikimi otomatik çalışmada sınanır.
+
 ## 2026-12-13 — 0.6 yerel gözlem
 
 - Alternatif APRS paket erişimi doğrulandı; zaman damgası uyuşmazlıkları tespit edildi.

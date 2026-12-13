@@ -2,7 +2,7 @@
 
 METEO, tahminleri ve gerçekleşen ölçümleri karşılaştıran deneysel, amatör bir meteoroloji projesidir; resmi meteoroloji hizmeti değildir.
 
-Sürüm 0.6 — 13 Aralık 2026. Standart veri sözleşmesi ve deterministik doğrulama altyapısı eklenmiştir; sürekli veri erişimi ve tahmin becerisi henüz doğrulanmamıştır. Raporlarda gerçekten kullanılan kaynak ve yöntemler ayrıca belirtilir.
+Sürüm 0.7 — 13 Aralık 2026. Standart veri sözleşmesi ve deterministik doğrulama altyapısı eklenmiştir; sürekli veri erişimi ve tahmin becerisi henüz doğrulanmamıştır. Raporlarda gerçekten kullanılan kaynak ve yöntemler ayrıca belirtilir.
 
 ## Kapsam
 
@@ -43,3 +43,9 @@ Her raporda yayın ve veri zamanları, temel beklenti, son gözlemler, yedi gün
 ## Sınırlılıklar
 
 APRS verilerine, model ve gözlem kaynaklarına sürekli erişim garanti değildir. Ölçüm hatası, temsil hatası, model çözünürlüğü ve değişen atmosferik koşullar özellikle uzun tahmin ufkunda belirsizlik doğurur. Bu deneysel çalışma resmi uyarıların yerine geçmez.
+
+## Bağımsız referans ağı
+
+Her gün GitHub Actions, IEM'den son yaklaşık 30 günlük METAR sıcaklık ölçümlerini alır; LTAC ve LTAD için ayrı yerel takvim günü özeti üretir. En az 22 saat kutusu ve gün sınırları dahil en çok 2,5 saat boşluk şartı uygulanır. Aynı zamandaki çelişkili ölçümler dışlanır; günlük uç değerler örneklenmiş uçlardır, cihazın kesintisiz ekstremi değildir. Yağış ölçümü yoksa sıfır yağış varsayılmaz. Kabul edilmiş günlük kayıt korunur. İlk erişim zamanı geriye alınmaz.
+
+ECMWF IFS, GFS ve ICON için Çankaya genel konumunda ve her iki havalimanında D+1…D+7 model çıktıları günlük erişim zamanında kaydedilir. Koşum başlangıcı API tarafından doğrulanamıyorsa null bırakılır. Aynı gün ilk geçerli kayıt korunur. Havalimanı tahminleri yalnız kendi istasyonlarının ölçümleriyle sınanır; Çankaya veya APRS birincil başarı puanına karıştırılmaz. Model karşılaştırmasında hem model başına n hem üç modelin ortak örnekleminde MAE gösterilir. Geriye dönük gözlem alımı, geriye dönük tahmin uydurmak için kullanılmaz. Yeniden analiz gerçek gözlem sayılmaz. [Kaynaklar](SOURCES.md).

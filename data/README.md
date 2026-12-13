@@ -18,3 +18,8 @@ Bu dosya kamusal veri biçimini tanımlar. İstasyon kimlik eşlemesi ve özel e
 ## Yerel gözlem katkısı (14 Aralık 2026 ve sonrası)
 
 Her düzenli tahmin kaydında `aprs` alanı zorunlu: `status` (used/limited/unavailable), `summary` (hangi gözlem türleri ve güvenilirlik), `effect` (tahmine somut etkisi veya etkisizliği), `verified_stations` (ölçüm zamanı ve parametre kalitesi doğrulanan istasyon sayısı). used yalnız gerçek, güncel, kalite kontrollü ölçüm tahminde fiilen kullanıldıysa seçilir. limited alım zamanına göre nitel bağlamı veya kısmi/eskimiş ölçümleri belirtir. Her gün için `local_baseline` (name,tmin,tmax) aynı model ve aynı üretim anına ait, yerel gözlemlerle düzeltme yapılmadan önce kaydedilmiş nokta tahminidir; yoksa null. Karşılaştırma yalnız used ve aynı gözlemle eşleşmiş çiftler üzerinden yapılır. Bu fark tek başına nedensellik ispatlamaz. Önceden yayımlanmış tahmini değiştirmeden sonradan yapılan incelemeler `data/reviews/YYYY-MM-DD.json` dosyasında ayrı tutulur.
+
+
+## Bağımsız referans verileri
+
+`data/reference/observations/<ICAO>/<tarih>.json`: IEM/METAR kaynaklı örneklenmiş sıcaklık uç değerleri, kapsama ve kalite. `data/reference/models/<yayın tarihi>/<model>-<konum>.json`: Open-Meteo canlı model anlık kayıtları (koşum zamanı bilinmiyorsa null). `data/reference/status.json`: son gerçek erişim durumu; boş/başarısız kaynakları gizlemez. Ana APRS doğrulama setinden tamamen ayrıdır. `verification/reference_score.py` aynı havalimanı ve aynı geçerlilik günü eşleşmelerini, model başına ve ortak örneklemde hesaplar. Tarihsel kaynaklardan model çıktısı alınması durumunda gerçek ileriye yönelik kayıtlarla karıştırılmaz.
