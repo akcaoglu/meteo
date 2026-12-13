@@ -1,14 +1,20 @@
 # Tahmin metodolojisi
 
-Sürüm 0.1 — 13 Aralık 2026. Başlangıç yöntem çerçevesidir; sürekli veri erişimi, uygulama ve tahmin becerisi henüz doğrulanmamıştır. Raporlarda gerçekten kullanılan kaynak ve yöntemler ayrıca belirtilir.
+Sürüm 0.2 — 13 Aralık 2026. Başlangıç yöntem çerçevesidir; sürekli veri erişimi, uygulama ve tahmin becerisi henüz doğrulanmamıştır. Raporlarda gerçekten kullanılan kaynak ve yöntemler ayrıca belirtilir.
 
 ## Kapsam
 
-Ankara ve özellikle iki yerel istasyonun temsil ettiği alanlar için günlük, yedi günlük tahmin. Takvim günleri Europe/Istanbul saat diliminde 00.00–24.00 olarak tanımlanır. Yerel mikroklima farklılıkları kent geneline otomatik olarak genellenmez.
+Ankara ve özellikle yerel istasyon ağının temsil ettiği alanlar için günlük, yedi günlük tahmin. Takvim günleri Europe/Istanbul saat diliminde 00.00–24.00 olarak tanımlanır. Yerel mikroklima farklılıkları kent geneline otomatik olarak genellenmez.
 
 ## Gözlemler ve kalite kontrolü
 
-YM2KA-13 ve TA2NC-13 istasyonlarının güncel, günlük, haftalık, aylık ve yıllık serileri kullanılabildiği ölçüde incelenir. İstasyon konumu, rakımı, ölçüm zamanı, güncellik, sensör koşulları, birimler ve basınç referansı kontrol edilir. Erişilemeyen değerler eksik olarak işaretlenir; yinelenen paketler, sayaç sıfırlamaları, uç değerler ve veri boşlukları değerlendirilir. Basınç değişimleri 1, 3, 6, 12 ve 24 saatlik aralıklarda yeterli veri olduğunda hesaplanır. Sıcaklık, nem, çiy noktası, rüzgar ve yağış birlikte yorumlanır. Tarihsel seriler mevsimsel bağlam ve olası yerel sapmalar için kullanılır; tek yıllık seri iklim normali olarak sunulmaz.
+Yerel APRS meteoroloji istasyonlarının güncel, günlük, haftalık, aylık ve yıllık serileri kullanılabildiği ölçüde incelenir. İstasyon konumu, rakımı, ölçüm zamanı, güncellik, sensör koşulları, birimler ve basınç referansı kontrol edilir. Erişilemeyen değerler eksik olarak işaretlenir; yinelenen paketler, sayaç sıfırlamaları, uç değerler ve veri boşlukları değerlendirilir. Basınç değişimleri 1, 3, 6, 12 ve 24 saatlik aralıklarda yeterli veri olduğunda hesaplanır. Sıcaklık, nem, çiy noktası, rüzgar ve yağış birlikte yorumlanır. Tarihsel seriler mevsimsel bağlam ve olası yerel sapmalar için kullanılır; tek yıllık seri iklim normali olarak sunulmaz.
+
+## Gözlem ağının genişletilmesi
+
+Ankara merkezinden yaklaşık 50 km içindeki sabit meteoroloji istasyonları yerel gözlem adayıdır; 50–200 km çevresindeki istasyonlar hava akışı ve cephelerin bölgesel gelişimi için değerlendirilir. Yeni adaylar periyodik olarak araştırılır. Bir istasyonun WX sembolüyle işaretlenmesi, gerçek ve güvenilir dış hava ölçümü yaptığını kanıtlamaz. Son ölçüm zamanı, 24 saatlik ve haftalık süreklilik, sensör koşulları ve bağımsız referanslarla uyum parametre bazında kontrol edilir. Üç saatten eski veri anlık gözlem olarak kullanılmaz; 24 saatten eski veri yalnız tarihsel bağlamda değerlendirilir. Cihaz içi sıcaklık, farklı basınç referansı, hareketli istasyon, yinelenen veya model kökenli yayın ayrıştırılır. Bölgesel gözlemler Ankara'nın yerel sıcaklığına doğrudan ortalanmaz. MGM istasyonları ve erişilebilen havalimanı METAR gözlemleri bağımsız referans olarak değerlendirilir; aynı verinin farklı ağlardan tekrarı bağımsız gözlem değildir. Adayların fiili veri erişimi ve performansı henüz doğrulanmamıştır.
+
+Kamusal raporlarda amatör istasyonlar sabit anonim kodlarla gösterilir; çağrı işaretleri, doğrudan istasyon bağlantıları ve gereksiz kesin konum bilgileri yayımlanmaz. Kaynak ağına genel atıf yapılır.
 
 ## Bölgesel modeller ve tahmin
 
