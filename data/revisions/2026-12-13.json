@@ -1,0 +1,261 @@
+{
+  "schema": 1,
+  "id": "2026-12-13",
+  "issued_date": "2026-12-13",
+  "issued_at": null,
+  "target": "cankaya",
+  "method": "0.7",
+  "status": "deneme",
+  "summary": "Gece donu riski sürüyor. Yeni modeller 15–16 Aralık için önceki kar beklentisini zayıflatıyor; 14–20 Aralık boyunca yağış miktarı çok düşük görünüyor.",
+  "limitations": "Yerel APRS ölçüm saatleri doğrulanamadı. Sıcaklık aralıkları modeller arasındaki farkı gösterir; bulutluluk, rüzgar ve yağış olasılığı için yeni sayısal veri yok.",
+  "report": "reports/2026/12/2026-12-13-update.md",
+  "sources": [
+    {
+      "label": "Open-Meteo · ECMWF IFS, NOAA GFS, DWD ICON (CC BY 4.0)",
+      "url": "https://open-meteo.com/"
+    },
+    {
+      "label": "Iowa Environmental Mesonet · METAR",
+      "url": "https://mesonet.agron.iastate.edu/request/download.phtml?network=TR__ASOS"
+    },
+    {
+      "label": "APRS gözlem ağı",
+      "url": "https://aprs.fi/"
+    }
+  ],
+  "days": [
+    {
+      "date": "2026-12-14",
+      "lead": 1,
+      "weather": "Soğuk; gece don ihtimali",
+      "rain_label": "Miktar çok düşük; olasılık bilinmiyor",
+      "confidence": "Orta–düşük",
+      "tmin_range": [
+        -5.1,
+        -2
+      ],
+      "tmax_range": [
+        2.2,
+        2.8
+      ],
+      "tmin": -2.6,
+      "tmax": 2.6,
+      "rain_probability": null,
+      "rain_mm": 0,
+      "rain_event": null,
+      "frost_probability": null,
+      "frost_event": null,
+      "wind_kmh": null,
+      "wind_direction": null,
+      "reference": null,
+      "model_count": 3,
+      "rain_range": [
+        0,
+        0.1
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "lead": 2,
+      "weather": "Soğuk; gece don ihtimali",
+      "rain_label": "Miktar çok düşük; olasılık bilinmiyor",
+      "confidence": "Orta–düşük",
+      "tmin_range": [
+        -3.5,
+        0
+      ],
+      "tmax_range": [
+        4.2,
+        4.9
+      ],
+      "tmin": -1,
+      "tmax": 4.3,
+      "rain_probability": null,
+      "rain_mm": 0,
+      "rain_event": null,
+      "frost_probability": null,
+      "frost_event": null,
+      "wind_kmh": null,
+      "wind_direction": null,
+      "reference": null,
+      "model_count": 3,
+      "rain_range": [
+        0,
+        0.2
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "lead": 3,
+      "weather": "Soğuk; gece don ihtimali",
+      "rain_label": "Miktar çok düşük; olasılık bilinmiyor",
+      "confidence": "Orta–düşük",
+      "tmin_range": [
+        -4.4,
+        -1.4
+      ],
+      "tmax_range": [
+        2.8,
+        4.9
+      ],
+      "tmin": -3.6,
+      "tmax": 3.3,
+      "rain_probability": null,
+      "rain_mm": 0,
+      "rain_event": null,
+      "frost_probability": null,
+      "frost_event": null,
+      "wind_kmh": null,
+      "wind_direction": null,
+      "reference": null,
+      "model_count": 3,
+      "rain_range": [
+        0,
+        0.3
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "lead": 4,
+      "weather": "Soğuk; gece don ihtimali",
+      "rain_label": "Miktar çok düşük; olasılık bilinmiyor",
+      "confidence": "Orta–düşük",
+      "tmin_range": [
+        -5,
+        -2.8
+      ],
+      "tmax_range": [
+        1.3,
+        2.2
+      ],
+      "tmin": -4.6,
+      "tmax": 1.4,
+      "rain_probability": null,
+      "rain_mm": 0,
+      "rain_event": null,
+      "frost_probability": null,
+      "frost_event": null,
+      "wind_kmh": null,
+      "wind_direction": null,
+      "reference": null,
+      "model_count": 3,
+      "rain_range": [
+        0,
+        0
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "lead": 5,
+      "weather": "Soğuk; gece don ihtimali",
+      "rain_label": "Miktar çok düşük; olasılık bilinmiyor",
+      "confidence": "Orta–düşük",
+      "tmin_range": [
+        -4.9,
+        -2.5
+      ],
+      "tmax_range": [
+        1.9,
+        4
+      ],
+      "tmin": -4.2,
+      "tmax": 3.3,
+      "rain_probability": null,
+      "rain_mm": 0,
+      "rain_event": null,
+      "frost_probability": null,
+      "frost_event": null,
+      "wind_kmh": null,
+      "wind_direction": null,
+      "reference": null,
+      "model_count": 3,
+      "rain_range": [
+        0,
+        0
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "lead": 6,
+      "weather": "Soğuk; gece don ihtimali",
+      "rain_label": "Miktar çok düşük; olasılık bilinmiyor",
+      "confidence": "Orta–düşük",
+      "tmin_range": [
+        -5.3,
+        -2.2
+      ],
+      "tmax_range": [
+        3.2,
+        5.7
+      ],
+      "tmin": -5,
+      "tmax": 3.3,
+      "rain_probability": null,
+      "rain_mm": 0,
+      "rain_event": null,
+      "frost_probability": null,
+      "frost_event": null,
+      "wind_kmh": null,
+      "wind_direction": null,
+      "reference": null,
+      "model_count": 3,
+      "rain_range": [
+        0,
+        0
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "lead": 7,
+      "weather": "Soğuk; gece don ihtimali",
+      "rain_label": "Miktar çok düşük; olasılık bilinmiyor",
+      "confidence": "Düşük",
+      "tmin_range": [
+        -3,
+        0.5
+      ],
+      "tmax_range": [
+        5.6,
+        6.2
+      ],
+      "tmin": -1.2,
+      "tmax": 5.9,
+      "rain_probability": null,
+      "rain_mm": 0,
+      "rain_event": null,
+      "frost_probability": null,
+      "frost_event": null,
+      "wind_kmh": null,
+      "wind_direction": null,
+      "reference": null,
+      "model_count": 2,
+      "rain_range": [
+        0,
+        0
+      ]
+    }
+  ],
+  "revision": true,
+  "revision_label": "13 Aralık akşam güncellemesi",
+  "original_report": "reports/2026/12/2026-12-13.md",
+  "model_access": [
+    {
+      "model": "ECMWF IFS",
+      "retrieved_at": "2026-12-13T19:23:00.970223+03:00"
+    },
+    {
+      "model": "NOAA GFS",
+      "retrieved_at": "2026-12-13T19:23:01.384243+03:00"
+    },
+    {
+      "model": "DWD ICON",
+      "retrieved_at": "2026-12-13T19:23:01.840053+03:00"
+    }
+  ],
+  "aprs": {
+    "status": "limited",
+    "summary": "Önceki ek incelemede yerel paketler soğuma ve basınç artışı sinyali verdi; ölçüm saatleri doğrulanmadı.",
+    "effect": "Don riskini nitel olarak destekliyor; medyan sıcaklık tahmini sayısal olarak düzeltilmedi.",
+    "verified_stations": 0
+  }
+}

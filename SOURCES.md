@@ -30,3 +30,7 @@ Her raporda gerçekten kullanılan ürünlerin bağlantıları, model koşum/ge�
 - [NOAA GHCNh](https://www.ncei.noaa.gov/access/search/datasets/global-historical-climatology-network-hourly/) ve [MADIS](https://madis-data.ncep.noaa.gov/): ilave gözlem ve kalite kontrolü araştırma kaynakları; otomatik alım henüz kurulmadı.
 
 Aviation Weather Center METAR JSON API, IEM arşivine ek olarak son 96 saat için denenir. İki sağlayıcıda aynı istasyon ve zaman aynı gözlemdir; kabul edilmiş günlük kayıt değiştirilmez.
+
+## Güncel hava görünümü
+
+[Open-Meteo güncel koşullar API'si](https://open-meteo.com/en/docs) 15 dakikalık model verisine dayanır. Site açılışında ve görünürken 15 dakikada bir yenilenir; gerçek istasyon ölçümü veya doğrulama girdisi değildir. Sabit genel Çankaya koordinatı kullanılır, ziyaretçi konumu istenmez. Veri ve lisans: Open-Meteo, CC BY 4.0.
