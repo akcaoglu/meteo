@@ -1,5 +1,11 @@
 # Yöntem ve yayın değişiklikleri
 
+## 2026-12-13 — 0.4 site
+
+- Mobil uyumlu yeni görünüm; gün seçimi, sıcaklık kartları ve sadeleştirilmiş başarı paneli.
+- Ana sayfa ve arşiv sadeleştirildi. Teknik açıklamalar ilgili alt bölümlerde korunuyor.
+- Tahmin kayıtları, ölçüm ve hesaplama yöntemleri değişmedi.
+
 ## 2026-12-13 — 0.3 altyapı
 
 - Önceden yayımlanan deneme raporu standart veri biçimine aktarıldı; günlük zaman tanımı uyumsuzluğu nedeniyle puanlanmaz.

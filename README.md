@@ -1,31 +1,13 @@
-# Ankara yerel meteoroloji projesi
+# METEO
 
-Ankara, özellikle Çankaya ve yerel meteoroloji istasyonlarının temsil ettiği çevre için gözlem ve sayısal hava tahminine dayalı, AI destekli deneysel bir yerel tahmin çalışması.
+Ankara ve özellikle Çankaya için günlük, yerel hava tahmini.
 
-Amaç, önümüzdeki yedi günün meteorolojik koşullarını gerçekçi biçimde değerlendirmek, belirsizliği görünür kılmak ve tahmin performansını gerçekleşen gözlemlerle sınamaktır.
+**[Web sitesini aç →](https://akcaoglu.github.io/meteo/)**
 
-## Web sitesi ve performans
+[Son rapor](reports/2026/12/2026-12-13.md) · [Rapor arşivi](reports/README.md) · [Tahmin başarısı](https://akcaoglu.github.io/meteo/#performance)
 
-- [METEO web sitesi](https://akcaoglu.github.io/meteo/) — GitHub Pages etkinleştirildiğinde günlük otomatik yayın.
-- [Veri sözleşmesi](data/README.md) · [Değişiklikler](CHANGELOG.md) · [Site kaynakları](docs/)
+Günlük yayın saati: 06.30 (Türkiye saati).
 
-Şu anda doğrulanmış performans örneklemi yok; boş değerler başarı olarak gösterilmez.
+[Yöntem](METHODOLOGY.md) · [Kaynaklar](SOURCES.md) · [Doğrulama](verification/README.md) · [Açık veri](data/README.md) · [Değişiklikler](CHANGELOG.md)
 
-## Raporlar
-
-- [Günlük rapor arşivi](reports/README.md)
-- Güncel rapor: [13 Aralık 2026 — Deneme yayını](reports/2026/12/2026-12-13.md). İlk düzenli çalışma 14 Aralık 2026 için planlanmıştır.
-
-Raporların günlük üretim saati 06.30 Türkiye saatidir (UTC+3); yayın zamanı kaynakların erişilebilirliğine ve işlemin tamamlanmasına bağlıdır.
-
-## Yöntem ve kaynaklar
-
-- [Tahmin metodolojisi](METHODOLOGY.md)
-- [Veri kaynakları](SOURCES.md)
-- [Tahmin doğrulama ilkeleri](verification/README.md)
-
-Amatör gözlem istasyonları kamusal raporlarda anonim kodlarla gösterilir; kaynak ağına genel atıf yapılır.
-
-Raporlar, yöntem değişiklikleri ve paylaşılması uygun performans verileri bu depoda yayımlanır. Ham çalışma kayıtları, kişisel bilgiler, özel talimatlar, erişim bilgileri ve yeniden dağıtım izni doğrulanmamış üçüncü taraf veri setleri yayımlanmaz.
-
-**Uyarı:** Bu çalışma resmi meteorolojik tahmin veya erken uyarı hizmeti değildir. Özellikle tehlikeli hava olaylarında [Meteoroloji Genel Müdürlüğünün](https://www.mgm.gov.tr/) güncel tahmin ve uyarıları esas alınmalıdır. Tahminler kesinlik taşımaz.
+Yapay zeka destekli deneysel tahmin. Resmi uyarılar için [Meteoroloji Genel Müdürlüğü](https://www.mgm.gov.tr/).
