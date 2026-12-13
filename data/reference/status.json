@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-13T20:48:14.756302+03:00",
+  "checked_at": "2026-12-13T20:49:41.590068+03:00",
   "sources": [
     {
       "source": "IEM LTAC",
@@ -17,10 +17,8 @@
     },
     {
       "source": "IEM LTAD",
-      "status": "empty",
-      "days": 0,
-      "qc_days": 0,
-      "new_or_improved": 0
+      "status": "failed",
+      "error_type": "HTTPError"
     },
     {
       "source": "AWC LTAD",
@@ -38,8 +36,7 @@
     },
     {
       "source": "ECMWF IFS 17130",
-      "status": "available",
-      "days": 7
+      "status": "retained"
     },
     {
       "source": "ECMWF IFS LTAC",
@@ -55,8 +52,7 @@
     },
     {
       "source": "NOAA GFS 17130",
-      "status": "available",
-      "days": 7
+      "status": "retained"
     },
     {
       "source": "NOAA GFS LTAC",
@@ -72,8 +68,7 @@
     },
     {
       "source": "DWD ICON 17130",
-      "status": "available",
-      "days": 6
+      "status": "retained"
     },
     {
       "source": "DWD ICON LTAC",
