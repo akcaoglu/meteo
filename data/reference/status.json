@@ -1,12 +1,72 @@
 {
-  "checked_at": "2026-12-13T20:49:41.590068+03:00",
+  "checked_at": "2026-12-14T09:08:34.810642+03:00",
   "sources": [
+    {
+      "source": "ECMWF IFS cankaya",
+      "status": "available",
+      "days": 7
+    },
+    {
+      "source": "ECMWF IFS 17130",
+      "status": "available",
+      "days": 7
+    },
+    {
+      "source": "ECMWF IFS LTAC",
+      "status": "available",
+      "days": 7
+    },
+    {
+      "source": "ECMWF IFS LTAD",
+      "status": "available",
+      "days": 7
+    },
+    {
+      "source": "NOAA GFS cankaya",
+      "status": "available",
+      "days": 7
+    },
+    {
+      "source": "NOAA GFS 17130",
+      "status": "available",
+      "days": 7
+    },
+    {
+      "source": "NOAA GFS LTAC",
+      "status": "available",
+      "days": 7
+    },
+    {
+      "source": "NOAA GFS LTAD",
+      "status": "available",
+      "days": 7
+    },
+    {
+      "source": "DWD ICON cankaya",
+      "status": "available",
+      "days": 6
+    },
+    {
+      "source": "DWD ICON 17130",
+      "status": "available",
+      "days": 6
+    },
+    {
+      "source": "DWD ICON LTAC",
+      "status": "available",
+      "days": 6
+    },
+    {
+      "source": "DWD ICON LTAD",
+      "status": "available",
+      "days": 6
+    },
     {
       "source": "IEM LTAC",
       "status": "available",
       "days": 31,
       "qc_days": 30,
-      "new_or_improved": 0
+      "new_or_improved": 1
     },
     {
       "source": "AWC LTAC",
@@ -29,54 +89,6 @@
       "source": "Ankara Bölge / Meteostat",
       "status": "failed",
       "error_type": "ValueError"
-    },
-    {
-      "source": "ECMWF IFS cankaya",
-      "status": "retained"
-    },
-    {
-      "source": "ECMWF IFS 17130",
-      "status": "retained"
-    },
-    {
-      "source": "ECMWF IFS LTAC",
-      "status": "retained"
-    },
-    {
-      "source": "ECMWF IFS LTAD",
-      "status": "retained"
-    },
-    {
-      "source": "NOAA GFS cankaya",
-      "status": "retained"
-    },
-    {
-      "source": "NOAA GFS 17130",
-      "status": "retained"
-    },
-    {
-      "source": "NOAA GFS LTAC",
-      "status": "retained"
-    },
-    {
-      "source": "NOAA GFS LTAD",
-      "status": "retained"
-    },
-    {
-      "source": "DWD ICON cankaya",
-      "status": "retained"
-    },
-    {
-      "source": "DWD ICON 17130",
-      "status": "retained"
-    },
-    {
-      "source": "DWD ICON LTAC",
-      "status": "retained"
-    },
-    {
-      "source": "DWD ICON LTAD",
-      "status": "retained"
     }
   ]
 }
