@@ -102,6 +102,14 @@ def write(path,value):
 def main():
     now=datetime.now(TZ);day=now.date().isoformat(); base=ROOT/"data"/"reference"
     states=[]
+    for model in MODELS:
+        for point in TARGETS:
+            path=base/"models"/day/(MODELS[model][1]+"-"+point+".json")
+            if path.exists():
+                states.append({"source":model+" "+point,"status":"retained"});continue
+            try:
+                r=snapshot(model,point,now);write(path,r);states.append({"source":model+" "+point,"status":"available","days":sum(d["tmin"] is not None and d["tmax"] is not None for d in r["days"])})
+            except Exception as e:states.append({"source":model+" "+point,"status":"failed","error_type":type(e).__name__})
     for station in STATIONS:
         try:
             rows=archive(station,now,30); new=0
@@ -128,14 +136,6 @@ def main():
         from central_collect import collect
         states.append(collect(now))
     except Exception as e:states.append({"source":"Ankara Bölge / Meteostat","status":"failed","error_type":type(e).__name__})
-    for model in MODELS:
-        for point in TARGETS:
-            path=base/"models"/day/(MODELS[model][1]+"-"+point+".json")
-            if path.exists():
-                states.append({"source":model+" "+point,"status":"retained"});continue
-            try:
-                r=snapshot(model,point,now);write(path,r);states.append({"source":model+" "+point,"status":"available","days":sum(d["tmin"] is not None and d["tmax"] is not None for d in r["days"])})
-            except Exception as e:states.append({"source":model+" "+point,"status":"failed","error_type":type(e).__name__})
     write(base/"status.json",{"checked_at":datetime.now(TZ).isoformat(),"sources":states})
     print(json.dumps(states,ensure_ascii=False))
 if __name__=="__main__":main()
