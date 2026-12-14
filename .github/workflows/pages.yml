@@ -27,6 +27,8 @@ jobs:
           node --check docs/current.js
           node --check docs/analytics.js
           node docs/current.test.cjs
+          node --check docs/backup.js
+          node docs/backup.test.cjs
           python3 -m unittest discover -s verification -p 'test_*.py'
           python3 verification/build.py
       - uses: actions/configure-pages@v5

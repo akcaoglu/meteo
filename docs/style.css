@@ -23,3 +23,5 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 @media(max-width:360px){.chart-item{grid-template-columns:57px minmax(0,1fr) 92px;font-size:.72rem}.top .mast nav a{font-size:.8rem}.current-weather-head .featured-icon{width:70px;height:63px}.current-main strong{font-size:3rem}.day .temp{gap:5px 8px}}
 
 .current-main .current-condition:first-child{font-size:.95rem;color:#d9eaf4}.current-fact:last-child strong{font-size:.88rem}.current-body>.current-time{margin-top:12px}.current-weather .current-source a{color:#ffe0b5}
+
+#backup-forecast[hidden]{display:none}.backup-day{border:1px solid var(--line);background:var(--soft);padding:12px;border-radius:12px;min-width:0}.backup-day small{display:block;color:var(--muted)}#backup-forecast .forecast-grid{margin:15px 0}#backup-forecast h2{font-size:1.5rem}
