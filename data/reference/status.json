@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-14T09:08:34.810642+03:00",
+  "checked_at": "2026-12-15T04:46:27.772466+03:00",
   "sources": [
     {
       "source": "ECMWF IFS cankaya",
@@ -44,22 +44,22 @@
     {
       "source": "DWD ICON cankaya",
       "status": "available",
-      "days": 6
+      "days": 5
     },
     {
       "source": "DWD ICON 17130",
       "status": "available",
-      "days": 6
+      "days": 5
     },
     {
       "source": "DWD ICON LTAC",
       "status": "available",
-      "days": 6
+      "days": 5
     },
     {
       "source": "DWD ICON LTAD",
       "status": "available",
-      "days": 6
+      "days": 5
     },
     {
       "source": "IEM LTAC",
@@ -77,8 +77,10 @@
     },
     {
       "source": "IEM LTAD",
-      "status": "failed",
-      "error_type": "HTTPError"
+      "status": "empty",
+      "days": 0,
+      "qc_days": 0,
+      "new_or_improved": 0
     },
     {
       "source": "AWC LTAD",

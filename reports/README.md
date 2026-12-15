@@ -9,3 +9,5 @@ METEO deneysel, amatör bir meteoroloji projesidir. Resmi tahmin ve uyarılar i�
 - [13 Aralık 2026 — akşam güncellemesi](2026/12/2026-12-13-update.md) · [İlk rapor](2026/12/2026-12-13.md)
 
 - [2026-12-14](2026/12/2026-12-14.md)
+
+- [2026-12-15](2026/12/2026-12-15.md)
