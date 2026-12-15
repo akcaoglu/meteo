@@ -191,6 +191,8 @@ def main():
     payload["reviews"]={r["id"]:r for r in load("reviews")}
     lp=ROOT/"data/learning/state.json"
     payload["learning"]=json.loads(lp.read_text()) if lp.exists() else None
+    np=ROOT/"data/network/status.json"
+    payload["network"]=json.loads(np.read_text()) if np.exists() else None
     revisions={r["id"]:r for r in load("revisions")}
     for r in payload["runs"]:
         if r["id"] in revisions and r["status"]=="deneme":

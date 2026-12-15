@@ -6,6 +6,8 @@ on:
   push:
     branches: [main]
     paths:
+      - 'verification/network_collect.py'
+      - 'verification/test_network.py'
       - 'verification/adaptive.py'
       - 'verification/test_adaptive.py'
       - 'verification/central_collect.py'
@@ -33,6 +35,7 @@ jobs:
       - name: Test and collect real data
         run: |
           python3 -m unittest discover -s verification -p 'test_*.py'
+          python3 verification/network_collect.py
           python3 verification/reference_collect.py
           python3 verification/adaptive.py
           python3 verification/auto_forecast.py
@@ -43,7 +46,7 @@ jobs:
         run: |
           git config user.name 'meteo-data[bot]'
           git config user.email 'meteo-data[bot]@users.noreply.github.com'
-          git add data/reference/ data/learning/ data/forecasts/ reports/ README.md
+          git add data/reference/ data/network/ data/learning/ data/forecasts/ reports/ README.md
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'METEO daily automatic update'
           git pull --rebase origin main

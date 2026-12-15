@@ -7,7 +7,7 @@ def main():
     p=ROOT/"data/learning/state.json"
     if not p.exists():return
     state=json.loads(p.read_text());models=[json.loads(x.read_text()) for x in (ROOT/"data/reference/models"/day).glob("*.json")]
-    for target in ("17130","LTAC","LTAD"):
+    for target in sorted({m["point"] for m in models if m["point"]!="cankaya"}):
         out=ROOT/"data/learning/reference_forecasts"/target/(day+".json")
         if out.exists():continue
         selected=[m for m in models if m["point"]==target and datetime.fromisoformat(m["retrieved_at"])<=now]
