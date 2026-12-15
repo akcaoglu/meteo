@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "algorithm": "adaptive-ensemble-v1",
-  "evaluated_at": "2026-12-15T19:21:04.688771+03:00",
+  "evaluated_at": "2026-12-16T02:08:37.990745+03:00",
   "cells": {
     "17130|1|tmin|DWD ICON|ECMWF IFS": {
       "target": "17130",
@@ -1029,7 +1029,7 @@
         "ECMWF IFS",
         "NOAA GFS"
       ],
-      "train_n": 1,
+      "train_n": 2,
       "test_n": 0,
       "baseline_mae": null,
       "candidate_mae": null,
@@ -1098,7 +1098,7 @@
         "ECMWF IFS",
         "NOAA GFS"
       ],
-      "train_n": 1,
+      "train_n": 2,
       "test_n": 0,
       "baseline_mae": null,
       "candidate_mae": null,
@@ -1167,7 +1167,7 @@
         "ECMWF IFS",
         "NOAA GFS"
       ],
-      "train_n": 0,
+      "train_n": 1,
       "test_n": 0,
       "baseline_mae": null,
       "candidate_mae": null,
@@ -1236,7 +1236,7 @@
         "ECMWF IFS",
         "NOAA GFS"
       ],
-      "train_n": 0,
+      "train_n": 1,
       "test_n": 0,
       "baseline_mae": null,
       "candidate_mae": null,

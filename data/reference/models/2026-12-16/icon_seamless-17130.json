@@ -1,0 +1,59 @@
+{
+  "model": "DWD ICON",
+  "point": "17130",
+  "retrieved_at": "2026-12-16T02:08:21.442009+03:00",
+  "run_initialized_at": null,
+  "kind": "prospective_live_api_snapshot",
+  "source_url": "https://open-meteo.com/",
+  "days": [
+    {
+      "date": "2026-12-17",
+      "lead": 1,
+      "tmin": -3.7,
+      "tmax": 1.9,
+      "rain_mm": 0.0
+    },
+    {
+      "date": "2026-12-18",
+      "lead": 2,
+      "tmin": -3.5,
+      "tmax": 3.1,
+      "rain_mm": 0.0
+    },
+    {
+      "date": "2026-12-19",
+      "lead": 3,
+      "tmin": -2.9,
+      "tmax": 4.7,
+      "rain_mm": 0.0
+    },
+    {
+      "date": "2026-12-20",
+      "lead": 4,
+      "tmin": -1.1,
+      "tmax": 3.6,
+      "rain_mm": 0.75
+    },
+    {
+      "date": "2026-12-21",
+      "lead": 5,
+      "tmin": 1.1,
+      "tmax": 11.2,
+      "rain_mm": 0.0
+    },
+    {
+      "date": "2026-12-22",
+      "lead": 6,
+      "tmin": -0.2,
+      "tmax": 10.9,
+      "rain_mm": 0.0
+    },
+    {
+      "date": "2026-12-23",
+      "lead": 7,
+      "tmin": null,
+      "tmax": null,
+      "rain_mm": null
+    }
+  ]
+}
