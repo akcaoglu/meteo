@@ -35,8 +35,8 @@ jobs:
       - name: Test and collect real data
         run: |
           python3 -m unittest discover -s verification -p 'test_*.py'
-          python3 verification/network_collect.py
           python3 verification/reference_collect.py
+          python3 verification/network_collect.py
           python3 verification/adaptive.py
           python3 verification/auto_forecast.py
           python3 verification/regional_forecast.py

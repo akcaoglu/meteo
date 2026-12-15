@@ -143,21 +143,75 @@ def summarize(rows,station,now):
         temp=stats.get("temp",{})
         out.append({"schema":1,"station":station,"date":day.isoformat(),"available_at":now.isoformat(),"source":"Meteostat / NOAA / IEM, per-parameter source tags","source_url":"https://meteostat.net/docs/license","kind":"sampled_temperature_extrema","count":temp.get("n",0),"hour_bins":temp.get("hour_bins",0),"max_gap_hours":temp.get("max_gap_hours",24),"temp_qc":bool(temp.get("qc")),"tmin":temp.get("min") if temp.get("qc") else None,"tmax":temp.get("max") if temp.get("qc") else None,"parameters":stats})
     return out
+def parse_awc_raw(raw,now,station):
+    if not isinstance(raw,list):raise ValueError("AWC expected JSON array")
+    rows=[]
+    for r in raw:
+        if r.get("icaoId")!=station:continue
+        stamp=number(r.get("obsTime"))
+        if stamp is None:continue
+        try:t=datetime.fromtimestamp(stamp,UTC)
+        except (ValueError,OverflowError,OSError):continue
+        if not now-timedelta(days=4)<=t<=now:continue
+        fields={"temp":number(r.get("temp")),"dwpt":number(r.get("dewp")),"wspd":number(r.get("wspd")),"wpgt":number(r.get("wgst")),"wdir":number(r.get("wdir")),"pres":number(r.get("slp"))}
+        for f in ("wspd","wpgt"):
+            if fields[f] is not None:fields[f]=round(fields[f]*1.852,2)
+        v={f:x for f,x in fields.items() if x is not None and LIMITS[f][0]<=x<=LIMITS[f][1]}
+        if v:rows.append({"time":t.isoformat(),"values":v,"sources":{f:"NOAA/AWC METAR" for f in v}})
+    return rows
+def reason(e):
+    # Public source names only, no URLs or private station details.
+    if isinstance(e,ValueError):return str(e)[:120]
+    return type(e).__name__
+def ghcnd(meta,now):
+    # Separate published daily summaries: reporting-day convention not
+    # established as Istanbul civil day, so never feed main scores.
+    id="TUM000"+meta["wmo"]
+    url="https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/"+id+".dly"
+    lines=download(url).decode("ascii").splitlines()
+    allowed={"TMIN":.1,"TMAX":.1,"TAVG":.1,"PRCP":.1,"SNWD":1,"SNOW":1,"AWND":.36}
+    result=defaultdict(dict)
+    for line in lines:
+        if len(line)<269 or line[:11]!=id or line[17:21] not in allowed:continue
+        f=line[17:21];y=int(line[11:15]);m=int(line[15:17])
+        for day in range(1,32):
+            entry=line[21+8*(day-1):29+8*(day-1)]
+            if entry[6:7]!=" ":continue # NOAA quality flag must be blank
+            try:t=datetime(y,m,day,tzinfo=TZ);v=int(entry[:5])
+            except ValueError:continue
+            if v==-9999 or not (now-timedelta(days=90)<=t<now):continue
+            result[t.date().isoformat()][f]={"value":round(v*allowed[f],2),"measurement_flag":entry[5:6].strip(),"source_flag":entry[7:8].strip()}
+    if result:write(ROOT/"data/network/daily_reports"/meta["id"]+".json",{"schema":1,"station":meta["id"],"source":"NOAA GHCN-Daily","reporting_day":"source-defined; not used for local-day verification","days":[{"date":d,"values":v} for d,v in sorted(result.items())]})
+    return len(result)
+
 def station_task(meta,now):
     key=meta["id"];rows=[];status=[]
     if key in AIRPORT.values():
         try:
+            raw=json.loads(get("https://aviationweather.gov/api/data/metar",{"ids":key,"format":"json","hours":96}))
+            r=parse_awc_raw(raw,now,key);rows.extend(r);status.append({"source":"AWC","n":len(r)})
+        except Exception as e:status.append({"source":"AWC","error":reason(e)})
+        try:
             start=now.date()-timedelta(days=32);end=now.date()+timedelta(days=1)
             p={"station":key,"data":["tmpc","dwpc","relh","sknt","gust","drct","mslp"],"year1":start.year,"month1":start.month,"day1":start.day,"year2":end.year,"month2":end.month,"day2":end.day,"tz":"Etc/UTC","format":"onlycomma","latlon":"no","elev":"no","missing":"M","trace":"T","direct":"no","report_type":[3,4]}
             r=parse_iem(get(IEM,p),now,key);rows.extend(r);status.append({"source":"IEM","n":len(r)})
-        except Exception as e:status.append({"source":"IEM","error":type(e).__name__})
+        except Exception as e:
+            status.append({"source":"IEM","error":reason(e)})
+            try:
+                from reference_collect import parse_iem as temperature_only
+                p["data"]="tmpc"
+                r=[{"time":t.isoformat(),"values":{"temp":v},"sources":{"temp":"IEM/METAR"}} for t,v in temperature_only(get(IEM,p),key,now)]
+                rows.extend(r);status.append({"source":"IEM temperature","n":len(r)})
+            except Exception as e2:status.append({"source":"IEM temperature","error":reason(e2)})
     for y in sorted({now.year,(now-timedelta(days=45)).year}):
         try:
             r=parse_meteostat(gzip.decompress(download(f"https://data.meteostat.net/hourly/{y}/{meta['wmo']}.csv.gz")).decode("utf-8-sig"),now);rows.extend(r);status.append({"source":"Meteostat","n":len(r)})
-        except Exception as e:status.append({"source":"Meteostat","error":type(e).__name__})
+        except Exception as e:status.append({"source":"Meteostat","error":reason(e)})
         try:
             r=parse_isd(download(f"https://www.ncei.noaa.gov/data/global-hourly/access/{y}/{meta['wmo']}099999.csv").decode("utf-8-sig"),now);rows.extend(r);status.append({"source":"NOAA ISD","n":len(r)})
-        except Exception as e:status.append({"source":"NOAA ISD","error":type(e).__name__})
+        except Exception as e:status.append({"source":"NOAA ISD","error":reason(e)})
+    try:status.append({"source":"NOAA GHCN-Daily","n_days":ghcnd(meta,now)})
+    except Exception as e:status.append({"source":"NOAA GHCN-Daily","error":reason(e)})
     rows=merge(rows);days=summarize(rows,key,now)
     # Keep per-day measured samples with source, not forecasts; no raw station packets.
     byday=defaultdict(list)
@@ -176,7 +230,10 @@ def station_task(meta,now):
             elif old.get("hour_bins",0)>d["hour_bins"] and not d["temp_qc"]:d={**old,"parameters":d["parameters"]}
         write(p,d)
     newest=rows[-1] if rows else None
-    return {**meta,"sources":status,"sample_count":len(rows),"qc_days":sum(d["temp_qc"] for d in days),"latest":newest,"parameters":sorted({f for r in rows for f in r["values"]}),"status":"available" if rows else "no_observations"}
+    # Existing verified daily records are not erased by a new source outage.
+    old_days=[json.loads(p.read_text()) for p in (ROOT/"data/reference/observations"/key).glob("*.json")]
+    accepted=sum(bool(d.get("temp_qc")) for d in old_days)
+    return {**meta,"sources":status,"sample_count":len(rows),"qc_days":accepted,"latest":newest,"parameters":sorted({f for r in rows for f in r["values"]}),"status":"available" if rows else "no_observations"}
 def main():
     now=datetime.now(TZ);path=ROOT/"data/network/status.json"
     try:stations=find_stations()
