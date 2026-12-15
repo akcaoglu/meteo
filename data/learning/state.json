@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "algorithm": "adaptive-ensemble-v1",
-  "evaluated_at": "2026-12-14T09:08:34.861214+03:00",
+  "evaluated_at": "2026-12-15T04:46:27.836357+03:00",
   "cells": {
     "cankaya|1|tmin|DWD ICON|ECMWF IFS": {
       "target": "cankaya",
@@ -2961,7 +2961,7 @@
         "ECMWF IFS",
         "NOAA GFS"
       ],
-      "train_n": 0,
+      "train_n": 1,
       "test_n": 0,
       "baseline_mae": null,
       "candidate_mae": null,
@@ -3030,7 +3030,7 @@
         "ECMWF IFS",
         "NOAA GFS"
       ],
-      "train_n": 0,
+      "train_n": 1,
       "test_n": 0,
       "baseline_mae": null,
       "candidate_mae": null,
