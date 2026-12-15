@@ -548,6 +548,156 @@
         "wspd": "NOAA/AWC METAR",
         "wdir": "NOAA/AWC METAR"
       }
+    },
+    {
+      "time": "2026-12-15T16:20:00+00:00",
+      "values": {
+        "temp": 1.0,
+        "dwpt": -2.0,
+        "wspd": 11.11,
+        "wdir": 350.0
+      },
+      "sources": {
+        "temp": "NOAA/AWC METAR",
+        "dwpt": "NOAA/AWC METAR",
+        "wspd": "NOAA/AWC METAR",
+        "wdir": "NOAA/AWC METAR"
+      }
+    },
+    {
+      "time": "2026-12-15T16:50:00+00:00",
+      "values": {
+        "temp": 1.0,
+        "dwpt": -2.0,
+        "wspd": 7.41,
+        "wdir": 10.0
+      },
+      "sources": {
+        "temp": "NOAA/AWC METAR",
+        "dwpt": "NOAA/AWC METAR",
+        "wspd": "NOAA/AWC METAR",
+        "wdir": "NOAA/AWC METAR"
+      }
+    },
+    {
+      "time": "2026-12-15T17:20:00+00:00",
+      "values": {
+        "temp": 1.0,
+        "dwpt": -2.0,
+        "wspd": 11.11,
+        "wdir": 10.0
+      },
+      "sources": {
+        "temp": "NOAA/AWC METAR",
+        "dwpt": "NOAA/AWC METAR",
+        "wspd": "NOAA/AWC METAR",
+        "wdir": "NOAA/AWC METAR"
+      }
+    },
+    {
+      "time": "2026-12-15T17:50:00+00:00",
+      "values": {
+        "temp": 0.0,
+        "dwpt": -2.0,
+        "wspd": 11.11,
+        "wdir": 10.0
+      },
+      "sources": {
+        "temp": "NOAA/AWC METAR",
+        "dwpt": "NOAA/AWC METAR",
+        "wspd": "NOAA/AWC METAR",
+        "wdir": "NOAA/AWC METAR"
+      }
+    },
+    {
+      "time": "2026-12-15T18:20:00+00:00",
+      "values": {
+        "temp": 0.0,
+        "dwpt": -2.0,
+        "wspd": 7.41,
+        "wdir": 40.0
+      },
+      "sources": {
+        "temp": "NOAA/AWC METAR",
+        "dwpt": "NOAA/AWC METAR",
+        "wspd": "NOAA/AWC METAR",
+        "wdir": "NOAA/AWC METAR"
+      }
+    },
+    {
+      "time": "2026-12-15T18:50:00+00:00",
+      "values": {
+        "temp": -1.0,
+        "dwpt": -2.0,
+        "wspd": 9.26,
+        "wdir": 40.0
+      },
+      "sources": {
+        "temp": "NOAA/AWC METAR",
+        "dwpt": "NOAA/AWC METAR",
+        "wspd": "NOAA/AWC METAR",
+        "wdir": "NOAA/AWC METAR"
+      }
+    },
+    {
+      "time": "2026-12-15T19:20:00+00:00",
+      "values": {
+        "temp": 0.0,
+        "dwpt": -2.0,
+        "wspd": 9.26,
+        "wdir": 40.0
+      },
+      "sources": {
+        "temp": "NOAA/AWC METAR",
+        "dwpt": "NOAA/AWC METAR",
+        "wspd": "NOAA/AWC METAR",
+        "wdir": "NOAA/AWC METAR"
+      }
+    },
+    {
+      "time": "2026-12-15T19:50:00+00:00",
+      "values": {
+        "temp": 0.0,
+        "dwpt": -2.0,
+        "wspd": 11.11,
+        "wdir": 10.0
+      },
+      "sources": {
+        "temp": "NOAA/AWC METAR",
+        "dwpt": "NOAA/AWC METAR",
+        "wspd": "NOAA/AWC METAR",
+        "wdir": "NOAA/AWC METAR"
+      }
+    },
+    {
+      "time": "2026-12-15T20:20:00+00:00",
+      "values": {
+        "temp": 0.0,
+        "dwpt": -3.0,
+        "wspd": 12.96,
+        "wdir": 40.0
+      },
+      "sources": {
+        "temp": "NOAA/AWC METAR",
+        "dwpt": "NOAA/AWC METAR",
+        "wspd": "NOAA/AWC METAR",
+        "wdir": "NOAA/AWC METAR"
+      }
+    },
+    {
+      "time": "2026-12-15T20:50:00+00:00",
+      "values": {
+        "temp": 0.0,
+        "dwpt": -3.0,
+        "wspd": 11.11,
+        "wdir": 30.0
+      },
+      "sources": {
+        "temp": "NOAA/AWC METAR",
+        "dwpt": "NOAA/AWC METAR",
+        "wspd": "NOAA/AWC METAR",
+        "wdir": "NOAA/AWC METAR"
+      }
     }
   ]
 }
