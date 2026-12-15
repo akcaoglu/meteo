@@ -1,0 +1,793 @@
+{
+  "schema": 1,
+  "checked_at": "2026-12-15T19:19:16.069101+03:00",
+  "districts": [
+    "Akyurt",
+    "Altındağ",
+    "Ayaş",
+    "Bala",
+    "Beypazarı",
+    "Çamlıdere",
+    "Çankaya",
+    "Çubuk",
+    "Elmadağ",
+    "Etimesgut",
+    "Evren",
+    "Gölbaşı",
+    "Güdül",
+    "Haymana",
+    "Kahramankazan",
+    "Kalecik",
+    "Keçiören",
+    "Kızılcahamam",
+    "Mamak",
+    "Nallıhan",
+    "Polatlı",
+    "Pursaklar",
+    "Sincan",
+    "Şereflikoçhisar",
+    "Yenimahalle"
+  ],
+  "stations": [
+    {
+      "id": "17070",
+      "wmo": "17070",
+      "name": "BOLU",
+      "latitude": 40.733,
+      "longitude": 31.6,
+      "elevation": 743.0,
+      "icao": null,
+      "metadata_source": "NOAA ISD station history",
+      "metadata_end": "20250824",
+      "scope": "regional search candidate",
+      "sources": [
+        {
+          "source": "Meteostat",
+          "error": "ValueError"
+        },
+        {
+          "source": "NOAA ISD",
+          "error": "ValueError"
+        }
+      ],
+      "sample_count": 0,
+      "qc_days": 0,
+      "latest": null,
+      "parameters": [],
+      "status": "no_observations"
+    },
+    {
+      "id": "17072",
+      "wmo": "17072",
+      "name": "DUZCE",
+      "latitude": 40.833,
+      "longitude": 31.167,
+      "elevation": 146.0,
+      "icao": null,
+      "metadata_source": "NOAA ISD station history",
+      "metadata_end": "20250824",
+      "scope": "regional search candidate",
+      "sources": [
+        {
+          "source": "Meteostat",
+          "error": "HTTPError"
+        },
+        {
+          "source": "NOAA ISD",
+          "error": "ValueError"
+        }
+      ],
+      "sample_count": 0,
+      "qc_days": 0,
+      "latest": null,
+      "parameters": [],
+      "status": "no_observations"
+    },
+    {
+      "id": "17080",
+      "wmo": "17080",
+      "name": "CANKIRI",
+      "latitude": 40.6,
+      "longitude": 33.617,
+      "elevation": 751.0,
+      "icao": null,
+      "metadata_source": "NOAA ISD station history",
+      "metadata_end": "20250824",
+      "scope": "regional search candidate",
+      "sources": [
+        {
+          "source": "Meteostat",
+          "error": "ValueError"
+        },
+        {
+          "source": "NOAA ISD",
+          "error": "ValueError"
+        }
+      ],
+      "sample_count": 0,
+      "qc_days": 0,
+      "latest": null,
+      "parameters": [],
+      "status": "no_observations"
+    },
+    {
+      "id": "17118",
+      "wmo": "17118",
+      "name": "SIVRIHISAR",
+      "latitude": 39.451,
+      "longitude": 31.365,
+      "elevation": 970.8,
+      "icao": "LTAV",
+      "metadata_source": "NOAA ISD station history",
+      "metadata_end": "20250822",
+      "scope": "regional search candidate",
+      "sources": [
+        {
+          "source": "Meteostat",
+          "error": "HTTPError"
+        },
+        {
+          "source": "NOAA ISD",
+          "error": "ValueError"
+        }
+      ],
+      "sample_count": 0,
+      "qc_days": 0,
+      "latest": null,
+      "parameters": [],
+      "status": "no_observations"
+    },
+    {
+      "id": "LTAE",
+      "wmo": "17127",
+      "name": "Akıncı / Kahramankazan",
+      "latitude": 40.083,
+      "longitude": 32.567,
+      "elevation": 840.0,
+      "icao": "LTAE",
+      "metadata_source": "NOAA ISD station history",
+      "metadata_end": "19950831",
+      "scope": "Ankara public station",
+      "sources": [
+        {
+          "source": "IEM",
+          "n": 0
+        },
+        {
+          "source": "Meteostat",
+          "error": "HTTPError"
+        },
+        {
+          "source": "NOAA ISD",
+          "error": "ValueError"
+        }
+      ],
+      "sample_count": 0,
+      "qc_days": 0,
+      "latest": null,
+      "parameters": [],
+      "status": "no_observations"
+    },
+    {
+      "id": "LTAC",
+      "wmo": "17128",
+      "name": "Esenboğa",
+      "latitude": 40.128,
+      "longitude": 32.995,
+      "elevation": 952.5,
+      "icao": "LTAC",
+      "metadata_source": "NOAA ISD station history",
+      "metadata_end": "20250824",
+      "scope": "Ankara public station",
+      "sources": [
+        {
+          "source": "IEM",
+          "error": "HTTPError"
+        },
+        {
+          "source": "Meteostat",
+          "error": "ValueError"
+        },
+        {
+          "source": "NOAA ISD",
+          "error": "ValueError"
+        }
+      ],
+      "sample_count": 0,
+      "qc_days": 0,
+      "latest": null,
+      "parameters": [],
+      "status": "no_observations"
+    },
+    {
+      "id": "LTAD",
+      "wmo": "17129",
+      "name": "Etimesgut",
+      "latitude": 39.95,
+      "longitude": 32.689,
+      "elevation": 808.6,
+      "icao": "LTAD",
+      "metadata_source": "NOAA ISD station history",
+      "metadata_end": "20250824",
+      "scope": "Ankara public station",
+      "sources": [
+        {
+          "source": "IEM",
+          "error": "HTTPError"
+        },
+        {
+          "source": "Meteostat",
+          "error": "ValueError"
+        },
+        {
+          "source": "NOAA ISD",
+          "error": "ValueError"
+        }
+      ],
+      "sample_count": 0,
+      "qc_days": 0,
+      "latest": null,
+      "parameters": [],
+      "status": "no_observations"
+    },
+    {
+      "id": "17130",
+      "wmo": "17130",
+      "name": "Ankara Bölge / Keçiören",
+      "latitude": 39.95,
+      "longitude": 32.883,
+      "elevation": 891.0,
+      "icao": null,
+      "metadata_source": "NOAA ISD station history",
+      "metadata_end": "20250824",
+      "scope": "Ankara public station",
+      "sources": [
+        {
+          "source": "Meteostat",
+          "error": "ValueError"
+        },
+        {
+          "source": "NOAA ISD",
+          "error": "ValueError"
+        }
+      ],
+      "sample_count": 0,
+      "qc_days": 0,
+      "latest": null,
+      "parameters": [],
+      "status": "no_observations"
+    },
+    {
+      "id": "LTAB",
+      "wmo": "17131",
+      "name": "Güvercinlik / Yenimahalle",
+      "latitude": 39.935,
+      "longitude": 32.741,
+      "elevation": 821.1,
+      "icao": "LTAB",
+      "metadata_source": "NOAA ISD station history",
+      "metadata_end": "20250824",
+      "scope": "Ankara public station",
+      "sources": [
+        {
+          "source": "IEM",
+          "error": "HTTPError"
+        },
+        {
+          "source": "Meteostat",
+          "error": "HTTPError"
+        },
+        {
+          "source": "NOAA ISD",
+          "error": "ValueError"
+        }
+      ],
+      "sample_count": 0,
+      "qc_days": 0,
+      "latest": null,
+      "parameters": [],
+      "status": "no_observations"
+    },
+    {
+      "id": "17135",
+      "wmo": "17135",
+      "name": "KIRIKKALE",
+      "latitude": 39.85,
+      "longitude": 33.517,
+      "elevation": 748.0,
+      "icao": null,
+      "metadata_source": "NOAA ISD station history",
+      "metadata_end": "20250824",
+      "scope": "regional search candidate",
+      "sources": [
+        {
+          "source": "Meteostat",
+          "error": "HTTPError"
+        },
+        {
+          "source": "NOAA ISD",
+          "error": "ValueError"
+        }
+      ],
+      "sample_count": 0,
+      "qc_days": 0,
+      "latest": null,
+      "parameters": [],
+      "status": "no_observations"
+    },
+    {
+      "id": "17160",
+      "wmo": "17160",
+      "name": "KIRSEHIR",
+      "latitude": 39.15,
+      "longitude": 34.167,
+      "elevation": 1007.0,
+      "icao": null,
+      "metadata_source": "NOAA ISD station history",
+      "metadata_end": "20250824",
+      "scope": "regional search candidate",
+      "sources": [
+        {
+          "source": "Meteostat",
+          "error": "ValueError"
+        },
+        {
+          "source": "NOAA ISD",
+          "error": "ValueError"
+        }
+      ],
+      "sample_count": 0,
+      "qc_days": 0,
+      "latest": null,
+      "parameters": [],
+      "status": "no_observations"
+    },
+    {
+      "id": "17190",
+      "wmo": "17190",
+      "name": "AFYON",
+      "latitude": 38.726,
+      "longitude": 30.601,
+      "elevation": 1008.9,
+      "icao": "LTAH",
+      "metadata_source": "NOAA ISD station history",
+      "metadata_end": "20250824",
+      "scope": "regional search candidate",
+      "sources": [
+        {
+          "source": "Meteostat",
+          "error": "ValueError"
+        },
+        {
+          "source": "NOAA ISD",
+          "error": "ValueError"
+        }
+      ],
+      "sample_count": 0,
+      "qc_days": 0,
+      "latest": null,
+      "parameters": [],
+      "status": "no_observations"
+    },
+    {
+      "id": "17191",
+      "wmo": "17191",
+      "name": "CIHANBEYLI",
+      "latitude": 38.65,
+      "longitude": 32.95,
+      "elevation": 969.0,
+      "icao": null,
+      "metadata_source": "NOAA ISD station history",
+      "metadata_end": "20250824",
+      "scope": "regional search candidate",
+      "sources": [
+        {
+          "source": "Meteostat",
+          "error": "HTTPError"
+        },
+        {
+          "source": "NOAA ISD",
+          "error": "ValueError"
+        }
+      ],
+      "sample_count": 0,
+      "qc_days": 0,
+      "latest": null,
+      "parameters": [],
+      "status": "no_observations"
+    },
+    {
+      "id": "17194",
+      "wmo": "17194",
+      "name": "KAPADOKYA",
+      "latitude": 38.772,
+      "longitude": 34.535,
+      "elevation": 944.9,
+      "icao": "LTAZ",
+      "metadata_source": "NOAA ISD station history",
+      "metadata_end": "20250824",
+      "scope": "regional search candidate",
+      "sources": [
+        {
+          "source": "Meteostat",
+          "error": "HTTPError"
+        },
+        {
+          "source": "NOAA ISD",
+          "error": "ValueError"
+        }
+      ],
+      "sample_count": 0,
+      "qc_days": 0,
+      "latest": null,
+      "parameters": [],
+      "status": "no_observations"
+    },
+    {
+      "id": "17134",
+      "wmo": "17134",
+      "name": "Gölbaşı",
+      "latitude": null,
+      "longitude": null,
+      "elevation": null,
+      "icao": null,
+      "scope": "Ankara public station",
+      "metadata_source": "public station identifier; coordinates not verified",
+      "sources": [
+        {
+          "source": "Meteostat",
+          "error": "HTTPError"
+        },
+        {
+          "source": "NOAA ISD",
+          "error": "ValueError"
+        }
+      ],
+      "sample_count": 0,
+      "qc_days": 0,
+      "latest": null,
+      "parameters": [],
+      "status": "no_observations"
+    },
+    {
+      "id": "17137",
+      "wmo": "17137",
+      "name": "Elmadağ Radar",
+      "latitude": null,
+      "longitude": null,
+      "elevation": null,
+      "icao": null,
+      "scope": "Ankara public station",
+      "metadata_source": "public station identifier; coordinates not verified",
+      "sources": [
+        {
+          "source": "Meteostat",
+          "error": "HTTPError"
+        },
+        {
+          "source": "NOAA ISD",
+          "error": "ValueError"
+        }
+      ],
+      "sample_count": 0,
+      "qc_days": 0,
+      "latest": null,
+      "parameters": [],
+      "status": "no_observations"
+    },
+    {
+      "id": "18045",
+      "wmo": "18045",
+      "name": "Ayaş",
+      "latitude": null,
+      "longitude": null,
+      "elevation": null,
+      "icao": null,
+      "scope": "Ankara public station",
+      "metadata_source": "public station identifier; coordinates not verified",
+      "sources": [
+        {
+          "source": "Meteostat",
+          "error": "HTTPError"
+        },
+        {
+          "source": "NOAA ISD",
+          "error": "ValueError"
+        }
+      ],
+      "sample_count": 0,
+      "qc_days": 0,
+      "latest": null,
+      "parameters": [],
+      "status": "no_observations"
+    },
+    {
+      "id": "17729",
+      "wmo": "17729",
+      "name": "Bala",
+      "latitude": null,
+      "longitude": null,
+      "elevation": null,
+      "icao": null,
+      "scope": "Ankara public station",
+      "metadata_source": "public station identifier; coordinates not verified",
+      "sources": [
+        {
+          "source": "Meteostat",
+          "error": "HTTPError"
+        },
+        {
+          "source": "NOAA ISD",
+          "error": "ValueError"
+        }
+      ],
+      "sample_count": 0,
+      "qc_days": 0,
+      "latest": null,
+      "parameters": [],
+      "status": "no_observations"
+    },
+    {
+      "id": "17680",
+      "wmo": "17680",
+      "name": "Beypazarı",
+      "latitude": null,
+      "longitude": null,
+      "elevation": null,
+      "icao": null,
+      "scope": "Ankara public station",
+      "metadata_source": "public station identifier; coordinates not verified",
+      "sources": [
+        {
+          "source": "Meteostat",
+          "error": "HTTPError"
+        },
+        {
+          "source": "NOAA ISD",
+          "error": "ValueError"
+        }
+      ],
+      "sample_count": 0,
+      "qc_days": 0,
+      "latest": null,
+      "parameters": [],
+      "status": "no_observations"
+    },
+    {
+      "id": "17715",
+      "wmo": "17715",
+      "name": "Elmadağ",
+      "latitude": null,
+      "longitude": null,
+      "elevation": null,
+      "icao": null,
+      "scope": "Ankara public station",
+      "metadata_source": "public station identifier; coordinates not verified",
+      "sources": [
+        {
+          "source": "Meteostat",
+          "error": "HTTPError"
+        },
+        {
+          "source": "NOAA ISD",
+          "error": "ValueError"
+        }
+      ],
+      "sample_count": 0,
+      "qc_days": 0,
+      "latest": null,
+      "parameters": [],
+      "status": "no_observations"
+    },
+    {
+      "id": "17733",
+      "wmo": "17733",
+      "name": "Haymana",
+      "latitude": null,
+      "longitude": null,
+      "elevation": null,
+      "icao": null,
+      "scope": "Ankara public station",
+      "metadata_source": "public station identifier; coordinates not verified",
+      "sources": [
+        {
+          "source": "Meteostat",
+          "error": "HTTPError"
+        },
+        {
+          "source": "NOAA ISD",
+          "error": "ValueError"
+        }
+      ],
+      "sample_count": 0,
+      "qc_days": 0,
+      "latest": null,
+      "parameters": [],
+      "status": "no_observations"
+    },
+    {
+      "id": "18001",
+      "wmo": "18001",
+      "name": "Keçiören deneme",
+      "latitude": null,
+      "longitude": null,
+      "elevation": null,
+      "icao": null,
+      "scope": "Ankara public station",
+      "metadata_source": "public station identifier; coordinates not verified",
+      "sources": [
+        {
+          "source": "Meteostat",
+          "error": "HTTPError"
+        },
+        {
+          "source": "NOAA ISD",
+          "error": "ValueError"
+        }
+      ],
+      "sample_count": 0,
+      "qc_days": 0,
+      "latest": null,
+      "parameters": [],
+      "status": "no_observations"
+    },
+    {
+      "id": "17725",
+      "wmo": "17725",
+      "name": "MGM Genel Müdürlük / Keçiören",
+      "latitude": null,
+      "longitude": null,
+      "elevation": null,
+      "icao": null,
+      "scope": "Ankara public station",
+      "metadata_source": "public station identifier; coordinates not verified",
+      "sources": [
+        {
+          "source": "Meteostat",
+          "error": "HTTPError"
+        },
+        {
+          "source": "NOAA ISD",
+          "error": "ValueError"
+        }
+      ],
+      "sample_count": 0,
+      "qc_days": 0,
+      "latest": null,
+      "parameters": [],
+      "status": "no_observations"
+    },
+    {
+      "id": "17664",
+      "wmo": "17664",
+      "name": "Kızılcahamam",
+      "latitude": null,
+      "longitude": null,
+      "elevation": null,
+      "icao": null,
+      "scope": "Ankara public station",
+      "metadata_source": "public station identifier; coordinates not verified",
+      "sources": [
+        {
+          "source": "Meteostat",
+          "error": "HTTPError"
+        },
+        {
+          "source": "NOAA ISD",
+          "error": "ValueError"
+        }
+      ],
+      "sample_count": 0,
+      "qc_days": 0,
+      "latest": null,
+      "parameters": [],
+      "status": "no_observations"
+    },
+    {
+      "id": "17679",
+      "wmo": "17679",
+      "name": "Nallıhan",
+      "latitude": null,
+      "longitude": null,
+      "elevation": null,
+      "icao": null,
+      "scope": "Ankara public station",
+      "metadata_source": "public station identifier; coordinates not verified",
+      "sources": [
+        {
+          "source": "Meteostat",
+          "error": "HTTPError"
+        },
+        {
+          "source": "NOAA ISD",
+          "error": "ValueError"
+        }
+      ],
+      "sample_count": 0,
+      "qc_days": 0,
+      "latest": null,
+      "parameters": [],
+      "status": "no_observations"
+    },
+    {
+      "id": "17728",
+      "wmo": "17728",
+      "name": "Polatlı",
+      "latitude": null,
+      "longitude": null,
+      "elevation": null,
+      "icao": null,
+      "scope": "Ankara public station",
+      "metadata_source": "public station identifier; coordinates not verified",
+      "sources": [
+        {
+          "source": "Meteostat",
+          "error": "HTTPError"
+        },
+        {
+          "source": "NOAA ISD",
+          "error": "ValueError"
+        }
+      ],
+      "sample_count": 0,
+      "qc_days": 0,
+      "latest": null,
+      "parameters": [],
+      "status": "no_observations"
+    },
+    {
+      "id": "17651",
+      "wmo": "17651",
+      "name": "Polatlı TİGEM",
+      "latitude": null,
+      "longitude": null,
+      "elevation": null,
+      "icao": null,
+      "scope": "Ankara public station",
+      "metadata_source": "public station identifier; coordinates not verified",
+      "sources": [
+        {
+          "source": "Meteostat",
+          "error": "HTTPError"
+        },
+        {
+          "source": "NOAA ISD",
+          "error": "ValueError"
+        }
+      ],
+      "sample_count": 0,
+      "qc_days": 0,
+      "latest": null,
+      "parameters": [],
+      "status": "no_observations"
+    },
+    {
+      "id": "17731",
+      "wmo": "17731",
+      "name": "Şereflikoçhisar",
+      "latitude": null,
+      "longitude": null,
+      "elevation": null,
+      "icao": null,
+      "scope": "Ankara public station",
+      "metadata_source": "public station identifier; coordinates not verified",
+      "sources": [
+        {
+          "source": "Meteostat",
+          "error": "HTTPError"
+        },
+        {
+          "source": "NOAA ISD",
+          "error": "ValueError"
+        }
+      ],
+      "sample_count": 0,
+      "qc_days": 0,
+      "latest": null,
+      "parameters": [],
+      "status": "no_observations"
+    }
+  ],
+  "source": "Meteostat CC BY 4.0; NOAA NCEI; IEM METAR",
+  "scope": "known Ankara stations and regional bounding box candidates"
+}

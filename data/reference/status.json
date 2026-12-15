@@ -1,72 +1,60 @@
 {
-  "checked_at": "2026-12-15T04:46:27.772466+03:00",
+  "checked_at": "2026-12-15T19:19:34.146055+03:00",
   "sources": [
     {
       "source": "ECMWF IFS cankaya",
-      "status": "available",
-      "days": 7
+      "status": "retained"
     },
     {
       "source": "ECMWF IFS 17130",
-      "status": "available",
-      "days": 7
+      "status": "retained"
     },
     {
       "source": "ECMWF IFS LTAC",
-      "status": "available",
-      "days": 7
+      "status": "retained"
     },
     {
       "source": "ECMWF IFS LTAD",
-      "status": "available",
-      "days": 7
+      "status": "retained"
     },
     {
       "source": "NOAA GFS cankaya",
-      "status": "available",
-      "days": 7
+      "status": "retained"
     },
     {
       "source": "NOAA GFS 17130",
-      "status": "available",
-      "days": 7
+      "status": "retained"
     },
     {
       "source": "NOAA GFS LTAC",
-      "status": "available",
-      "days": 7
+      "status": "retained"
     },
     {
       "source": "NOAA GFS LTAD",
-      "status": "available",
-      "days": 7
+      "status": "retained"
     },
     {
       "source": "DWD ICON cankaya",
-      "status": "available",
-      "days": 5
+      "status": "retained"
     },
     {
       "source": "DWD ICON 17130",
-      "status": "available",
-      "days": 5
+      "status": "retained"
     },
     {
       "source": "DWD ICON LTAC",
-      "status": "available",
-      "days": 5
+      "status": "retained"
     },
     {
       "source": "DWD ICON LTAD",
-      "status": "available",
-      "days": 5
+      "status": "retained"
     },
     {
       "source": "IEM LTAC",
       "status": "available",
       "days": 31,
       "qc_days": 30,
-      "new_or_improved": 1
+      "new_or_improved": 0
     },
     {
       "source": "AWC LTAC",
@@ -77,10 +65,8 @@
     },
     {
       "source": "IEM LTAD",
-      "status": "empty",
-      "days": 0,
-      "qc_days": 0,
-      "new_or_improved": 0
+      "status": "failed",
+      "error_type": "HTTPError"
     },
     {
       "source": "AWC LTAD",
