@@ -4,10 +4,10 @@
     {
       "kind": "station_observation",
       "station": "LTAC",
-      "observed_at": "2026-12-14T06:50:00+00:00",
-      "temperature_c": -2.0,
-      "humidity_percent": 86,
-      "wind_kmh": 3.7,
+      "observed_at": "2026-12-15T03:20:00+00:00",
+      "temperature_c": 1.0,
+      "humidity_percent": 87,
+      "wind_kmh": 0.0,
       "condition": "Çok bulutlu",
       "source": "awc"
     }
