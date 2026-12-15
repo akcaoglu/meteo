@@ -102,6 +102,12 @@ def write(path,value):
 def main():
     now=datetime.now(TZ);day=now.date().isoformat(); base=ROOT/"data"/"reference"
     states=[]
+    # Additional public stations with measured data and verified coordinates.
+    network=ROOT/"data/network/status.json"
+    if network.exists():
+        for s in json.loads(network.read_text()).get("stations",[]):
+            if s.get("status")=="available" and s.get("latitude") is not None and s.get("longitude") is not None:
+                TARGETS.setdefault(s["id"],(s["latitude"],s["longitude"],s.get("elevation")))
     for model in MODELS:
         for point in TARGETS:
             path=base/"models"/day/(MODELS[model][1]+"-"+point+".json")

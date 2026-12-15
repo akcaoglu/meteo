@@ -1,0 +1,192 @@
+"""Ankara station discovery and measured hourly observations; no model fill.
+Meteostat CC BY 4.0; NOAA METAR / IEM. Station identity, timestamp and
+per-parameter provenance preserved. Bounding box is a regional search,
+not an administrative boundary. Never infer a district from a nearby station.
+"""
+import csv,gzip,io,json,math,statistics
+from concurrent.futures import ThreadPoolExecutor
+from collections import defaultdict
+from datetime import datetime,timedelta,timezone
+from urllib.request import Request,urlopen
+from reference_collect import ROOT,TZ,number,write,get,IEM
+UTC=timezone.utc
+# Known public station identifiers, not a claim of active measurements.
+KNOWN={"17130":"Ankara Bölge / Keçiören","17128":"Esenboğa","17129":"Etimesgut","17127":"Akıncı / Kahramankazan","17131":"Güvercinlik / Yenimahalle","17134":"Gölbaşı","17137":"Elmadağ Radar","18045":"Ayaş","17729":"Bala","17680":"Beypazarı","17715":"Elmadağ","17733":"Haymana","18001":"Keçiören deneme","17725":"MGM Genel Müdürlük / Keçiören","17664":"Kızılcahamam","17679":"Nallıhan","17728":"Polatlı","17651":"Polatlı TİGEM","17731":"Şereflikoçhisar"}
+AIRPORT={"17128":"LTAC","17129":"LTAD","17127":"LTAE","17131":"LTAB"}
+# Public station network, separate from private APRS.
+DISTRICTS=["Akyurt","Altındağ","Ayaş","Bala","Beypazarı","Çamlıdere","Çankaya","Çubuk","Elmadağ","Etimesgut","Evren","Gölbaşı","Güdül","Haymana","Kahramankazan","Kalecik","Keçiören","Kızılcahamam","Mamak","Nallıhan","Polatlı","Pursaklar","Sincan","Şereflikoçhisar","Yenimahalle"]
+ALLOWED={"metar","gsa_synop","dwd_poi","ghcnh","isd_lite","dwd_hourly","gsa_hourly","eccc_hourly"}
+LIMITS={"temp":(-55,55),"rhum":(0,100),"dwpt":(-90,55),"wspd":(0,300),"wpgt":(0,400),"wdir":(0,360),"pres":(800,1100),"prcp":(0,300),"snwd":(0,3000),"tsun":(0,60),"cldc":(0,100),"vsby":(0,200000)}
+def download(url,limit=12000000):
+    with urlopen(Request(url,headers={"User-Agent":"METEO amateur research (github.com/akcaoglu/meteo)"}),timeout=20) as r:
+        body=r.read(limit+1)
+        if len(body)>limit:raise ValueError("size limit")
+        return body
+def find_stations():
+    # NOAA station history independent of MGM website reuse restrictions.
+    body=download("https://www.ncei.noaa.gov/pub/data/noaa/isd-history.csv",16000000).decode("utf-8-sig")
+    rows={}
+    for r in csv.DictReader(io.StringIO(body)):
+        lat,lon,elev=map(number,(r.get("LAT"),r.get("LON"),r.get("ELEV(M)")))
+        code=(r.get("USAF") or "")[:5]
+        if r.get("CTRY")!="TU" or lat is None or lon is None:continue
+        if not (38.6<=lat<=41.1 and 30.6<=lon<=34.6):continue
+        if not code.isdigit() or r.get("USAF","").endswith("9"):continue
+        if code not in KNOWN and (r.get("END") or "")<"20200101":continue
+        key=AIRPORT.get(code,code)
+        row={"id":key,"wmo":code,"name":KNOWN.get(code,r.get("STATION NAME") or code),"latitude":lat,"longitude":lon,"elevation":elev if elev is not None and 0<=elev<=3000 else None,"icao":r.get("ICAO") or AIRPORT.get(code),"metadata_source":"NOAA ISD station history","metadata_end":r.get("END"),"scope":"Ankara public station" if code in KNOWN else "regional search candidate"}
+        if key not in rows or row["metadata_end"]>rows[key]["metadata_end"]:rows[key]=row
+    return rows
+def ts(value):
+    try:
+        t=datetime.fromisoformat(value)
+        return t.replace(tzinfo=UTC) if t.tzinfo is None else t.astimezone(UTC)
+    except (TypeError,ValueError):return None
+def parse_meteostat(body,now):
+    reader=csv.DictReader(io.StringIO(body))
+    # Accept exact documented names, including older tavg/tair aliases only
+    # when the corresponding field has explicitly observational provenance.
+    if not reader.fieldnames:raise ValueError("missing header")
+    reader.fieldnames=[x.strip().lower() for x in reader.fieldnames]
+    if not ("time" in reader.fieldnames or "date" in reader.fieldnames):raise ValueError("missing time column")
+    if not any(f+"_source" in reader.fieldnames for f in LIMITS):
+        raise ValueError("missing parameter provenance")
+    out=[]
+    for r in reader:
+        time=r.get("time") or r.get("date")
+        if time and len(time)==10 and r.get("hour") is not None:time+="T"+r["hour"].zfill(2)+":00:00"
+        t=ts(time)
+        if t is None or not now-timedelta(days=45)<=t<=now:continue
+        values={};sources={}
+        for f,(lo,hi) in LIMITS.items():
+            source=(r.get(f+"_source") or "").strip().lower()
+            v=number(r.get(f))
+            if source in ALLOWED and v is not None and lo<=v<=hi:values[f]=v;sources[f]="Meteostat/"+source
+        if values:out.append({"time":t.isoformat(),"values":values,"sources":sources})
+    return out
+def parse_isd(body,now):
+    reader=csv.DictReader(io.StringIO(body))
+    if not {"DATE","TMP"}.issubset(reader.fieldnames or []):raise ValueError("missing ISD fields")
+    out=[]
+    # NOAA quality flags 0,1,4,5: passed checks; reject suspect/missing.
+    def qvalue(v,i,q,scale,missing):
+        a=(v or "").split(",")
+        if len(a)<=max(i,q) or a[q] not in {"0","1","4","5"}:return None
+        x=number(a[i])
+        return x*scale if x is not None and abs(x)!=missing else None
+    for r in reader:
+        t=ts(r.get("DATE"))
+        if t is None or not now-timedelta(days=45)<=t<=now:continue
+        fields={"temp":qvalue(r.get("TMP"),0,1,.1,9999),"dwpt":qvalue(r.get("DEW"),0,1,.1,9999),"pres":qvalue(r.get("SLP"),0,1,.1,99999),"wspd":qvalue(r.get("WND"),3,4,.36,9999),"wdir":qvalue(r.get("WND"),0,1,1,999),"vsby":qvalue(r.get("VIS"),0,1,1,999999)}
+        # WND speed is in tenths of m/s. Only 1-hour precipitation,
+        # explicit valid condition codes, no overlapping totals.
+        a=(r.get("AA1") or "").split(",")
+        if len(a)>=4 and a[0]=="01" and a[2] in {"0","1","2","3","4","5","6","7","8","9","E","I","J"}:
+            # Condition flags can encode trace or an incomplete interval;
+            # accept only normal/no special condition, never assume zero.
+            if a[2]=="9":fields["prcp"]=qvalue(r.get("AA1"),1,3,.1,9999)
+        v={f:x for f,x in fields.items() if x is not None and LIMITS[f][0]<=x<=LIMITS[f][1]}
+        if v:out.append({"time":t.isoformat(),"values":v,"sources":{f:"NOAA/ISD" for f in v}})
+    return out
+def parse_iem(body,now,station):
+    reader=csv.DictReader(io.StringIO("\n".join(x for x in body.splitlines() if not x.startswith("#"))))
+    if not {"station","valid","tmpc"}.issubset(reader.fieldnames or []):raise ValueError("IEM schema")
+    out=[]
+    for r in reader:
+        t=ts(r.get("valid"))
+        if r["station"]!=station or t is None or not now-timedelta(days=45)<=t<=now:continue
+        values={}
+        for f,c,scale in (("temp","tmpc",1),("dwpt","dwpc",1),("rhum","relh",1),("wspd","sknt",1.852),("wpgt","gust",1.852),("wdir","drct",1),("pres","mslp",1)):
+            x=number(r.get(c))
+            if x is not None and LIMITS[f][0]<=x*scale<=LIMITS[f][1]:values[f]=round(x*scale,2)
+        if values:out.append({"time":t.isoformat(),"values":values,"sources":{f:"IEM/METAR" for f in values}})
+    return out
+def merge(rows):
+    # Never fabricate values, never count repeated station reports twice.
+    groups=defaultdict(lambda:defaultdict(list))
+    for r in rows:
+        t=ts(r["time"])
+        for f,v in r["values"].items():groups[t][f].append((v,r["sources"][f]))
+    result=[]
+    for t,fields in sorted(groups.items()):
+        v={};src={}
+        for f,items in fields.items():
+            # Preserve primary measured source; discard conflicts within that source.
+            priority=lambda s:0 if s.startswith("IEM/") else 1 if s.startswith("NOAA/") else 2
+            best=min(priority(s) for _,s in items);chosen=[(x,s) for x,s in items if priority(s)==best]
+            if len({x for x,_ in chosen})==1:v[f]=chosen[0][0];src[f]=chosen[0][1]
+        if v:result.append({"time":t.isoformat(),"values":v,"sources":src})
+    return result
+def summarize(rows,station,now):
+    groups=defaultdict(list)
+    for r in rows:
+        t=ts(r["time"]).astimezone(TZ)
+        if t.date()<now.astimezone(TZ).date():groups[t.date()].append((t,r))
+    out=[]
+    for day,a in sorted(groups.items()):
+        stats={}
+        for f in LIMITS:
+            series=[(t,r["values"][f],r["sources"][f]) for t,r in a if f in r["values"]]
+            if not series:continue
+            start=datetime.combine(day,datetime.min.time(),TZ)
+            times=[start]+[t for t,_,_ in series]+[start+timedelta(days=1)]
+            gap=max((y-x).total_seconds()/3600 for x,y in zip(times,times[1:]))
+            bins=len({t.hour for t,_,_ in series});qc=bins>=22 and gap<=2.5
+            values=[v for _,v,_ in series]
+            item={"n":len(values),"hour_bins":bins,"max_gap_hours":round(gap,3),"qc":qc,"sources":sorted({s for _,_,s in series}),"min":min(values),"max":max(values)}
+            # Mean only for scalar quantities, not wind directions; no
+            # precipitation sum unless 24 unique explicit hourly intervals
+            # ending on each local hour (midnight belongs to prior day).
+            if f not in ("wdir","prcp"):item["sample_mean"]=round(statistics.mean(values),3)
+            if f=="prcp":item["qc"]=False # intervals not uniformly documented
+            stats[f]=item
+        temp=stats.get("temp",{})
+        out.append({"schema":1,"station":station,"date":day.isoformat(),"available_at":now.isoformat(),"source":"Meteostat / NOAA / IEM, per-parameter source tags","source_url":"https://meteostat.net/docs/license","kind":"sampled_temperature_extrema","count":temp.get("n",0),"hour_bins":temp.get("hour_bins",0),"max_gap_hours":temp.get("max_gap_hours",24),"temp_qc":bool(temp.get("qc")),"tmin":temp.get("min") if temp.get("qc") else None,"tmax":temp.get("max") if temp.get("qc") else None,"parameters":stats})
+    return out
+def station_task(meta,now):
+    key=meta["id"];rows=[];status=[]
+    if key in AIRPORT.values():
+        try:
+            start=now.date()-timedelta(days=32);end=now.date()+timedelta(days=1)
+            p={"station":key,"data":["tmpc","dwpc","relh","sknt","gust","drct","mslp"],"year1":start.year,"month1":start.month,"day1":start.day,"year2":end.year,"month2":end.month,"day2":end.day,"tz":"Etc/UTC","format":"onlycomma","latlon":"no","elev":"no","missing":"M","trace":"T","direct":"no","report_type":[3,4]}
+            r=parse_iem(get(IEM,p),now,key);rows.extend(r);status.append({"source":"IEM","n":len(r)})
+        except Exception as e:status.append({"source":"IEM","error":type(e).__name__})
+    for y in sorted({now.year,(now-timedelta(days=45)).year}):
+        try:
+            r=parse_meteostat(gzip.decompress(download(f"https://data.meteostat.net/hourly/{y}/{meta['wmo']}.csv.gz")).decode("utf-8-sig"),now);rows.extend(r);status.append({"source":"Meteostat","n":len(r)})
+        except Exception as e:status.append({"source":"Meteostat","error":type(e).__name__})
+        try:
+            r=parse_isd(download(f"https://www.ncei.noaa.gov/data/global-hourly/access/{y}/{meta['wmo']}099999.csv").decode("utf-8-sig"),now);rows.extend(r);status.append({"source":"NOAA ISD","n":len(r)})
+        except Exception as e:status.append({"source":"NOAA ISD","error":type(e).__name__})
+    rows=merge(rows);days=summarize(rows,key,now)
+    # Keep per-day measured samples with source, not forecasts; no raw station packets.
+    byday=defaultdict(list)
+    for r in rows:byday[ts(r["time"]).astimezone(TZ).date().isoformat()].append(r)
+    for day,items in byday.items():
+        path=ROOT/"data/network/hourly"/key/(day+".json")
+        if path.exists():items=merge(json.loads(path.read_text())["rows"]+items)
+        write(path,{"schema":1,"station":key,"date":day,"rows":items})
+    for d in days:
+        p=ROOT/"data/reference/observations"/key/(d["date"]+".json")
+        if p.exists():
+            old=json.loads(p.read_text())
+            if old.get("temp_qc"):
+                # Preserve previously accepted extrema; enrich other parameters.
+                d={**old,"parameters":{**old.get("parameters",{}),**d["parameters"]}}
+            elif old.get("hour_bins",0)>d["hour_bins"] and not d["temp_qc"]:d={**old,"parameters":d["parameters"]}
+        write(p,d)
+    newest=rows[-1] if rows else None
+    return {**meta,"sources":status,"sample_count":len(rows),"qc_days":sum(d["temp_qc"] for d in days),"latest":newest,"parameters":sorted({f for r in rows for f in r["values"]}),"status":"available" if rows else "no_observations"}
+def main():
+    now=datetime.now(TZ);path=ROOT/"data/network/status.json"
+    try:stations=find_stations()
+    except Exception as e:
+        print("Station catalogue:",type(e).__name__);stations={}
+    # Try known WMO identifiers even when the NOAA catalogue lacks entries.
+    for code,label in KNOWN.items():
+        key=AIRPORT.get(code,code)
+        stations.setdefault(key,{"id":key,"wmo":code,"name":label,"latitude":None,"longitude":None,"elevation":None,"icao":AIRPORT.get(code),"scope":"Ankara public station","metadata_source":"public station identifier; coordinates not verified"})
+    with ThreadPoolExecutor(max_workers=6) as pool:results=list(pool.map(lambda m:station_task(m,now),stations.values()))
+    write(path,{"schema":1,"checked_at":now.isoformat(),"districts":DISTRICTS,"stations":results,"source":"Meteostat CC BY 4.0; NOAA NCEI; IEM METAR","scope":"known Ankara stations and regional bounding box candidates"})
+    print("Stations attempted:",len(results),"observations:",sum(s["sample_count"]>0 for s in results),"quality days:",sum(s["qc_days"] for s in results))
+if __name__=="__main__":main()

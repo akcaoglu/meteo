@@ -66,7 +66,7 @@ def collect(root,now):
     groups=defaultdict(dict)
     for m in snapshots:
         issue=stamp(m["retrieved_at"])
-        if issue>now or m["model"] not in MODELS or m["point"] not in ("cankaya","LTAC","LTAD","17130"):continue
+        if issue>now or m["model"] not in MODELS or m["point"] not in ({"cankaya"}|{s for s,_ in obs}):continue
         for d in m["days"]:
             if d["date"]!=(issue.astimezone(TZ).date()+timedelta(days=d["lead"])).isoformat():continue
             for field in FIELDS:
@@ -87,7 +87,7 @@ def train(root,now):
     rows=collect(root,now);cells={}
     # Explicit state for each target even when there are no observations.
     from itertools import combinations
-    for target in ("cankaya","17130","LTAD","LTAC"):
+    for target in sorted({"cankaya","17130","LTAD","LTAC"}|{k[0] for k in rows}|{o["station"] for o in read(root,"data/reference/observations")}):
         for lead in range(1,8):
             for field in FIELDS:
                 for n in (2,3):

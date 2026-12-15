@@ -67,3 +67,7 @@ Yetkili özel yerel paket kaynağı için isteğe bağlı GitHub Actions secret 
 ## Yayın kesintisine karşı koruma
 
 GitHub Actions gecikirse, sayfa bugünün arşivli raporu eksik olduğunda Open-Meteo'nun güncel yedi günlük model tahminini geçici ve açıkça etiketli gösterir. Bu değerler METEO arşivine veya başarı skoruna girmez. Canlı ölçümde depo güncel değilse IEM METAR arşivine doğrudan tarayıcıdan erişim denenir; 90 dakika sınırı değişmez. Canlı toplama işi, saat 06.00 sonrasında günlük özgün rapor yoksa ve başka referans işi çalışmıyorsa günlük akışı yeniden tetiklemeyi dener. Günlük iş ek yedek saatlerde çalışır. GitHub ve dış veri servislerinin kullanılabilirliği garanti değildir.
+
+## Ankara gözlem ağı
+
+Ankara'nın 25 ilçesi kapsam hedefidir. NOAA ISD istasyon kataloğu, Ankara ve yakın çevresindeki koordinat kutusu ve bilinen istasyon kodları ile otomatik taranır. Meteostat saatlik arşivi yalnız gözlemsel sağlayıcı kodlarıyla; NOAA ISD yalnız kabul edilen kalite bayraklarıyla; IEM METAR fiziksel sınır ve istasyon kontrolüyle alınır. Her parametreye kaynak ve zaman damgası eklenir. Model ve yeniden analiz değerleri ölçüm değildir. Günlük sıcaklık doğrulaması için en az 22 saat dilimi, en fazla 2,5 saat boşluk şartı vardır. Eksik yağış aralıkları toplanmaz. Gözlem konumu ve model koordinatı aynı olmalıdır; bölgesel ölçümler Çankaya ölçümü yerine kullanılmaz. MGM kamuya açık istasyon bilgileri kaynak keşfinde kullanılır, ölçüm verileri izin olmaksızın yeniden yayımlanmaz. Özel APRS kimlikleri yayımlanmaz.
