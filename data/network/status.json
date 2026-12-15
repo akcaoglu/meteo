@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-15T19:19:16.069101+03:00",
+  "checked_at": "2026-12-15T19:20:59.706898+03:00",
   "districts": [
     "Akyurt",
     "Altındağ",
@@ -43,11 +43,15 @@
       "sources": [
         {
           "source": "Meteostat",
-          "error": "ValueError"
+          "error": "missing time column"
         },
         {
           "source": "NOAA ISD",
-          "error": "ValueError"
+          "error": "missing ISD fields"
+        },
+        {
+          "source": "NOAA GHCN-Daily",
+          "error": "TypeError"
         }
       ],
       "sample_count": 0,
@@ -74,7 +78,11 @@
         },
         {
           "source": "NOAA ISD",
-          "error": "ValueError"
+          "error": "missing ISD fields"
+        },
+        {
+          "source": "NOAA GHCN-Daily",
+          "error": "HTTPError"
         }
       ],
       "sample_count": 0,
@@ -97,11 +105,15 @@
       "sources": [
         {
           "source": "Meteostat",
-          "error": "ValueError"
+          "error": "missing time column"
         },
         {
           "source": "NOAA ISD",
-          "error": "ValueError"
+          "error": "missing ISD fields"
+        },
+        {
+          "source": "NOAA GHCN-Daily",
+          "error": "TypeError"
         }
       ],
       "sample_count": 0,
@@ -128,7 +140,11 @@
         },
         {
           "source": "NOAA ISD",
-          "error": "ValueError"
+          "error": "missing ISD fields"
+        },
+        {
+          "source": "NOAA GHCN-Daily",
+          "error": "HTTPError"
         }
       ],
       "sample_count": 0,
@@ -150,8 +166,16 @@
       "scope": "Ankara public station",
       "sources": [
         {
+          "source": "AWC",
+          "error": "Expecting value: line 1 column 1 (char 0)"
+        },
+        {
           "source": "IEM",
-          "n": 0
+          "error": "HTTPError"
+        },
+        {
+          "source": "IEM temperature",
+          "error": "HTTPError"
         },
         {
           "source": "Meteostat",
@@ -159,7 +183,11 @@
         },
         {
           "source": "NOAA ISD",
-          "error": "ValueError"
+          "error": "missing ISD fields"
+        },
+        {
+          "source": "NOAA GHCN-Daily",
+          "error": "HTTPError"
         }
       ],
       "sample_count": 0,
@@ -181,23 +209,54 @@
       "scope": "Ankara public station",
       "sources": [
         {
+          "source": "AWC",
+          "n": 196
+        },
+        {
           "source": "IEM",
           "error": "HTTPError"
         },
         {
+          "source": "IEM temperature",
+          "error": "HTTPError"
+        },
+        {
           "source": "Meteostat",
-          "error": "ValueError"
+          "error": "missing time column"
         },
         {
           "source": "NOAA ISD",
-          "error": "ValueError"
+          "error": "missing ISD fields"
+        },
+        {
+          "source": "NOAA GHCN-Daily",
+          "error": "HTTPError"
         }
       ],
-      "sample_count": 0,
-      "qc_days": 0,
-      "latest": null,
-      "parameters": [],
-      "status": "no_observations"
+      "sample_count": 196,
+      "qc_days": 32,
+      "latest": {
+        "time": "2026-12-15T15:50:00+00:00",
+        "values": {
+          "temp": 1.0,
+          "dwpt": -2.0,
+          "wspd": 7.41,
+          "wdir": 50.0
+        },
+        "sources": {
+          "temp": "NOAA/AWC METAR",
+          "dwpt": "NOAA/AWC METAR",
+          "wspd": "NOAA/AWC METAR",
+          "wdir": "NOAA/AWC METAR"
+        }
+      },
+      "parameters": [
+        "dwpt",
+        "temp",
+        "wdir",
+        "wspd"
+      ],
+      "status": "available"
     },
     {
       "id": "LTAD",
@@ -212,16 +271,24 @@
       "scope": "Ankara public station",
       "sources": [
         {
+          "source": "AWC",
+          "error": "Expecting value: line 1 column 1 (char 0)"
+        },
+        {
           "source": "IEM",
-          "error": "HTTPError"
+          "n": 0
         },
         {
           "source": "Meteostat",
-          "error": "ValueError"
+          "error": "missing time column"
         },
         {
           "source": "NOAA ISD",
-          "error": "ValueError"
+          "error": "missing ISD fields"
+        },
+        {
+          "source": "NOAA GHCN-Daily",
+          "error": "HTTPError"
         }
       ],
       "sample_count": 0,
@@ -244,11 +311,15 @@
       "sources": [
         {
           "source": "Meteostat",
-          "error": "ValueError"
+          "error": "missing time column"
         },
         {
           "source": "NOAA ISD",
-          "error": "ValueError"
+          "error": "missing ISD fields"
+        },
+        {
+          "source": "NOAA GHCN-Daily",
+          "error": "TypeError"
         }
       ],
       "sample_count": 0,
@@ -270,7 +341,15 @@
       "scope": "Ankara public station",
       "sources": [
         {
+          "source": "AWC",
+          "error": "Expecting value: line 1 column 1 (char 0)"
+        },
+        {
           "source": "IEM",
+          "error": "HTTPError"
+        },
+        {
+          "source": "IEM temperature",
           "error": "HTTPError"
         },
         {
@@ -279,7 +358,11 @@
         },
         {
           "source": "NOAA ISD",
-          "error": "ValueError"
+          "error": "missing ISD fields"
+        },
+        {
+          "source": "NOAA GHCN-Daily",
+          "error": "HTTPError"
         }
       ],
       "sample_count": 0,
@@ -306,7 +389,11 @@
         },
         {
           "source": "NOAA ISD",
-          "error": "ValueError"
+          "error": "missing ISD fields"
+        },
+        {
+          "source": "NOAA GHCN-Daily",
+          "error": "HTTPError"
         }
       ],
       "sample_count": 0,
@@ -329,11 +416,15 @@
       "sources": [
         {
           "source": "Meteostat",
-          "error": "ValueError"
+          "error": "missing time column"
         },
         {
           "source": "NOAA ISD",
-          "error": "ValueError"
+          "error": "missing ISD fields"
+        },
+        {
+          "source": "NOAA GHCN-Daily",
+          "error": "TypeError"
         }
       ],
       "sample_count": 0,
@@ -356,11 +447,15 @@
       "sources": [
         {
           "source": "Meteostat",
-          "error": "ValueError"
+          "error": "missing time column"
         },
         {
           "source": "NOAA ISD",
-          "error": "ValueError"
+          "error": "missing ISD fields"
+        },
+        {
+          "source": "NOAA GHCN-Daily",
+          "n_days": 0
         }
       ],
       "sample_count": 0,
@@ -387,7 +482,11 @@
         },
         {
           "source": "NOAA ISD",
-          "error": "ValueError"
+          "error": "missing ISD fields"
+        },
+        {
+          "source": "NOAA GHCN-Daily",
+          "error": "HTTPError"
         }
       ],
       "sample_count": 0,
@@ -414,7 +513,11 @@
         },
         {
           "source": "NOAA ISD",
-          "error": "ValueError"
+          "error": "missing ISD fields"
+        },
+        {
+          "source": "NOAA GHCN-Daily",
+          "error": "HTTPError"
         }
       ],
       "sample_count": 0,
@@ -440,7 +543,11 @@
         },
         {
           "source": "NOAA ISD",
-          "error": "ValueError"
+          "error": "missing ISD fields"
+        },
+        {
+          "source": "NOAA GHCN-Daily",
+          "error": "HTTPError"
         }
       ],
       "sample_count": 0,
@@ -466,7 +573,11 @@
         },
         {
           "source": "NOAA ISD",
-          "error": "ValueError"
+          "error": "missing ISD fields"
+        },
+        {
+          "source": "NOAA GHCN-Daily",
+          "error": "HTTPError"
         }
       ],
       "sample_count": 0,
@@ -492,7 +603,11 @@
         },
         {
           "source": "NOAA ISD",
-          "error": "ValueError"
+          "error": "missing ISD fields"
+        },
+        {
+          "source": "NOAA GHCN-Daily",
+          "error": "HTTPError"
         }
       ],
       "sample_count": 0,
@@ -518,7 +633,11 @@
         },
         {
           "source": "NOAA ISD",
-          "error": "ValueError"
+          "error": "missing ISD fields"
+        },
+        {
+          "source": "NOAA GHCN-Daily",
+          "error": "HTTPError"
         }
       ],
       "sample_count": 0,
@@ -544,7 +663,11 @@
         },
         {
           "source": "NOAA ISD",
-          "error": "ValueError"
+          "error": "missing ISD fields"
+        },
+        {
+          "source": "NOAA GHCN-Daily",
+          "error": "HTTPError"
         }
       ],
       "sample_count": 0,
@@ -570,7 +693,11 @@
         },
         {
           "source": "NOAA ISD",
-          "error": "ValueError"
+          "error": "missing ISD fields"
+        },
+        {
+          "source": "NOAA GHCN-Daily",
+          "error": "HTTPError"
         }
       ],
       "sample_count": 0,
@@ -596,7 +723,11 @@
         },
         {
           "source": "NOAA ISD",
-          "error": "ValueError"
+          "error": "missing ISD fields"
+        },
+        {
+          "source": "NOAA GHCN-Daily",
+          "error": "HTTPError"
         }
       ],
       "sample_count": 0,
@@ -622,7 +753,11 @@
         },
         {
           "source": "NOAA ISD",
-          "error": "ValueError"
+          "error": "missing ISD fields"
+        },
+        {
+          "source": "NOAA GHCN-Daily",
+          "error": "HTTPError"
         }
       ],
       "sample_count": 0,
@@ -648,7 +783,11 @@
         },
         {
           "source": "NOAA ISD",
-          "error": "ValueError"
+          "error": "missing ISD fields"
+        },
+        {
+          "source": "NOAA GHCN-Daily",
+          "error": "HTTPError"
         }
       ],
       "sample_count": 0,
@@ -674,7 +813,11 @@
         },
         {
           "source": "NOAA ISD",
-          "error": "ValueError"
+          "error": "missing ISD fields"
+        },
+        {
+          "source": "NOAA GHCN-Daily",
+          "error": "HTTPError"
         }
       ],
       "sample_count": 0,
@@ -700,7 +843,11 @@
         },
         {
           "source": "NOAA ISD",
-          "error": "ValueError"
+          "error": "missing ISD fields"
+        },
+        {
+          "source": "NOAA GHCN-Daily",
+          "error": "HTTPError"
         }
       ],
       "sample_count": 0,
@@ -726,7 +873,11 @@
         },
         {
           "source": "NOAA ISD",
-          "error": "ValueError"
+          "error": "missing ISD fields"
+        },
+        {
+          "source": "NOAA GHCN-Daily",
+          "error": "HTTPError"
         }
       ],
       "sample_count": 0,
@@ -752,7 +903,11 @@
         },
         {
           "source": "NOAA ISD",
-          "error": "ValueError"
+          "error": "missing ISD fields"
+        },
+        {
+          "source": "NOAA GHCN-Daily",
+          "error": "HTTPError"
         }
       ],
       "sample_count": 0,
@@ -778,7 +933,11 @@
         },
         {
           "source": "NOAA ISD",
-          "error": "ValueError"
+          "error": "missing ISD fields"
+        },
+        {
+          "source": "NOAA GHCN-Daily",
+          "error": "HTTPError"
         }
       ],
       "sample_count": 0,
