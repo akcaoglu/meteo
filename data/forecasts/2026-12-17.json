@@ -1,0 +1,534 @@
+{
+  "schema": 1,
+  "id": "2026-12-17",
+  "issued_date": "2026-12-17",
+  "issued_at": "2026-12-17T01:38:59.574901+03:00",
+  "target": "cankaya",
+  "status": "regular",
+  "method": "1.2-adaptive",
+  "summary": "İlk gün -3.9 ile 3.8 °C bekleniyor. Haftada don riski bulunan günler var. Modeller belirgin yağış öngörmüyor.",
+  "limitations": "Otomatik model değerlendirmesi; yalnız doğrulanmış hedefe özgü kalibrasyon kullanılabilir. Model aralıkları güven aralığı değildir.",
+  "learning_algorithm": "adaptive-ensemble-v1",
+  "learning_evaluated_at": "2026-12-17T01:38:59.515610+03:00",
+  "report": "reports/2026/12/2026-12-17.md",
+  "sources": [
+    {
+      "label": "Open-Meteo · DWD ICON (CC BY 4.0)",
+      "url": "https://open-meteo.com/"
+    },
+    {
+      "label": "Open-Meteo · ECMWF IFS (CC BY 4.0)",
+      "url": "https://open-meteo.com/"
+    },
+    {
+      "label": "Open-Meteo · NOAA GFS (CC BY 4.0)",
+      "url": "https://open-meteo.com/"
+    }
+  ],
+  "aprs": {
+    "status": "unavailable",
+    "summary": "Otomatik üretimde doğrulanmış yerel APRS ölçümü yok.",
+    "effect": "Yerel düzeltme uygulanmadı.",
+    "verified_stations": 0
+  },
+  "model_access": [
+    {
+      "model": "DWD ICON",
+      "retrieved_at": "2026-12-17T01:38:38.552230+03:00"
+    },
+    {
+      "model": "ECMWF IFS",
+      "retrieved_at": "2026-12-17T01:38:37.963644+03:00"
+    },
+    {
+      "model": "NOAA GFS",
+      "retrieved_at": "2026-12-17T01:38:38.282060+03:00"
+    }
+  ],
+  "days": [
+    {
+      "date": "2026-12-18",
+      "lead": 1,
+      "tmin": -3.9,
+      "tmax": 3.8,
+      "tmin_range": [
+        -4.2,
+        -2.8
+      ],
+      "tmax_range": [
+        3.0,
+        4.1
+      ],
+      "raw_model_tmin_range": [
+        -4.2,
+        -2.8
+      ],
+      "raw_model_tmax_range": [
+        3.0,
+        4.1
+      ],
+      "adaptive": false,
+      "rain_mm": 0.0,
+      "rain_range": [
+        0.0,
+        0.0
+      ],
+      "rain_label": "Olasılık bilinmiyor",
+      "rain_probability": null,
+      "frost_probability": null,
+      "rain_event": false,
+      "frost_event": true,
+      "wind_kmh": null,
+      "wind_direction": null,
+      "weather": "Gece don ihtimali",
+      "confidence": "Orta–düşük",
+      "model_count": 3,
+      "model_agreement": "Yakın",
+      "reference": {
+        "name": "ECMWF IFS",
+        "tmin": -4.2,
+        "tmax": 4.1,
+        "rain_mm": 0.0
+      },
+      "local_baseline": {
+        "name": "Çoklu model medyanı",
+        "tmin": -3.9,
+        "tmax": 3.8
+      },
+      "models": [
+        {
+          "name": "DWD ICON",
+          "tmin": -3.9,
+          "tmax": 3.0,
+          "rain_mm": 0.0
+        },
+        {
+          "name": "ECMWF IFS",
+          "tmin": -4.2,
+          "tmax": 4.1,
+          "rain_mm": 0.0
+        },
+        {
+          "name": "NOAA GFS",
+          "tmin": -2.8,
+          "tmax": 3.8,
+          "rain_mm": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "lead": 2,
+      "tmin": -3.5,
+      "tmax": 5.2,
+      "tmin_range": [
+        -3.6,
+        -1.9
+      ],
+      "tmax_range": [
+        3.5,
+        6.3
+      ],
+      "raw_model_tmin_range": [
+        -3.6,
+        -1.9
+      ],
+      "raw_model_tmax_range": [
+        3.5,
+        6.3
+      ],
+      "adaptive": false,
+      "rain_mm": 0.0,
+      "rain_range": [
+        0.0,
+        0.0
+      ],
+      "rain_label": "Olasılık bilinmiyor",
+      "rain_probability": null,
+      "frost_probability": null,
+      "rain_event": false,
+      "frost_event": true,
+      "wind_kmh": null,
+      "wind_direction": null,
+      "weather": "Gece don ihtimali",
+      "confidence": "Orta–düşük",
+      "model_count": 3,
+      "model_agreement": "Farklı",
+      "reference": {
+        "name": "ECMWF IFS",
+        "tmin": -3.6,
+        "tmax": 5.2,
+        "rain_mm": 0.0
+      },
+      "local_baseline": {
+        "name": "Çoklu model medyanı",
+        "tmin": -3.5,
+        "tmax": 5.2
+      },
+      "models": [
+        {
+          "name": "DWD ICON",
+          "tmin": -3.5,
+          "tmax": 3.5,
+          "rain_mm": 0.0
+        },
+        {
+          "name": "ECMWF IFS",
+          "tmin": -3.6,
+          "tmax": 5.2,
+          "rain_mm": 0.0
+        },
+        {
+          "name": "NOAA GFS",
+          "tmin": -1.9,
+          "tmax": 6.3,
+          "rain_mm": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "lead": 3,
+      "tmin": -0.7,
+      "tmax": 7.4,
+      "tmin_range": [
+        -1.5,
+        1.3
+      ],
+      "tmax_range": [
+        6.3,
+        8.4
+      ],
+      "raw_model_tmin_range": [
+        -1.5,
+        1.3
+      ],
+      "raw_model_tmax_range": [
+        6.3,
+        8.4
+      ],
+      "adaptive": false,
+      "rain_mm": 0.0,
+      "rain_range": [
+        0.0,
+        0.0
+      ],
+      "rain_label": "Olasılık bilinmiyor",
+      "rain_probability": null,
+      "frost_probability": null,
+      "rain_event": false,
+      "frost_event": true,
+      "wind_kmh": null,
+      "wind_direction": null,
+      "weather": "Gece don ihtimali",
+      "confidence": "Orta–düşük",
+      "model_count": 3,
+      "model_agreement": "Farklı",
+      "reference": {
+        "name": "ECMWF IFS",
+        "tmin": -1.5,
+        "tmax": 7.4,
+        "rain_mm": 0.0
+      },
+      "local_baseline": {
+        "name": "Çoklu model medyanı",
+        "tmin": -0.7,
+        "tmax": 7.4
+      },
+      "models": [
+        {
+          "name": "DWD ICON",
+          "tmin": -0.7,
+          "tmax": 6.3,
+          "rain_mm": 0.0
+        },
+        {
+          "name": "ECMWF IFS",
+          "tmin": -1.5,
+          "tmax": 7.4,
+          "rain_mm": 0.0
+        },
+        {
+          "name": "NOAA GFS",
+          "tmin": 1.3,
+          "tmax": 8.4,
+          "rain_mm": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "lead": 4,
+      "tmin": 0.2,
+      "tmax": 9.0,
+      "tmin_range": [
+        -1.7,
+        1.6
+      ],
+      "tmax_range": [
+        8.3,
+        9.3
+      ],
+      "raw_model_tmin_range": [
+        -1.7,
+        1.6
+      ],
+      "raw_model_tmax_range": [
+        8.3,
+        9.3
+      ],
+      "adaptive": false,
+      "rain_mm": 0.0,
+      "rain_range": [
+        0.0,
+        0.0
+      ],
+      "rain_label": "Olasılık bilinmiyor",
+      "rain_probability": null,
+      "frost_probability": null,
+      "rain_event": false,
+      "frost_event": false,
+      "wind_kmh": null,
+      "wind_direction": null,
+      "weather": "Gece don ihtimali",
+      "confidence": "Orta–düşük",
+      "model_count": 3,
+      "model_agreement": "Farklı",
+      "reference": {
+        "name": "ECMWF IFS",
+        "tmin": -1.7,
+        "tmax": 9.0,
+        "rain_mm": 0.0
+      },
+      "local_baseline": {
+        "name": "Çoklu model medyanı",
+        "tmin": 0.2,
+        "tmax": 9.0
+      },
+      "models": [
+        {
+          "name": "DWD ICON",
+          "tmin": 0.2,
+          "tmax": 8.3,
+          "rain_mm": 0.0
+        },
+        {
+          "name": "ECMWF IFS",
+          "tmin": -1.7,
+          "tmax": 9.0,
+          "rain_mm": 0.0
+        },
+        {
+          "name": "NOAA GFS",
+          "tmin": 1.6,
+          "tmax": 9.3,
+          "rain_mm": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "lead": 5,
+      "tmin": 0.2,
+      "tmax": 9.2,
+      "tmin_range": [
+        -1.9,
+        1.9
+      ],
+      "tmax_range": [
+        8.5,
+        10.0
+      ],
+      "raw_model_tmin_range": [
+        -1.9,
+        1.9
+      ],
+      "raw_model_tmax_range": [
+        8.5,
+        10.0
+      ],
+      "adaptive": false,
+      "rain_mm": 0.3,
+      "rain_range": [
+        0.0,
+        0.9
+      ],
+      "rain_label": "Olasılık bilinmiyor",
+      "rain_probability": null,
+      "frost_probability": null,
+      "rain_event": false,
+      "frost_event": false,
+      "wind_kmh": null,
+      "wind_direction": null,
+      "weather": "Gece don ihtimali",
+      "confidence": "Düşük",
+      "model_count": 3,
+      "model_agreement": "Farklı",
+      "reference": {
+        "name": "ECMWF IFS",
+        "tmin": -1.9,
+        "tmax": 9.2,
+        "rain_mm": 0.0
+      },
+      "local_baseline": {
+        "name": "Çoklu model medyanı",
+        "tmin": 0.2,
+        "tmax": 9.2
+      },
+      "models": [
+        {
+          "name": "DWD ICON",
+          "tmin": 0.2,
+          "tmax": 8.5,
+          "rain_mm": 0.3
+        },
+        {
+          "name": "ECMWF IFS",
+          "tmin": -1.9,
+          "tmax": 9.2,
+          "rain_mm": 0.0
+        },
+        {
+          "name": "NOAA GFS",
+          "tmin": 1.9,
+          "tmax": 10.0,
+          "rain_mm": 0.9
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "lead": 6,
+      "tmin": -0.6,
+      "tmax": 9.9,
+      "tmin_range": [
+        -1.3,
+        3.9
+      ],
+      "tmax_range": [
+        9.3,
+        10.2
+      ],
+      "raw_model_tmin_range": [
+        -1.3,
+        3.9
+      ],
+      "raw_model_tmax_range": [
+        9.3,
+        10.2
+      ],
+      "adaptive": false,
+      "rain_mm": 0.0,
+      "rain_range": [
+        0.0,
+        0.3
+      ],
+      "rain_label": "Olasılık bilinmiyor",
+      "rain_probability": null,
+      "frost_probability": null,
+      "rain_event": false,
+      "frost_event": true,
+      "wind_kmh": null,
+      "wind_direction": null,
+      "weather": "Gece don ihtimali",
+      "confidence": "Düşük",
+      "model_count": 3,
+      "model_agreement": "Belirgin fark",
+      "reference": {
+        "name": "ECMWF IFS",
+        "tmin": -1.3,
+        "tmax": 9.9,
+        "rain_mm": 0.0
+      },
+      "local_baseline": {
+        "name": "Çoklu model medyanı",
+        "tmin": -0.6,
+        "tmax": 9.9
+      },
+      "models": [
+        {
+          "name": "DWD ICON",
+          "tmin": -0.6,
+          "tmax": 9.3,
+          "rain_mm": 0.0
+        },
+        {
+          "name": "ECMWF IFS",
+          "tmin": -1.3,
+          "tmax": 9.9,
+          "rain_mm": 0.0
+        },
+        {
+          "name": "NOAA GFS",
+          "tmin": 3.9,
+          "tmax": 10.2,
+          "rain_mm": 0.3
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "lead": 7,
+      "tmin": 2.1,
+      "tmax": 10.1,
+      "tmin_range": [
+        -0.2,
+        4.4
+      ],
+      "tmax_range": [
+        9.6,
+        10.6
+      ],
+      "raw_model_tmin_range": [
+        -0.2,
+        4.4
+      ],
+      "raw_model_tmax_range": [
+        9.6,
+        10.6
+      ],
+      "adaptive": false,
+      "rain_mm": 0.0,
+      "rain_range": [
+        0.0,
+        0.0
+      ],
+      "rain_label": "Olasılık bilinmiyor",
+      "rain_probability": null,
+      "frost_probability": null,
+      "rain_event": false,
+      "frost_event": false,
+      "wind_kmh": null,
+      "wind_direction": null,
+      "weather": "Gece don ihtimali",
+      "confidence": "Düşük",
+      "model_count": 2,
+      "model_agreement": "Belirgin fark",
+      "reference": {
+        "name": "ECMWF IFS",
+        "tmin": -0.2,
+        "tmax": 10.6,
+        "rain_mm": 0.0
+      },
+      "local_baseline": {
+        "name": "Çoklu model medyanı",
+        "tmin": 2.1,
+        "tmax": 10.1
+      },
+      "models": [
+        {
+          "name": "ECMWF IFS",
+          "tmin": -0.2,
+          "tmax": 10.6,
+          "rain_mm": 0.0
+        },
+        {
+          "name": "NOAA GFS",
+          "tmin": 4.4,
+          "tmax": 9.6,
+          "rain_mm": 0.0
+        }
+      ]
+    }
+  ]
+}

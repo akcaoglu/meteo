@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "station": "LTAC",
+  "date": "2026-12-17",
+  "rows": [
+    {
+      "time": "2026-12-16T21:20:00+00:00",
+      "values": {
+        "temp": -6.0,
+        "dwpt": -9.0,
+        "wspd": 9.26,
+        "wdir": 40.0,
+        "rhum": 79.3
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR",
+        "rhum": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-12-16T21:50:00+00:00",
+      "values": {
+        "temp": -6.0,
+        "dwpt": -9.0,
+        "wspd": 9.26,
+        "wdir": 30.0,
+        "rhum": 79.3
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR",
+        "rhum": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-12-16T22:20:00+00:00",
+      "values": {
+        "temp": -6.0,
+        "dwpt": -9.0,
+        "wspd": 11.11,
+        "wdir": 50.0,
+        "rhum": 79.3
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR",
+        "rhum": "IEM/METAR"
+      }
+    }
+  ]
+}
