@@ -1,0 +1,822 @@
+{
+  "schema": 1,
+  "station": "LTAC",
+  "date": "2026-11-18",
+  "rows": [
+    {
+      "time": "2026-11-17T21:20:00+00:00",
+      "values": {
+        "temp": 7.0,
+        "dwpt": 7.0,
+        "rhum": 100.0,
+        "wspd": 5.56,
+        "wdir": 200.0
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-11-17T21:50:00+00:00",
+      "values": {
+        "temp": 7.0,
+        "dwpt": 7.0,
+        "rhum": 100.0,
+        "wspd": 3.7
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-11-17T22:20:00+00:00",
+      "values": {
+        "temp": 7.0,
+        "dwpt": 6.0,
+        "rhum": 93.35,
+        "wspd": 3.7
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-11-17T22:50:00+00:00",
+      "values": {
+        "temp": 6.0,
+        "dwpt": 5.0,
+        "rhum": 93.29,
+        "wspd": 0.0,
+        "wdir": 0.0
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-11-17T23:20:00+00:00",
+      "values": {
+        "temp": 6.0,
+        "dwpt": 6.0,
+        "rhum": 100.0,
+        "wspd": 0.0,
+        "wdir": 0.0
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-11-17T23:50:00+00:00",
+      "values": {
+        "temp": 7.0,
+        "dwpt": 6.0,
+        "rhum": 93.35,
+        "wspd": 0.0,
+        "wdir": 0.0
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-11-18T00:20:00+00:00",
+      "values": {
+        "temp": 6.0,
+        "dwpt": 6.0,
+        "rhum": 100.0,
+        "wspd": 3.7,
+        "wdir": 350.0
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-11-18T00:50:00+00:00",
+      "values": {
+        "temp": 7.0,
+        "dwpt": 6.0,
+        "rhum": 93.35,
+        "wspd": 1.85
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-11-18T01:20:00+00:00",
+      "values": {
+        "temp": 7.0,
+        "dwpt": 7.0,
+        "rhum": 100.0,
+        "wspd": 3.7
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-11-18T01:50:00+00:00",
+      "values": {
+        "temp": 8.0,
+        "dwpt": 7.0,
+        "rhum": 93.4,
+        "wspd": 1.85
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-11-18T02:20:00+00:00",
+      "values": {
+        "temp": 7.0,
+        "dwpt": 7.0,
+        "rhum": 100.0,
+        "wspd": 1.85
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-11-18T02:50:00+00:00",
+      "values": {
+        "temp": 7.0,
+        "dwpt": 6.0,
+        "rhum": 93.35,
+        "wspd": 5.56,
+        "wdir": 30.0
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-11-18T03:20:00+00:00",
+      "values": {
+        "temp": 7.0,
+        "dwpt": 6.0,
+        "rhum": 93.35,
+        "wspd": 5.56,
+        "wdir": 40.0
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-11-18T03:50:00+00:00",
+      "values": {
+        "temp": 7.0,
+        "dwpt": 6.0,
+        "rhum": 93.35,
+        "wspd": 3.7
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-11-18T04:20:00+00:00",
+      "values": {
+        "temp": 7.0,
+        "dwpt": 6.0,
+        "rhum": 93.35,
+        "wspd": 5.56,
+        "wdir": 160.0
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-11-18T04:50:00+00:00",
+      "values": {
+        "temp": 6.0,
+        "dwpt": 5.0,
+        "rhum": 93.29,
+        "wspd": 3.7
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-11-18T05:20:00+00:00",
+      "values": {
+        "temp": 6.0,
+        "dwpt": 5.0,
+        "rhum": 93.29,
+        "wspd": 3.7
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-11-18T05:50:00+00:00",
+      "values": {
+        "temp": 7.0,
+        "dwpt": 6.0,
+        "rhum": 93.35,
+        "wspd": 0.0,
+        "wdir": 0.0
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-11-18T06:20:00+00:00",
+      "values": {
+        "temp": 8.0,
+        "dwpt": 7.0,
+        "rhum": 93.4,
+        "wspd": 5.56,
+        "wdir": 210.0
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-11-18T06:50:00+00:00",
+      "values": {
+        "temp": 10.0,
+        "dwpt": 7.0,
+        "rhum": 81.6,
+        "wspd": 16.67,
+        "wdir": 210.0
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-11-18T07:20:00+00:00",
+      "values": {
+        "temp": 11.0,
+        "dwpt": 8.0,
+        "rhum": 81.74,
+        "wspd": 18.52,
+        "wdir": 210.0
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-11-18T07:50:00+00:00",
+      "values": {
+        "temp": 11.0,
+        "dwpt": 7.0,
+        "rhum": 76.34,
+        "wspd": 20.37,
+        "wdir": 210.0
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-11-18T08:20:00+00:00",
+      "values": {
+        "temp": 12.0,
+        "dwpt": 7.0,
+        "rhum": 71.45,
+        "wspd": 14.82,
+        "wdir": 220.0
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-11-18T08:50:00+00:00",
+      "values": {
+        "temp": 12.0,
+        "dwpt": 8.0,
+        "rhum": 76.51,
+        "wspd": 9.26,
+        "wdir": 240.0
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-11-18T09:20:00+00:00",
+      "values": {
+        "temp": 13.0,
+        "dwpt": 7.0,
+        "rhum": 66.91,
+        "wspd": 11.11,
+        "wdir": 230.0
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-11-18T09:50:00+00:00",
+      "values": {
+        "temp": 13.0,
+        "dwpt": 7.0,
+        "rhum": 66.91,
+        "wspd": 20.37,
+        "wdir": 220.0
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-11-18T10:20:00+00:00",
+      "values": {
+        "temp": 14.0,
+        "dwpt": 7.0,
+        "rhum": 62.7,
+        "wspd": 16.67,
+        "wdir": 240.0
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-11-18T10:50:00+00:00",
+      "values": {
+        "temp": 14.0,
+        "dwpt": 7.0,
+        "rhum": 62.7,
+        "wspd": 22.22,
+        "wdir": 240.0
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-11-18T11:20:00+00:00",
+      "values": {
+        "temp": 14.0,
+        "dwpt": 7.0,
+        "rhum": 62.7,
+        "wspd": 20.37,
+        "wdir": 240.0
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-11-18T11:50:00+00:00",
+      "values": {
+        "temp": 15.0,
+        "dwpt": 7.0,
+        "rhum": 58.78,
+        "wspd": 22.22,
+        "wdir": 240.0
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-11-18T12:20:00+00:00",
+      "values": {
+        "temp": 15.0,
+        "dwpt": 7.0,
+        "rhum": 58.78,
+        "wspd": 16.67,
+        "wdir": 230.0
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-11-18T12:50:00+00:00",
+      "values": {
+        "temp": 14.0,
+        "dwpt": 6.0,
+        "rhum": 58.52,
+        "wspd": 20.37,
+        "wdir": 240.0
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-11-18T13:20:00+00:00",
+      "values": {
+        "temp": 14.0,
+        "dwpt": 7.0,
+        "rhum": 62.7,
+        "wspd": 12.96,
+        "wdir": 230.0
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-11-18T13:50:00+00:00",
+      "values": {
+        "temp": 14.0,
+        "dwpt": 7.0,
+        "rhum": 62.7,
+        "wspd": 14.82,
+        "wdir": 220.0
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-11-18T14:20:00+00:00",
+      "values": {
+        "temp": 14.0,
+        "dwpt": 7.0,
+        "rhum": 62.7,
+        "wspd": 14.82,
+        "wdir": 210.0
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-11-18T14:50:00+00:00",
+      "values": {
+        "temp": 14.0,
+        "dwpt": 7.0,
+        "rhum": 62.7,
+        "wspd": 14.82,
+        "wdir": 220.0
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-11-18T15:20:00+00:00",
+      "values": {
+        "temp": 14.0,
+        "dwpt": 7.0,
+        "rhum": 62.7,
+        "wspd": 16.67,
+        "wdir": 220.0
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-11-18T15:34:00+00:00",
+      "values": {
+        "temp": 13.0,
+        "dwpt": 7.0,
+        "rhum": 66.91,
+        "wspd": 16.67,
+        "wdir": 220.0
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-11-18T15:50:00+00:00",
+      "values": {
+        "temp": 13.0,
+        "dwpt": 8.0,
+        "rhum": 71.65,
+        "wspd": 14.82,
+        "wdir": 220.0
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-11-18T16:20:00+00:00",
+      "values": {
+        "temp": 13.0,
+        "dwpt": 8.0,
+        "rhum": 71.65,
+        "wspd": 16.67,
+        "wdir": 210.0
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-11-18T16:50:00+00:00",
+      "values": {
+        "temp": 12.0,
+        "dwpt": 8.0,
+        "rhum": 76.51,
+        "wspd": 14.82,
+        "wdir": 220.0
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-11-18T17:20:00+00:00",
+      "values": {
+        "temp": 11.0,
+        "dwpt": 9.0,
+        "rhum": 87.47,
+        "wspd": 16.67,
+        "wdir": 230.0
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-11-18T17:50:00+00:00",
+      "values": {
+        "temp": 11.0,
+        "dwpt": 9.0,
+        "rhum": 87.47,
+        "wspd": 14.82,
+        "wdir": 220.0
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-11-18T18:20:00+00:00",
+      "values": {
+        "temp": 11.0,
+        "dwpt": 9.0,
+        "rhum": 87.47,
+        "wspd": 14.82,
+        "wdir": 210.0
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-11-18T18:50:00+00:00",
+      "values": {
+        "temp": 11.0,
+        "dwpt": 9.0,
+        "rhum": 87.47,
+        "wspd": 12.96,
+        "wdir": 210.0
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-11-18T19:20:00+00:00",
+      "values": {
+        "temp": 10.0,
+        "dwpt": 9.0,
+        "rhum": 93.5,
+        "wspd": 20.37,
+        "wdir": 210.0
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-11-18T19:50:00+00:00",
+      "values": {
+        "temp": 11.0,
+        "dwpt": 9.0,
+        "rhum": 87.47,
+        "wspd": 25.93,
+        "wdir": 220.0
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-11-18T20:20:00+00:00",
+      "values": {
+        "temp": 11.0,
+        "dwpt": 9.0,
+        "rhum": 87.47,
+        "wspd": 29.63,
+        "wdir": 230.0
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-11-18T20:50:00+00:00",
+      "values": {
+        "temp": 11.0,
+        "dwpt": 9.0,
+        "rhum": 87.47,
+        "wspd": 24.08,
+        "wdir": 230.0
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "rhum": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR"
+      }
+    }
+  ]
+}
