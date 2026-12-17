@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "evaluated_at": "2026-12-17T12:51:38.228740+03:00",
+  "evaluated_at": "2026-12-17T21:14:07.632588+03:00",
   "algorithm": "adaptive-ensemble-v1",
   "cells": {
     "LTAC|1|tmin|DWD ICON|ECMWF IFS|NOAA GFS": {
