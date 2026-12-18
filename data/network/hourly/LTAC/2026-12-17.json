@@ -664,13 +664,111 @@
         "temp": -3.0,
         "dwpt": -6.0,
         "wspd": 0.0,
-        "wdir": 0.0
+        "wdir": 0.0,
+        "rhum": 79.76
       },
       "sources": {
-        "temp": "NOAA/AWC METAR",
-        "dwpt": "NOAA/AWC METAR",
-        "wspd": "NOAA/AWC METAR",
-        "wdir": "NOAA/AWC METAR"
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR",
+        "rhum": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-12-17T18:20:00+00:00",
+      "values": {
+        "temp": -3.0,
+        "dwpt": -6.0,
+        "wspd": 0.0,
+        "wdir": 0.0,
+        "rhum": 79.76
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR",
+        "rhum": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-12-17T18:50:00+00:00",
+      "values": {
+        "temp": -4.0,
+        "dwpt": -6.0,
+        "wspd": 3.7,
+        "rhum": 85.95
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "rhum": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-12-17T19:20:00+00:00",
+      "values": {
+        "temp": -4.0,
+        "dwpt": -7.0,
+        "wspd": 3.7,
+        "rhum": 79.6
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "rhum": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-12-17T19:50:00+00:00",
+      "values": {
+        "temp": -4.0,
+        "dwpt": -6.0,
+        "wspd": 5.56,
+        "wdir": 20.0,
+        "rhum": 85.95
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR",
+        "rhum": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-12-17T20:20:00+00:00",
+      "values": {
+        "temp": -4.0,
+        "dwpt": -6.0,
+        "wspd": 3.7,
+        "wdir": 40.0,
+        "rhum": 85.95
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR",
+        "rhum": "IEM/METAR"
+      }
+    },
+    {
+      "time": "2026-12-17T20:50:00+00:00",
+      "values": {
+        "temp": -5.0,
+        "dwpt": -7.0,
+        "wspd": 3.7,
+        "rhum": 85.84
+      },
+      "sources": {
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "rhum": "IEM/METAR"
       }
     }
   ]
