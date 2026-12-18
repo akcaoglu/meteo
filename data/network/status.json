@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-17T20:56:05.105178+03:00",
+  "checked_at": "2026-12-18T11:30:26.422389+03:00",
   "districts": [
     "Akyurt",
     "Altındağ",
@@ -30,15 +30,16 @@
   ],
   "stations": [
     {
-      "id": "17130",
-      "wmo": "17130",
-      "name": "Ankara Bölge / Keçiören",
-      "latitude": null,
-      "longitude": null,
-      "elevation": null,
+      "id": "17070",
+      "wmo": "17070",
+      "name": "BOLU",
+      "latitude": 40.733,
+      "longitude": 31.6,
+      "elevation": 743.0,
       "icao": null,
-      "scope": "Ankara public station",
-      "metadata_source": "public station identifier; coordinates not verified",
+      "metadata_source": "NOAA ISD station history",
+      "metadata_end": "20250824",
+      "scope": "regional search candidate",
       "sources": [
         {
           "source": "Meteostat",
@@ -46,11 +47,147 @@
         },
         {
           "source": "NOAA ISD",
-          "error": "URLError"
+          "error": "missing ISD fields"
         },
         {
           "source": "NOAA GHCN-Daily",
-          "error": "URLError"
+          "error": "TypeError"
+        }
+      ],
+      "sample_count": 0,
+      "qc_days": 0,
+      "latest": null,
+      "parameters": [],
+      "status": "no_observations"
+    },
+    {
+      "id": "17072",
+      "wmo": "17072",
+      "name": "DUZCE",
+      "latitude": 40.833,
+      "longitude": 31.167,
+      "elevation": 146.0,
+      "icao": null,
+      "metadata_source": "NOAA ISD station history",
+      "metadata_end": "20250824",
+      "scope": "regional search candidate",
+      "sources": [
+        {
+          "source": "Meteostat",
+          "error": "HTTPError"
+        },
+        {
+          "source": "NOAA ISD",
+          "error": "missing ISD fields"
+        },
+        {
+          "source": "NOAA GHCN-Daily",
+          "error": "HTTPError"
+        }
+      ],
+      "sample_count": 0,
+      "qc_days": 0,
+      "latest": null,
+      "parameters": [],
+      "status": "no_observations"
+    },
+    {
+      "id": "17080",
+      "wmo": "17080",
+      "name": "CANKIRI",
+      "latitude": 40.6,
+      "longitude": 33.617,
+      "elevation": 751.0,
+      "icao": null,
+      "metadata_source": "NOAA ISD station history",
+      "metadata_end": "20250824",
+      "scope": "regional search candidate",
+      "sources": [
+        {
+          "source": "Meteostat",
+          "error": "missing time column"
+        },
+        {
+          "source": "NOAA ISD",
+          "error": "missing ISD fields"
+        },
+        {
+          "source": "NOAA GHCN-Daily",
+          "error": "TypeError"
+        }
+      ],
+      "sample_count": 0,
+      "qc_days": 0,
+      "latest": null,
+      "parameters": [],
+      "status": "no_observations"
+    },
+    {
+      "id": "17118",
+      "wmo": "17118",
+      "name": "SIVRIHISAR",
+      "latitude": 39.451,
+      "longitude": 31.365,
+      "elevation": 970.8,
+      "icao": "LTAV",
+      "metadata_source": "NOAA ISD station history",
+      "metadata_end": "20250822",
+      "scope": "regional search candidate",
+      "sources": [
+        {
+          "source": "Meteostat",
+          "error": "HTTPError"
+        },
+        {
+          "source": "NOAA ISD",
+          "error": "missing ISD fields"
+        },
+        {
+          "source": "NOAA GHCN-Daily",
+          "error": "HTTPError"
+        }
+      ],
+      "sample_count": 0,
+      "qc_days": 0,
+      "latest": null,
+      "parameters": [],
+      "status": "no_observations"
+    },
+    {
+      "id": "LTAE",
+      "wmo": "17127",
+      "name": "Akıncı / Kahramankazan",
+      "latitude": 40.083,
+      "longitude": 32.567,
+      "elevation": 840.0,
+      "icao": "LTAE",
+      "metadata_source": "NOAA ISD station history",
+      "metadata_end": "19950831",
+      "scope": "Ankara public station",
+      "sources": [
+        {
+          "source": "AWC",
+          "error": "HTTPError"
+        },
+        {
+          "source": "IEM",
+          "error": "HTTPError"
+        },
+        {
+          "source": "IEM temperature",
+          "error": "HTTPError"
+        },
+        {
+          "source": "Meteostat",
+          "error": "HTTPError"
+        },
+        {
+          "source": "NOAA ISD",
+          "error": "missing ISD fields"
+        },
+        {
+          "source": "NOAA GHCN-Daily",
+          "error": "HTTPError"
         }
       ],
       "sample_count": 0,
@@ -63,12 +200,13 @@
       "id": "LTAC",
       "wmo": "17128",
       "name": "Esenboğa",
-      "latitude": null,
-      "longitude": null,
-      "elevation": null,
+      "latitude": 40.128,
+      "longitude": 32.995,
+      "elevation": 952.5,
       "icao": "LTAC",
+      "metadata_source": "NOAA ISD station history",
+      "metadata_end": "20250824",
       "scope": "Ankara public station",
-      "metadata_source": "public station identifier; coordinates not verified",
       "sources": [
         {
           "source": "AWC",
@@ -76,7 +214,7 @@
         },
         {
           "source": "IEM",
-          "n": 1605
+          "n": 1585
         },
         {
           "source": "Meteostat",
@@ -84,28 +222,26 @@
         },
         {
           "source": "NOAA ISD",
-          "error": "URLError"
+          "error": "missing ISD fields"
         },
         {
           "source": "NOAA GHCN-Daily",
-          "error": "URLError"
+          "error": "HTTPError"
         }
       ],
-      "sample_count": 1606,
-      "qc_days": 34,
+      "sample_count": 1586,
+      "qc_days": 35,
       "latest": {
-        "time": "2026-12-17T17:50:00+00:00",
+        "time": "2026-12-18T08:20:00+00:00",
         "values": {
-          "temp": -3.0,
-          "dwpt": -6.0,
-          "wspd": 0.0,
-          "wdir": 0.0
+          "temp": 0.0,
+          "dwpt": -4.0,
+          "wspd": 3.7
         },
         "sources": {
           "temp": "NOAA/AWC METAR",
           "dwpt": "NOAA/AWC METAR",
-          "wspd": "NOAA/AWC METAR",
-          "wdir": "NOAA/AWC METAR"
+          "wspd": "NOAA/AWC METAR"
         }
       },
       "parameters": [
@@ -122,12 +258,13 @@
       "id": "LTAD",
       "wmo": "17129",
       "name": "Etimesgut",
-      "latitude": null,
-      "longitude": null,
-      "elevation": null,
+      "latitude": 39.95,
+      "longitude": 32.689,
+      "elevation": 808.6,
       "icao": "LTAD",
+      "metadata_source": "NOAA ISD station history",
+      "metadata_end": "20250824",
       "scope": "Ankara public station",
-      "metadata_source": "public station identifier; coordinates not verified",
       "sources": [
         {
           "source": "AWC",
@@ -147,11 +284,11 @@
         },
         {
           "source": "NOAA ISD",
-          "error": "URLError"
+          "error": "missing ISD fields"
         },
         {
           "source": "NOAA GHCN-Daily",
-          "error": "URLError"
+          "error": "HTTPError"
         }
       ],
       "sample_count": 0,
@@ -161,39 +298,28 @@
       "status": "no_observations"
     },
     {
-      "id": "LTAE",
-      "wmo": "17127",
-      "name": "Akıncı / Kahramankazan",
-      "latitude": null,
-      "longitude": null,
-      "elevation": null,
-      "icao": "LTAE",
+      "id": "17130",
+      "wmo": "17130",
+      "name": "Ankara Bölge / Keçiören",
+      "latitude": 39.95,
+      "longitude": 32.883,
+      "elevation": 891.0,
+      "icao": null,
+      "metadata_source": "NOAA ISD station history",
+      "metadata_end": "20250824",
       "scope": "Ankara public station",
-      "metadata_source": "public station identifier; coordinates not verified",
       "sources": [
         {
-          "source": "AWC",
-          "error": "Expecting value: line 1 column 1 (char 0)"
-        },
-        {
-          "source": "IEM",
-          "error": "URLError"
-        },
-        {
-          "source": "IEM temperature",
-          "n": 0
-        },
-        {
           "source": "Meteostat",
-          "error": "HTTPError"
+          "error": "missing time column"
         },
         {
           "source": "NOAA ISD",
-          "error": "URLError"
+          "error": "missing ISD fields"
         },
         {
           "source": "NOAA GHCN-Daily",
-          "error": "URLError"
+          "error": "TypeError"
         }
       ],
       "sample_count": 0,
@@ -206,12 +332,13 @@
       "id": "LTAB",
       "wmo": "17131",
       "name": "Güvercinlik / Yenimahalle",
-      "latitude": null,
-      "longitude": null,
-      "elevation": null,
+      "latitude": 39.935,
+      "longitude": 32.741,
+      "elevation": 821.1,
       "icao": "LTAB",
+      "metadata_source": "NOAA ISD station history",
+      "metadata_end": "20250824",
       "scope": "Ankara public station",
-      "metadata_source": "public station identifier; coordinates not verified",
       "sources": [
         {
           "source": "AWC",
@@ -227,11 +354,166 @@
         },
         {
           "source": "NOAA ISD",
-          "error": "URLError"
+          "error": "missing ISD fields"
         },
         {
           "source": "NOAA GHCN-Daily",
-          "error": "URLError"
+          "error": "HTTPError"
+        }
+      ],
+      "sample_count": 0,
+      "qc_days": 0,
+      "latest": null,
+      "parameters": [],
+      "status": "no_observations"
+    },
+    {
+      "id": "17135",
+      "wmo": "17135",
+      "name": "KIRIKKALE",
+      "latitude": 39.85,
+      "longitude": 33.517,
+      "elevation": 748.0,
+      "icao": null,
+      "metadata_source": "NOAA ISD station history",
+      "metadata_end": "20250824",
+      "scope": "regional search candidate",
+      "sources": [
+        {
+          "source": "Meteostat",
+          "error": "HTTPError"
+        },
+        {
+          "source": "NOAA ISD",
+          "error": "missing ISD fields"
+        },
+        {
+          "source": "NOAA GHCN-Daily",
+          "error": "HTTPError"
+        }
+      ],
+      "sample_count": 0,
+      "qc_days": 0,
+      "latest": null,
+      "parameters": [],
+      "status": "no_observations"
+    },
+    {
+      "id": "17160",
+      "wmo": "17160",
+      "name": "KIRSEHIR",
+      "latitude": 39.15,
+      "longitude": 34.167,
+      "elevation": 1007.0,
+      "icao": null,
+      "metadata_source": "NOAA ISD station history",
+      "metadata_end": "20250824",
+      "scope": "regional search candidate",
+      "sources": [
+        {
+          "source": "Meteostat",
+          "error": "missing time column"
+        },
+        {
+          "source": "NOAA ISD",
+          "error": "missing ISD fields"
+        },
+        {
+          "source": "NOAA GHCN-Daily",
+          "error": "TypeError"
+        }
+      ],
+      "sample_count": 0,
+      "qc_days": 0,
+      "latest": null,
+      "parameters": [],
+      "status": "no_observations"
+    },
+    {
+      "id": "17190",
+      "wmo": "17190",
+      "name": "AFYON",
+      "latitude": 38.726,
+      "longitude": 30.601,
+      "elevation": 1008.9,
+      "icao": "LTAH",
+      "metadata_source": "NOAA ISD station history",
+      "metadata_end": "20250824",
+      "scope": "regional search candidate",
+      "sources": [
+        {
+          "source": "Meteostat",
+          "error": "missing time column"
+        },
+        {
+          "source": "NOAA ISD",
+          "error": "missing ISD fields"
+        },
+        {
+          "source": "NOAA GHCN-Daily",
+          "n_days": 0
+        }
+      ],
+      "sample_count": 0,
+      "qc_days": 0,
+      "latest": null,
+      "parameters": [],
+      "status": "no_observations"
+    },
+    {
+      "id": "17191",
+      "wmo": "17191",
+      "name": "CIHANBEYLI",
+      "latitude": 38.65,
+      "longitude": 32.95,
+      "elevation": 969.0,
+      "icao": null,
+      "metadata_source": "NOAA ISD station history",
+      "metadata_end": "20250824",
+      "scope": "regional search candidate",
+      "sources": [
+        {
+          "source": "Meteostat",
+          "error": "HTTPError"
+        },
+        {
+          "source": "NOAA ISD",
+          "error": "missing ISD fields"
+        },
+        {
+          "source": "NOAA GHCN-Daily",
+          "error": "HTTPError"
+        }
+      ],
+      "sample_count": 0,
+      "qc_days": 0,
+      "latest": null,
+      "parameters": [],
+      "status": "no_observations"
+    },
+    {
+      "id": "17194",
+      "wmo": "17194",
+      "name": "KAPADOKYA",
+      "latitude": 38.772,
+      "longitude": 34.535,
+      "elevation": 944.9,
+      "icao": "LTAZ",
+      "metadata_source": "NOAA ISD station history",
+      "metadata_end": "20250824",
+      "scope": "regional search candidate",
+      "sources": [
+        {
+          "source": "Meteostat",
+          "error": "HTTPError"
+        },
+        {
+          "source": "NOAA ISD",
+          "error": "missing ISD fields"
+        },
+        {
+          "source": "NOAA GHCN-Daily",
+          "error": "HTTPError"
         }
       ],
       "sample_count": 0,
@@ -257,11 +539,11 @@
         },
         {
           "source": "NOAA ISD",
-          "error": "URLError"
+          "error": "missing ISD fields"
         },
         {
           "source": "NOAA GHCN-Daily",
-          "error": "URLError"
+          "error": "HTTPError"
         }
       ],
       "sample_count": 0,
@@ -287,11 +569,11 @@
         },
         {
           "source": "NOAA ISD",
-          "error": "URLError"
+          "error": "missing ISD fields"
         },
         {
           "source": "NOAA GHCN-Daily",
-          "error": "URLError"
+          "error": "HTTPError"
         }
       ],
       "sample_count": 0,
@@ -317,11 +599,11 @@
         },
         {
           "source": "NOAA ISD",
-          "error": "URLError"
+          "error": "missing ISD fields"
         },
         {
           "source": "NOAA GHCN-Daily",
-          "error": "URLError"
+          "error": "HTTPError"
         }
       ],
       "sample_count": 0,
@@ -347,11 +629,11 @@
         },
         {
           "source": "NOAA ISD",
-          "error": "URLError"
+          "error": "missing ISD fields"
         },
         {
           "source": "NOAA GHCN-Daily",
-          "error": "URLError"
+          "error": "HTTPError"
         }
       ],
       "sample_count": 0,
@@ -377,11 +659,11 @@
         },
         {
           "source": "NOAA ISD",
-          "error": "URLError"
+          "error": "missing ISD fields"
         },
         {
           "source": "NOAA GHCN-Daily",
-          "error": "URLError"
+          "error": "HTTPError"
         }
       ],
       "sample_count": 0,
@@ -407,11 +689,11 @@
         },
         {
           "source": "NOAA ISD",
-          "error": "URLError"
+          "error": "missing ISD fields"
         },
         {
           "source": "NOAA GHCN-Daily",
-          "error": "URLError"
+          "error": "HTTPError"
         }
       ],
       "sample_count": 0,
@@ -437,11 +719,11 @@
         },
         {
           "source": "NOAA ISD",
-          "error": "URLError"
+          "error": "missing ISD fields"
         },
         {
           "source": "NOAA GHCN-Daily",
-          "error": "URLError"
+          "error": "HTTPError"
         }
       ],
       "sample_count": 0,
@@ -467,11 +749,11 @@
         },
         {
           "source": "NOAA ISD",
-          "error": "URLError"
+          "error": "missing ISD fields"
         },
         {
           "source": "NOAA GHCN-Daily",
-          "error": "URLError"
+          "error": "HTTPError"
         }
       ],
       "sample_count": 0,
@@ -497,11 +779,11 @@
         },
         {
           "source": "NOAA ISD",
-          "error": "URLError"
+          "error": "missing ISD fields"
         },
         {
           "source": "NOAA GHCN-Daily",
-          "error": "URLError"
+          "error": "HTTPError"
         }
       ],
       "sample_count": 0,
@@ -527,11 +809,11 @@
         },
         {
           "source": "NOAA ISD",
-          "error": "URLError"
+          "error": "missing ISD fields"
         },
         {
           "source": "NOAA GHCN-Daily",
-          "error": "URLError"
+          "error": "HTTPError"
         }
       ],
       "sample_count": 0,
@@ -557,11 +839,11 @@
         },
         {
           "source": "NOAA ISD",
-          "error": "URLError"
+          "error": "missing ISD fields"
         },
         {
           "source": "NOAA GHCN-Daily",
-          "error": "URLError"
+          "error": "HTTPError"
         }
       ],
       "sample_count": 0,
@@ -587,11 +869,11 @@
         },
         {
           "source": "NOAA ISD",
-          "error": "URLError"
+          "error": "missing ISD fields"
         },
         {
           "source": "NOAA GHCN-Daily",
-          "error": "URLError"
+          "error": "HTTPError"
         }
       ],
       "sample_count": 0,
@@ -617,11 +899,11 @@
         },
         {
           "source": "NOAA ISD",
-          "error": "URLError"
+          "error": "missing ISD fields"
         },
         {
           "source": "NOAA GHCN-Daily",
-          "error": "URLError"
+          "error": "HTTPError"
         }
       ],
       "sample_count": 0,
@@ -647,11 +929,11 @@
         },
         {
           "source": "NOAA ISD",
-          "error": "URLError"
+          "error": "missing ISD fields"
         },
         {
           "source": "NOAA GHCN-Daily",
-          "error": "URLError"
+          "error": "HTTPError"
         }
       ],
       "sample_count": 0,
