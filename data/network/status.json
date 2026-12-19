@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-18T20:43:25.047625+03:00",
+  "checked_at": "2026-12-19T11:17:34.907429+03:00",
   "districts": [
     "Akyurt",
     "Altındağ",
@@ -214,11 +214,7 @@
         },
         {
           "source": "IEM",
-          "error": "HTTPError"
-        },
-        {
-          "source": "IEM temperature",
-          "error": "HTTPError"
+          "n": 1586
         },
         {
           "source": "Meteostat",
@@ -233,25 +229,29 @@
           "error": "HTTPError"
         }
       ],
-      "sample_count": 192,
-      "qc_days": 35,
+      "sample_count": 1586,
+      "qc_days": 36,
       "latest": {
-        "time": "2026-12-18T17:20:00+00:00",
+        "time": "2026-12-19T07:50:00+00:00",
         "values": {
           "temp": -2.0,
           "dwpt": -5.0,
-          "wspd": 1.85
+          "wspd": 3.7,
+          "rhum": 79.91
         },
         "sources": {
-          "temp": "NOAA/AWC METAR",
-          "dwpt": "NOAA/AWC METAR",
-          "wspd": "NOAA/AWC METAR"
+          "temp": "IEM/METAR",
+          "dwpt": "IEM/METAR",
+          "wspd": "IEM/METAR",
+          "rhum": "IEM/METAR"
         }
       },
       "parameters": [
         "dwpt",
+        "rhum",
         "temp",
         "wdir",
+        "wpgt",
         "wspd"
       ],
       "status": "available"
@@ -344,11 +344,7 @@
         },
         {
           "source": "IEM",
-          "error": "HTTPError"
-        },
-        {
-          "source": "IEM temperature",
-          "error": "HTTPError"
+          "n": 0
         },
         {
           "source": "Meteostat",
