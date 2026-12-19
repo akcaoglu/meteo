@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-19T18:00:32.982694+03:00",
+  "checked_at": "2026-12-19T22:07:49.739459+03:00",
   "sources": [
     {
       "source": "ECMWF IFS cankaya",
@@ -58,20 +58,20 @@
     },
     {
       "source": "AWC LTAC",
-      "status": "available",
-      "days": 4,
-      "qc_days": 3,
-      "new_or_improved": 0
+      "status": "failed",
+      "error_type": "JSONDecodeError"
     },
     {
       "source": "IEM LTAD",
-      "status": "failed",
-      "error_type": "HTTPError"
+      "status": "empty",
+      "days": 0,
+      "qc_days": 0,
+      "new_or_improved": 0
     },
     {
       "source": "AWC LTAD",
       "status": "failed",
-      "error_type": "JSONDecodeError"
+      "error_type": "HTTPError"
     },
     {
       "source": "Ankara Bölge / Meteostat",
