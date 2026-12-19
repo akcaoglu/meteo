@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-19T11:17:34.907429+03:00",
+  "checked_at": "2026-12-19T12:14:20.275858+03:00",
   "districts": [
     "Akyurt",
     "Altındağ",
@@ -171,11 +171,7 @@
         },
         {
           "source": "IEM",
-          "error": "HTTPError"
-        },
-        {
-          "source": "IEM temperature",
-          "error": "HTTPError"
+          "n": 0
         },
         {
           "source": "Meteostat",
@@ -214,7 +210,11 @@
         },
         {
           "source": "IEM",
-          "n": 1586
+          "error": "HTTPError"
+        },
+        {
+          "source": "IEM temperature",
+          "error": "HTTPError"
         },
         {
           "source": "Meteostat",
@@ -229,29 +229,25 @@
           "error": "HTTPError"
         }
       ],
-      "sample_count": 1586,
+      "sample_count": 192,
       "qc_days": 36,
       "latest": {
-        "time": "2026-12-19T07:50:00+00:00",
+        "time": "2026-12-19T08:50:00+00:00",
         "values": {
-          "temp": -2.0,
-          "dwpt": -5.0,
-          "wspd": 3.7,
-          "rhum": 79.91
+          "temp": 0.0,
+          "dwpt": -4.0,
+          "wspd": 3.7
         },
         "sources": {
-          "temp": "IEM/METAR",
-          "dwpt": "IEM/METAR",
-          "wspd": "IEM/METAR",
-          "rhum": "IEM/METAR"
+          "temp": "NOAA/AWC METAR",
+          "dwpt": "NOAA/AWC METAR",
+          "wspd": "NOAA/AWC METAR"
         }
       },
       "parameters": [
         "dwpt",
-        "rhum",
         "temp",
         "wdir",
-        "wpgt",
         "wspd"
       ],
       "status": "available"
@@ -274,7 +270,11 @@
         },
         {
           "source": "IEM",
-          "n": 0
+          "error": "HTTPError"
+        },
+        {
+          "source": "IEM temperature",
+          "error": "HTTPError"
         },
         {
           "source": "Meteostat",
@@ -344,7 +344,11 @@
         },
         {
           "source": "IEM",
-          "n": 0
+          "error": "HTTPError"
+        },
+        {
+          "source": "IEM temperature",
+          "error": "HTTPError"
         },
         {
           "source": "Meteostat",
