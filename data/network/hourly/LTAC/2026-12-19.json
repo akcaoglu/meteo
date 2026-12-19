@@ -358,6 +358,32 @@
         "wspd": "IEM/METAR",
         "rhum": "IEM/METAR"
       }
+    },
+    {
+      "time": "2026-12-19T08:20:00+00:00",
+      "values": {
+        "temp": -1.0,
+        "dwpt": -4.0,
+        "wspd": 1.85
+      },
+      "sources": {
+        "temp": "NOAA/AWC METAR",
+        "dwpt": "NOAA/AWC METAR",
+        "wspd": "NOAA/AWC METAR"
+      }
+    },
+    {
+      "time": "2026-12-19T08:50:00+00:00",
+      "values": {
+        "temp": 0.0,
+        "dwpt": -4.0,
+        "wspd": 3.7
+      },
+      "sources": {
+        "temp": "NOAA/AWC METAR",
+        "dwpt": "NOAA/AWC METAR",
+        "wspd": "NOAA/AWC METAR"
+      }
     }
   ]
 }
