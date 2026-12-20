@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-20T12:24:54.523618+03:00",
+  "checked_at": "2026-12-20T20:20:50.898360+03:00",
   "districts": [
     "Akyurt",
     "Altındağ",
@@ -51,7 +51,7 @@
         },
         {
           "source": "NOAA GHCN-Daily",
-          "error": "TypeError"
+          "error": "URLError"
         }
       ],
       "sample_count": 0,
@@ -171,11 +171,7 @@
         },
         {
           "source": "IEM",
-          "error": "HTTPError"
-        },
-        {
-          "source": "IEM temperature",
-          "error": "HTTPError"
+          "n": 0
         },
         {
           "source": "Meteostat",
@@ -210,11 +206,11 @@
       "sources": [
         {
           "source": "AWC",
-          "n": 191
+          "error": "HTTPError"
         },
         {
           "source": "IEM",
-          "n": 1584
+          "n": 1600
         },
         {
           "source": "Meteostat",
@@ -229,21 +225,23 @@
           "error": "HTTPError"
         }
       ],
-      "sample_count": 1584,
+      "sample_count": 1600,
       "qc_days": 37,
       "latest": {
-        "time": "2026-12-20T08:50:00+00:00",
+        "time": "2026-12-20T16:50:00+00:00",
         "values": {
-          "temp": 3.0,
-          "dwpt": -2.0,
-          "wspd": 3.7,
-          "rhum": 69.65
+          "temp": 1.0,
+          "dwpt": -1.0,
+          "rhum": 86.48,
+          "wspd": 5.56,
+          "wdir": 360.0
         },
         "sources": {
           "temp": "IEM/METAR",
           "dwpt": "IEM/METAR",
+          "rhum": "IEM/METAR",
           "wspd": "IEM/METAR",
-          "rhum": "IEM/METAR"
+          "wdir": "IEM/METAR"
         }
       },
       "parameters": [
@@ -274,11 +272,7 @@
         },
         {
           "source": "IEM",
-          "error": "HTTPError"
-        },
-        {
-          "source": "IEM temperature",
-          "error": "HTTPError"
+          "n": 0
         },
         {
           "source": "Meteostat",
@@ -721,7 +715,7 @@
         },
         {
           "source": "NOAA ISD",
-          "error": "missing ISD fields"
+          "error": "URLError"
         },
         {
           "source": "NOAA GHCN-Daily",
