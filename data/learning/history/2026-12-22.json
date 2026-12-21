@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "evaluated_at": "2026-12-22T00:07:42.153494+03:00",
+  "algorithm": "adaptive-ensemble-v1",
+  "cells": {
+    "LTAC|1|tmin|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "status": "collecting",
+      "train_n": 8,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null
+    },
+    "LTAC|1|tmax|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "status": "collecting",
+      "train_n": 8,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null
+    },
+    "LTAC|2|tmin|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "status": "collecting",
+      "train_n": 7,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null
+    },
+    "LTAC|2|tmax|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "status": "collecting",
+      "train_n": 7,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null
+    },
+    "LTAC|3|tmin|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "status": "collecting",
+      "train_n": 6,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null
+    },
+    "LTAC|3|tmax|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "status": "collecting",
+      "train_n": 6,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null
+    },
+    "LTAC|4|tmin|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "status": "collecting",
+      "train_n": 5,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null
+    },
+    "LTAC|4|tmax|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "status": "collecting",
+      "train_n": 5,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null
+    },
+    "LTAC|5|tmin|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "status": "collecting",
+      "train_n": 4,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null
+    },
+    "LTAC|5|tmax|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "status": "collecting",
+      "train_n": 4,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null
+    },
+    "LTAC|6|tmin|ECMWF IFS|NOAA GFS": {
+      "status": "collecting",
+      "train_n": 1,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null
+    },
+    "LTAC|6|tmin|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "status": "collecting",
+      "train_n": 2,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null
+    },
+    "LTAC|6|tmax|ECMWF IFS|NOAA GFS": {
+      "status": "collecting",
+      "train_n": 1,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null
+    },
+    "LTAC|6|tmax|DWD ICON|ECMWF IFS|NOAA GFS": {
+      "status": "collecting",
+      "train_n": 2,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null
+    },
+    "LTAC|7|tmin|ECMWF IFS|NOAA GFS": {
+      "status": "collecting",
+      "train_n": 2,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null
+    },
+    "LTAC|7|tmax|ECMWF IFS|NOAA GFS": {
+      "status": "collecting",
+      "train_n": 2,
+      "test_n": 0,
+      "baseline_mae": null,
+      "candidate_mae": null
+    }
+  }
+}
