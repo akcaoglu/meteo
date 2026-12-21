@@ -14,58 +14,58 @@
   "tmax": 15.0,
   "parameters": {
     "temp": {
-      "n": 50,
-      "hour_bins": 24,
-      "max_gap_hours": 0.5,
-      "qc": true,
+      "n": 44,
+      "hour_bins": 21,
+      "max_gap_hours": 3.333,
+      "qc": false,
       "sources": [
         "IEM/METAR"
       ],
       "min": 9.0,
       "max": 15.0,
-      "sample_mean": 12.3
+      "sample_mean": 12.477
     },
     "rhum": {
-      "n": 50,
-      "hour_bins": 24,
-      "max_gap_hours": 0.5,
-      "qc": true,
+      "n": 44,
+      "hour_bins": 21,
+      "max_gap_hours": 3.333,
+      "qc": false,
       "sources": [
         "IEM/METAR"
       ],
       "min": 67.34,
       "max": 93.45,
-      "sample_mean": 82.094
+      "sample_mean": 81.361
     },
     "dwpt": {
-      "n": 50,
-      "hour_bins": 24,
-      "max_gap_hours": 0.5,
-      "qc": true,
+      "n": 44,
+      "hour_bins": 21,
+      "max_gap_hours": 3.333,
+      "qc": false,
       "sources": [
         "IEM/METAR"
       ],
       "min": 8.0,
       "max": 11.0,
-      "sample_mean": 9.3
+      "sample_mean": 9.341
     },
     "wspd": {
-      "n": 50,
-      "hour_bins": 24,
-      "max_gap_hours": 0.5,
-      "qc": true,
+      "n": 44,
+      "hour_bins": 21,
+      "max_gap_hours": 3.333,
+      "qc": false,
       "sources": [
         "IEM/METAR"
       ],
       "min": 1.85,
       "max": 35.19,
-      "sample_mean": 19.742
+      "sample_mean": 19.866
     },
     "wdir": {
-      "n": 47,
-      "hour_bins": 23,
-      "max_gap_hours": 2.0,
-      "qc": true,
+      "n": 41,
+      "hour_bins": 20,
+      "max_gap_hours": 3.333,
+      "qc": false,
       "sources": [
         "IEM/METAR"
       ],
