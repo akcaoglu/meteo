@@ -1,0 +1,59 @@
+{
+  "model": "NOAA GFS",
+  "point": "cankaya",
+  "retrieved_at": "2026-12-21T12:40:12.604133+03:00",
+  "run_initialized_at": null,
+  "kind": "prospective_live_api_snapshot",
+  "source_url": "https://open-meteo.com/",
+  "days": [
+    {
+      "date": "2026-12-22",
+      "lead": 1,
+      "tmin": 1.5,
+      "tmax": 8.7,
+      "rain_mm": 0.3
+    },
+    {
+      "date": "2026-12-23",
+      "lead": 2,
+      "tmin": 1.8,
+      "tmax": 9.4,
+      "rain_mm": 0.0
+    },
+    {
+      "date": "2026-12-24",
+      "lead": 3,
+      "tmin": 4.1,
+      "tmax": 11.1,
+      "rain_mm": 0.0
+    },
+    {
+      "date": "2026-12-25",
+      "lead": 4,
+      "tmin": 5.4,
+      "tmax": 13.4,
+      "rain_mm": 0.0
+    },
+    {
+      "date": "2026-12-26",
+      "lead": 5,
+      "tmin": 1.6,
+      "tmax": 8.0,
+      "rain_mm": 0.0
+    },
+    {
+      "date": "2026-12-27",
+      "lead": 6,
+      "tmin": 0.4,
+      "tmax": 7.4,
+      "rain_mm": 0.0
+    },
+    {
+      "date": "2026-12-28",
+      "lead": 7,
+      "tmin": 1.5,
+      "tmax": 9.3,
+      "rain_mm": 0.0
+    }
+  ]
+}
