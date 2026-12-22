@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-22T13:15:00.122216+03:00",
+  "checked_at": "2026-12-22T22:20:24.983798+03:00",
   "sources": [
     {
       "source": "ECMWF IFS cankaya",
@@ -71,7 +71,7 @@
     {
       "source": "AWC LTAD",
       "status": "failed",
-      "error_type": "JSONDecodeError"
+      "error_type": "HTTPError"
     },
     {
       "source": "Ankara Bölge / Meteostat",
