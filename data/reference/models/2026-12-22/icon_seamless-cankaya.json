@@ -1,0 +1,59 @@
+{
+  "model": "DWD ICON",
+  "point": "cankaya",
+  "retrieved_at": "2026-12-22T11:09:48.998650+03:00",
+  "run_initialized_at": null,
+  "kind": "prospective_live_api_snapshot",
+  "source_url": "https://open-meteo.com/",
+  "days": [
+    {
+      "date": "2026-12-23",
+      "lead": 1,
+      "tmin": -0.8,
+      "tmax": 8.7,
+      "rain_mm": 0.0
+    },
+    {
+      "date": "2026-12-24",
+      "lead": 2,
+      "tmin": 0.6,
+      "tmax": 11.2,
+      "rain_mm": 0.0
+    },
+    {
+      "date": "2026-12-25",
+      "lead": 3,
+      "tmin": 4.0,
+      "tmax": 15.0,
+      "rain_mm": 1.7
+    },
+    {
+      "date": "2026-12-26",
+      "lead": 4,
+      "tmin": 2.2,
+      "tmax": 10.2,
+      "rain_mm": 0.0
+    },
+    {
+      "date": "2026-12-27",
+      "lead": 5,
+      "tmin": -0.0,
+      "tmax": 9.4,
+      "rain_mm": 0.0
+    },
+    {
+      "date": "2026-12-28",
+      "lead": 6,
+      "tmin": 3.3,
+      "tmax": 7.5,
+      "rain_mm": 0.0
+    },
+    {
+      "date": "2026-12-29",
+      "lead": 7,
+      "tmin": null,
+      "tmax": null,
+      "rain_mm": null
+    }
+  ]
+}

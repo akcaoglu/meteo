@@ -1,82 +1,86 @@
 {
-  "checked_at": "2026-12-22T00:06:12.431964+03:00",
+  "checked_at": "2026-12-22T11:09:52.583464+03:00",
   "sources": [
     {
       "source": "ECMWF IFS cankaya",
-      "status": "failed",
-      "error_type": "HTTPError"
+      "status": "available",
+      "days": 7
     },
     {
       "source": "ECMWF IFS 17130",
-      "status": "failed",
-      "error_type": "HTTPError"
+      "status": "available",
+      "days": 7
     },
     {
       "source": "ECMWF IFS LTAC",
-      "status": "failed",
-      "error_type": "HTTPError"
+      "status": "available",
+      "days": 7
     },
     {
       "source": "ECMWF IFS LTAD",
-      "status": "failed",
-      "error_type": "HTTPError"
+      "status": "available",
+      "days": 7
     },
     {
       "source": "NOAA GFS cankaya",
-      "status": "failed",
-      "error_type": "HTTPError"
+      "status": "available",
+      "days": 7
     },
     {
       "source": "NOAA GFS 17130",
-      "status": "failed",
-      "error_type": "HTTPError"
+      "status": "available",
+      "days": 7
     },
     {
       "source": "NOAA GFS LTAC",
-      "status": "failed",
-      "error_type": "HTTPError"
+      "status": "available",
+      "days": 7
     },
     {
       "source": "NOAA GFS LTAD",
-      "status": "failed",
-      "error_type": "HTTPError"
+      "status": "available",
+      "days": 7
     },
     {
       "source": "DWD ICON cankaya",
-      "status": "failed",
-      "error_type": "HTTPError"
+      "status": "available",
+      "days": 6
     },
     {
       "source": "DWD ICON 17130",
-      "status": "failed",
-      "error_type": "HTTPError"
+      "status": "available",
+      "days": 6
     },
     {
       "source": "DWD ICON LTAC",
-      "status": "failed",
-      "error_type": "HTTPError"
+      "status": "available",
+      "days": 6
     },
     {
       "source": "DWD ICON LTAD",
-      "status": "failed",
-      "error_type": "HTTPError"
+      "status": "available",
+      "days": 6
     },
     {
       "source": "IEM LTAC",
-      "status": "failed",
-      "error_type": "URLError"
+      "status": "available",
+      "days": 31,
+      "qc_days": 30,
+      "new_or_improved": 0
     },
     {
       "source": "AWC LTAC",
       "status": "available",
       "days": 4,
-      "qc_days": 4,
-      "new_or_improved": 1
+      "qc_days": 3,
+      "new_or_improved": 0
     },
     {
       "source": "IEM LTAD",
-      "status": "failed",
-      "error_type": "URLError"
+      "status": "empty",
+      "days": 0,
+      "qc_days": 0,
+      "new_or_improved": 0
     },
     {
       "source": "AWC LTAD",
