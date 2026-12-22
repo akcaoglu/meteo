@@ -1,65 +1,53 @@
 {
-  "checked_at": "2026-12-22T11:09:52.583464+03:00",
+  "checked_at": "2026-12-22T13:15:00.122216+03:00",
   "sources": [
     {
       "source": "ECMWF IFS cankaya",
-      "status": "available",
-      "days": 7
+      "status": "retained"
     },
     {
       "source": "ECMWF IFS 17130",
-      "status": "available",
-      "days": 7
+      "status": "retained"
     },
     {
       "source": "ECMWF IFS LTAC",
-      "status": "available",
-      "days": 7
+      "status": "retained"
     },
     {
       "source": "ECMWF IFS LTAD",
-      "status": "available",
-      "days": 7
+      "status": "retained"
     },
     {
       "source": "NOAA GFS cankaya",
-      "status": "available",
-      "days": 7
+      "status": "retained"
     },
     {
       "source": "NOAA GFS 17130",
-      "status": "available",
-      "days": 7
+      "status": "retained"
     },
     {
       "source": "NOAA GFS LTAC",
-      "status": "available",
-      "days": 7
+      "status": "retained"
     },
     {
       "source": "NOAA GFS LTAD",
-      "status": "available",
-      "days": 7
+      "status": "retained"
     },
     {
       "source": "DWD ICON cankaya",
-      "status": "available",
-      "days": 6
+      "status": "retained"
     },
     {
       "source": "DWD ICON 17130",
-      "status": "available",
-      "days": 6
+      "status": "retained"
     },
     {
       "source": "DWD ICON LTAC",
-      "status": "available",
-      "days": 6
+      "status": "retained"
     },
     {
       "source": "DWD ICON LTAD",
-      "status": "available",
-      "days": 6
+      "status": "retained"
     },
     {
       "source": "IEM LTAC",
@@ -77,10 +65,8 @@
     },
     {
       "source": "IEM LTAD",
-      "status": "empty",
-      "days": 0,
-      "qc_days": 0,
-      "new_or_improved": 0
+      "status": "failed",
+      "error_type": "HTTPError"
     },
     {
       "source": "AWC LTAD",
