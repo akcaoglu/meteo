@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-22T22:20:25.042987+03:00",
+  "checked_at": "2026-12-23T10:57:04.336780+03:00",
   "districts": [
     "Akyurt",
     "Altındağ",
@@ -171,7 +171,11 @@
         },
         {
           "source": "IEM",
-          "n": 0
+          "error": "HTTPError"
+        },
+        {
+          "source": "IEM temperature",
+          "error": "HTTPError"
         },
         {
           "source": "Meteostat",
@@ -206,11 +210,11 @@
       "sources": [
         {
           "source": "AWC",
-          "n": 195
+          "n": 196
         },
         {
           "source": "IEM",
-          "n": 1605
+          "n": 1581
         },
         {
           "source": "Meteostat",
@@ -225,23 +229,21 @@
           "error": "HTTPError"
         }
       ],
-      "sample_count": 1605,
-      "qc_days": 39,
+      "sample_count": 1582,
+      "qc_days": 40,
       "latest": {
-        "time": "2026-12-22T18:50:00+00:00",
+        "time": "2026-12-23T07:50:00+00:00",
         "values": {
-          "temp": 0.0,
-          "dwpt": -1.0,
+          "temp": -2.0,
+          "dwpt": -2.0,
           "wspd": 5.56,
-          "wdir": 70.0,
-          "rhum": 92.97
+          "wdir": 330.0
         },
         "sources": {
-          "temp": "IEM/METAR",
-          "dwpt": "IEM/METAR",
-          "wspd": "IEM/METAR",
-          "wdir": "IEM/METAR",
-          "rhum": "IEM/METAR"
+          "temp": "NOAA/AWC METAR",
+          "dwpt": "NOAA/AWC METAR",
+          "wspd": "NOAA/AWC METAR",
+          "wdir": "NOAA/AWC METAR"
         }
       },
       "parameters": [
@@ -268,11 +270,15 @@
       "sources": [
         {
           "source": "AWC",
-          "error": "HTTPError"
+          "error": "Expecting value: line 1 column 1 (char 0)"
         },
         {
           "source": "IEM",
-          "n": 0
+          "error": "HTTPError"
+        },
+        {
+          "source": "IEM temperature",
+          "error": "HTTPError"
         },
         {
           "source": "Meteostat",
