@@ -4,11 +4,11 @@
     {
       "kind": "station_observation",
       "station": "LTAC",
-      "observed_at": "2026-12-23T07:50:00+00:00",
-      "temperature_c": -2.0,
-      "humidity_percent": 100,
-      "wind_kmh": 5.6,
-      "condition": "Sisli",
+      "observed_at": "2026-12-23T15:20:00+00:00",
+      "temperature_c": 3.0,
+      "humidity_percent": 87,
+      "wind_kmh": 7.4,
+      "condition": "Görüş iyi; belirgin bulut yok",
       "source": "awc"
     }
   ]
