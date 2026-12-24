@@ -19,7 +19,7 @@
       "max_gap_hours": 0.5,
       "qc": true,
       "sources": [
-        "IEM/METAR"
+        "NOAA/AWC METAR"
       ],
       "min": -5.0,
       "max": 8.0,
