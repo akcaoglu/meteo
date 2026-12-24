@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "station": "LTAC",
+  "date": "2026-12-23",
+  "available_at": "2026-12-24T10:40:03.187875+03:00",
+  "source": "Iowa Environmental Mesonet / METAR",
+  "source_url": "https://mesonet.agron.iastate.edu/request/download.phtml?network=TR__ASOS",
+  "kind": "sampled_temperature_extrema",
+  "count": 48,
+  "hour_bins": 24,
+  "max_gap_hours": 0.5,
+  "temp_qc": true,
+  "tmin": -5.0,
+  "tmax": 8.0,
+  "parameters": {
+    "temp": {
+      "n": 48,
+      "hour_bins": 24,
+      "max_gap_hours": 0.5,
+      "qc": true,
+      "sources": [
+        "IEM/METAR"
+      ],
+      "min": -5.0,
+      "max": 8.0,
+      "sample_mean": 0.104
+    },
+    "dwpt": {
+      "n": 48,
+      "hour_bins": 24,
+      "max_gap_hours": 0.5,
+      "qc": true,
+      "sources": [
+        "NOAA/AWC METAR"
+      ],
+      "min": -6.0,
+      "max": 3.0,
+      "sample_mean": -1.167
+    },
+    "wspd": {
+      "n": 48,
+      "hour_bins": 24,
+      "max_gap_hours": 0.5,
+      "qc": true,
+      "sources": [
+        "NOAA/AWC METAR"
+      ],
+      "min": 0.0,
+      "max": 11.11,
+      "sample_mean": 4.089
+    },
+    "wdir": {
+      "n": 22,
+      "hour_bins": 18,
+      "max_gap_hours": 3.0,
+      "qc": false,
+      "sources": [
+        "NOAA/AWC METAR"
+      ],
+      "min": 0.0,
+      "max": 350.0
+    }
+  }
+}
