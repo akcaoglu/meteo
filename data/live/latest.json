@@ -4,8 +4,8 @@
     {
       "kind": "station_observation",
       "station": "LTAC",
-      "observed_at": "2026-12-24T00:50:00+00:00",
-      "temperature_c": -1.0,
+      "observed_at": "2026-12-24T07:20:00+00:00",
+      "temperature_c": 1.0,
       "humidity_percent": 93,
       "wind_kmh": 3.7,
       "condition": "Puslu",
