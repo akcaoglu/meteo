@@ -1,65 +1,79 @@
 {
-  "checked_at": "2026-12-23T22:00:30.122866+03:00",
+  "checked_at": "2026-12-24T10:40:57.780002+03:00",
   "sources": [
     {
       "source": "ECMWF IFS cankaya",
-      "status": "retained"
+      "status": "available",
+      "days": 7
     },
     {
       "source": "ECMWF IFS 17130",
-      "status": "retained"
+      "status": "available",
+      "days": 7
     },
     {
       "source": "ECMWF IFS LTAC",
-      "status": "retained"
+      "status": "available",
+      "days": 7
     },
     {
       "source": "ECMWF IFS LTAD",
-      "status": "retained"
+      "status": "failed",
+      "error_type": "URLError"
     },
     {
       "source": "NOAA GFS cankaya",
-      "status": "retained"
+      "status": "available",
+      "days": 7
     },
     {
       "source": "NOAA GFS 17130",
-      "status": "retained"
+      "status": "available",
+      "days": 7
     },
     {
       "source": "NOAA GFS LTAC",
-      "status": "retained"
+      "status": "available",
+      "days": 7
     },
     {
       "source": "NOAA GFS LTAD",
-      "status": "retained"
+      "status": "available",
+      "days": 7
     },
     {
       "source": "DWD ICON cankaya",
-      "status": "retained"
+      "status": "available",
+      "days": 6
     },
     {
       "source": "DWD ICON 17130",
-      "status": "retained"
+      "status": "available",
+      "days": 6
     },
     {
       "source": "DWD ICON LTAC",
-      "status": "retained"
+      "status": "available",
+      "days": 6
     },
     {
       "source": "DWD ICON LTAD",
-      "status": "retained"
+      "status": "available",
+      "days": 6
     },
     {
       "source": "IEM LTAC",
       "status": "available",
       "days": 31,
       "qc_days": 30,
-      "new_or_improved": 0
+      "new_or_improved": 1
     },
     {
       "source": "AWC LTAC",
-      "status": "failed",
-      "error_type": "HTTPError"
+      "status": "available",
+      "days": 4,
+      "qc_days": 3,
+      "new_or_improved": 0
     },
     {
       "source": "IEM LTAD",
