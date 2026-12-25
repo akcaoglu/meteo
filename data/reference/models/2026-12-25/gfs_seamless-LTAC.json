@@ -1,0 +1,59 @@
+{
+  "model": "NOAA GFS",
+  "point": "LTAC",
+  "retrieved_at": "2026-12-25T10:37:52.604205+03:00",
+  "run_initialized_at": null,
+  "kind": "prospective_live_api_snapshot",
+  "source_url": "https://open-meteo.com/",
+  "days": [
+    {
+      "date": "2026-12-26",
+      "lead": 1,
+      "tmin": 4.9,
+      "tmax": 9.7,
+      "rain_mm": 0.2
+    },
+    {
+      "date": "2026-12-27",
+      "lead": 2,
+      "tmin": 4.1,
+      "tmax": 7.3,
+      "rain_mm": 3.9
+    },
+    {
+      "date": "2026-12-28",
+      "lead": 3,
+      "tmin": 3.1,
+      "tmax": 6.4,
+      "rain_mm": 3.2
+    },
+    {
+      "date": "2026-12-29",
+      "lead": 4,
+      "tmin": 2.5,
+      "tmax": 5.5,
+      "rain_mm": 0.3
+    },
+    {
+      "date": "2026-12-30",
+      "lead": 5,
+      "tmin": 1.0,
+      "tmax": 6.3,
+      "rain_mm": 0.0
+    },
+    {
+      "date": "2026-12-31",
+      "lead": 6,
+      "tmin": 1.1,
+      "tmax": 7.5,
+      "rain_mm": 0.0
+    },
+    {
+      "date": "2027-01-01",
+      "lead": 7,
+      "tmin": 1.4,
+      "tmax": 8.6,
+      "rain_mm": 0.0
+    }
+  ]
+}
