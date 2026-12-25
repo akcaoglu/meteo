@@ -694,13 +694,15 @@
         "temp": 1.0,
         "dwpt": 0.0,
         "wspd": 0.0,
-        "wdir": 0.0
+        "wdir": 0.0,
+        "rhum": 93.02
       },
       "sources": {
         "temp": "IEM/METAR",
-        "dwpt": "NOAA/AWC METAR",
-        "wspd": "NOAA/AWC METAR",
-        "wdir": "NOAA/AWC METAR"
+        "dwpt": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR",
+        "rhum": "IEM/METAR"
       }
     },
     {
@@ -708,12 +710,14 @@
       "values": {
         "temp": 1.0,
         "dwpt": 0.0,
-        "wspd": 1.85
+        "wspd": 1.85,
+        "rhum": 93.02
       },
       "sources": {
         "temp": "IEM/METAR",
-        "dwpt": "NOAA/AWC METAR",
-        "wspd": "NOAA/AWC METAR"
+        "dwpt": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "rhum": "IEM/METAR"
       }
     },
     {
@@ -721,12 +725,14 @@
       "values": {
         "temp": 1.0,
         "dwpt": 0.0,
-        "wspd": 1.85
+        "wspd": 1.85,
+        "rhum": 93.02
       },
       "sources": {
         "temp": "IEM/METAR",
-        "dwpt": "NOAA/AWC METAR",
-        "wspd": "NOAA/AWC METAR"
+        "dwpt": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "rhum": "IEM/METAR"
       }
     },
     {
@@ -734,12 +740,14 @@
       "values": {
         "temp": 1.0,
         "dwpt": 0.0,
-        "wspd": 3.7
+        "wspd": 3.7,
+        "rhum": 93.02
       },
       "sources": {
         "temp": "IEM/METAR",
-        "dwpt": "NOAA/AWC METAR",
-        "wspd": "NOAA/AWC METAR"
+        "dwpt": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "rhum": "IEM/METAR"
       }
     },
     {
@@ -748,13 +756,15 @@
         "temp": 1.0,
         "dwpt": 0.0,
         "wspd": 5.56,
-        "wdir": 220.0
+        "wdir": 220.0,
+        "rhum": 93.02
       },
       "sources": {
         "temp": "IEM/METAR",
-        "dwpt": "NOAA/AWC METAR",
-        "wspd": "NOAA/AWC METAR",
-        "wdir": "NOAA/AWC METAR"
+        "dwpt": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR",
+        "rhum": "IEM/METAR"
       }
     }
   ]
