@@ -1,0 +1,59 @@
+{
+  "model": "ECMWF IFS",
+  "point": "cankaya",
+  "retrieved_at": "2026-12-25T10:37:52.130769+03:00",
+  "run_initialized_at": null,
+  "kind": "prospective_live_api_snapshot",
+  "source_url": "https://open-meteo.com/",
+  "days": [
+    {
+      "date": "2026-12-26",
+      "lead": 1,
+      "tmin": 0.1,
+      "tmax": 6.0,
+      "rain_mm": 2.1
+    },
+    {
+      "date": "2026-12-27",
+      "lead": 2,
+      "tmin": 1.4,
+      "tmax": 6.6,
+      "rain_mm": 3.4
+    },
+    {
+      "date": "2026-12-28",
+      "lead": 3,
+      "tmin": 2.0,
+      "tmax": 6.3,
+      "rain_mm": 5.4
+    },
+    {
+      "date": "2026-12-29",
+      "lead": 4,
+      "tmin": -0.2,
+      "tmax": 4.2,
+      "rain_mm": 0.0
+    },
+    {
+      "date": "2026-12-30",
+      "lead": 5,
+      "tmin": -2.5,
+      "tmax": 4.5,
+      "rain_mm": 0.0
+    },
+    {
+      "date": "2026-12-31",
+      "lead": 6,
+      "tmin": -2.7,
+      "tmax": 6.2,
+      "rain_mm": 0.0
+    },
+    {
+      "date": "2027-01-01",
+      "lead": 7,
+      "tmin": -3.1,
+      "tmax": 6.8,
+      "rain_mm": 0.0
+    }
+  ]
+}

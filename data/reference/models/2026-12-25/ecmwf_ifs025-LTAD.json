@@ -1,0 +1,59 @@
+{
+  "model": "ECMWF IFS",
+  "point": "LTAD",
+  "retrieved_at": "2026-12-25T10:37:52.368492+03:00",
+  "run_initialized_at": null,
+  "kind": "prospective_live_api_snapshot",
+  "source_url": "https://open-meteo.com/",
+  "days": [
+    {
+      "date": "2026-12-26",
+      "lead": 1,
+      "tmin": 1.0,
+      "tmax": 6.9,
+      "rain_mm": 2.1
+    },
+    {
+      "date": "2026-12-27",
+      "lead": 2,
+      "tmin": 2.3,
+      "tmax": 7.5,
+      "rain_mm": 3.4
+    },
+    {
+      "date": "2026-12-28",
+      "lead": 3,
+      "tmin": 2.9,
+      "tmax": 7.2,
+      "rain_mm": 5.4
+    },
+    {
+      "date": "2026-12-29",
+      "lead": 4,
+      "tmin": 0.7,
+      "tmax": 5.1,
+      "rain_mm": 0.0
+    },
+    {
+      "date": "2026-12-30",
+      "lead": 5,
+      "tmin": -1.6,
+      "tmax": 5.4,
+      "rain_mm": 0.0
+    },
+    {
+      "date": "2026-12-31",
+      "lead": 6,
+      "tmin": -1.8,
+      "tmax": 7.1,
+      "rain_mm": 0.0
+    },
+    {
+      "date": "2027-01-01",
+      "lead": 7,
+      "tmin": -2.2,
+      "tmax": 7.7,
+      "rain_mm": 0.0
+    }
+  ]
+}
