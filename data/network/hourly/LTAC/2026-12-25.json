@@ -705,6 +705,81 @@
         "wspd": "IEM/METAR",
         "rhum": "IEM/METAR"
       }
+    },
+    {
+      "time": "2026-12-25T18:50:00+00:00",
+      "values": {
+        "temp": 4.0,
+        "dwpt": 2.0,
+        "wspd": 11.11,
+        "wdir": 60.0
+      },
+      "sources": {
+        "temp": "NOAA/AWC METAR",
+        "dwpt": "NOAA/AWC METAR",
+        "wspd": "NOAA/AWC METAR",
+        "wdir": "NOAA/AWC METAR"
+      }
+    },
+    {
+      "time": "2026-12-25T19:20:00+00:00",
+      "values": {
+        "temp": 4.0,
+        "dwpt": 1.0,
+        "wspd": 11.11,
+        "wdir": 50.0
+      },
+      "sources": {
+        "temp": "NOAA/AWC METAR",
+        "dwpt": "NOAA/AWC METAR",
+        "wspd": "NOAA/AWC METAR",
+        "wdir": "NOAA/AWC METAR"
+      }
+    },
+    {
+      "time": "2026-12-25T19:50:00+00:00",
+      "values": {
+        "temp": 4.0,
+        "dwpt": 1.0,
+        "wspd": 11.11,
+        "wdir": 50.0
+      },
+      "sources": {
+        "temp": "NOAA/AWC METAR",
+        "dwpt": "NOAA/AWC METAR",
+        "wspd": "NOAA/AWC METAR",
+        "wdir": "NOAA/AWC METAR"
+      }
+    },
+    {
+      "time": "2026-12-25T20:20:00+00:00",
+      "values": {
+        "temp": 3.0,
+        "dwpt": 1.0,
+        "wspd": 9.26,
+        "wdir": 30.0
+      },
+      "sources": {
+        "temp": "NOAA/AWC METAR",
+        "dwpt": "NOAA/AWC METAR",
+        "wspd": "NOAA/AWC METAR",
+        "wdir": "NOAA/AWC METAR"
+      }
+    },
+    {
+      "time": "2026-12-25T20:50:00+00:00",
+      "values": {
+        "temp": 3.0,
+        "dwpt": 0.0,
+        "wspd": 5.56,
+        "wdir": 70.0
+      },
+      "sources": {
+        "temp": "NOAA/AWC METAR",
+        "dwpt": "NOAA/AWC METAR",
+        "wspd": "NOAA/AWC METAR",
+        "wdir": "NOAA/AWC METAR"
+      }
     }
   ]
 }
