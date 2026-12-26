@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-26T09:49:00.132766+03:00",
+  "checked_at": "2026-12-26T12:59:47.356453+03:00",
   "districts": [
     "Akyurt",
     "Altındağ",
@@ -206,7 +206,7 @@
       "sources": [
         {
           "source": "AWC",
-          "n": 194
+          "n": 193
         },
         {
           "source": "IEM",
@@ -229,15 +229,15 @@
           "error": "HTTPError"
         }
       ],
-      "sample_count": 194,
+      "sample_count": 193,
       "qc_days": 43,
       "latest": {
-        "time": "2026-12-26T06:20:00+00:00",
+        "time": "2026-12-26T09:50:00+00:00",
         "values": {
-          "temp": 2.0,
-          "dwpt": 0.0,
-          "wspd": 3.7,
-          "wdir": 210.0
+          "temp": 8.0,
+          "dwpt": 3.0,
+          "wspd": 5.56,
+          "wdir": 280.0
         },
         "sources": {
           "temp": "NOAA/AWC METAR",
@@ -272,7 +272,11 @@
         },
         {
           "source": "IEM",
-          "n": 0
+          "error": "HTTPError"
+        },
+        {
+          "source": "IEM temperature",
+          "error": "HTTPError"
         },
         {
           "source": "Meteostat",

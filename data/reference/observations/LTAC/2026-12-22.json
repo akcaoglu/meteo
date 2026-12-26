@@ -14,16 +14,16 @@
   "tmax": 6.0,
   "parameters": {
     "temp": {
-      "n": 31,
-      "hour_bins": 15,
-      "max_gap_hours": 9.833,
+      "n": 23,
+      "hour_bins": 11,
+      "max_gap_hours": 13.333,
       "qc": false,
       "sources": [
         "NOAA/AWC METAR"
       ],
-      "min": -4.0,
+      "min": -1.0,
       "max": 6.0,
-      "sample_mean": 2.323
+      "sample_mean": 2.826
     },
     "rhum": {
       "n": 51,
@@ -38,33 +38,33 @@
       "sample_mean": 92.732
     },
     "dwpt": {
-      "n": 31,
-      "hour_bins": 15,
-      "max_gap_hours": 9.833,
+      "n": 23,
+      "hour_bins": 11,
+      "max_gap_hours": 13.333,
       "qc": false,
       "sources": [
         "NOAA/AWC METAR"
       ],
-      "min": -4.0,
+      "min": -2.0,
       "max": 4.0,
-      "sample_mean": 0.645
+      "sample_mean": 1.087
     },
     "wspd": {
-      "n": 31,
-      "hour_bins": 15,
-      "max_gap_hours": 9.833,
+      "n": 23,
+      "hour_bins": 11,
+      "max_gap_hours": 13.333,
       "qc": false,
       "sources": [
         "NOAA/AWC METAR"
       ],
       "min": 1.85,
       "max": 11.11,
-      "sample_mean": 5.257
+      "sample_mean": 5.314
     },
     "wdir": {
-      "n": 16,
-      "hour_bins": 11,
-      "max_gap_hours": 10.333,
+      "n": 13,
+      "hour_bins": 9,
+      "max_gap_hours": 13.833,
       "qc": false,
       "sources": [
         "NOAA/AWC METAR"
