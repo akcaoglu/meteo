@@ -19,6 +19,7 @@
       "max_gap_hours": 0.5,
       "qc": true,
       "sources": [
+        "IEM/METAR",
         "NOAA/AWC METAR"
       ],
       "min": 0.0,
@@ -31,6 +32,7 @@
       "max_gap_hours": 0.5,
       "qc": true,
       "sources": [
+        "IEM/METAR",
         "NOAA/AWC METAR"
       ],
       "min": -1.0,
@@ -43,7 +45,7 @@
       "max_gap_hours": 0.5,
       "qc": true,
       "sources": [
-        "NOAA/AWC METAR"
+        "IEM/METAR"
       ],
       "min": 0.0,
       "max": 14.82,
@@ -55,10 +57,22 @@
       "max_gap_hours": 3.5,
       "qc": false,
       "sources": [
-        "NOAA/AWC METAR"
+        "IEM/METAR"
       ],
       "min": 0.0,
       "max": 350.0
+    },
+    "rhum": {
+      "n": 47,
+      "hour_bins": 24,
+      "max_gap_hours": 1.0,
+      "qc": true,
+      "sources": [
+        "IEM/METAR"
+      ],
+      "min": 66.04,
+      "max": 100.0,
+      "sample_mean": 85.142
     }
   }
 }

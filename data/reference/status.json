@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-27T13:18:03.477099+03:00",
+  "checked_at": "2026-12-27T21:05:14.920225+03:00",
   "sources": [
     {
       "source": "ECMWF IFS cankaya",
@@ -65,8 +65,10 @@
     },
     {
       "source": "IEM LTAD",
-      "status": "failed",
-      "error_type": "HTTPError"
+      "status": "empty",
+      "days": 0,
+      "qc_days": 0,
+      "new_or_improved": 0
     },
     {
       "source": "AWC LTAD",

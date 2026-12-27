@@ -659,12 +659,14 @@
       "values": {
         "temp": 5.0,
         "dwpt": 3.0,
-        "wspd": 5.56
+        "wspd": 5.56,
+        "rhum": 86.89
       },
       "sources": {
-        "temp": "NOAA/AWC METAR",
-        "dwpt": "NOAA/AWC METAR",
-        "wspd": "NOAA/AWC METAR"
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "rhum": "IEM/METAR"
       }
     },
     {
@@ -673,13 +675,15 @@
         "temp": 4.0,
         "dwpt": 3.0,
         "wspd": 7.41,
-        "wdir": 50.0
+        "wdir": 50.0,
+        "rhum": 93.19
       },
       "sources": {
-        "temp": "NOAA/AWC METAR",
-        "dwpt": "NOAA/AWC METAR",
-        "wspd": "NOAA/AWC METAR",
-        "wdir": "NOAA/AWC METAR"
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR",
+        "rhum": "IEM/METAR"
       }
     },
     {
@@ -688,13 +692,15 @@
         "temp": 4.0,
         "dwpt": 2.0,
         "wspd": 7.41,
-        "wdir": 90.0
+        "wdir": 90.0,
+        "rhum": 86.79
       },
       "sources": {
-        "temp": "NOAA/AWC METAR",
-        "dwpt": "NOAA/AWC METAR",
-        "wspd": "NOAA/AWC METAR",
-        "wdir": "NOAA/AWC METAR"
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR",
+        "rhum": "IEM/METAR"
       }
     },
     {
@@ -703,13 +709,15 @@
         "temp": 5.0,
         "dwpt": 3.0,
         "wspd": 11.11,
-        "wdir": 80.0
+        "wdir": 80.0,
+        "rhum": 86.89
       },
       "sources": {
-        "temp": "NOAA/AWC METAR",
-        "dwpt": "NOAA/AWC METAR",
-        "wspd": "NOAA/AWC METAR",
-        "wdir": "NOAA/AWC METAR"
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR",
+        "rhum": "IEM/METAR"
       }
     },
     {
@@ -717,12 +725,14 @@
       "values": {
         "temp": 4.0,
         "dwpt": 2.0,
-        "wspd": 3.7
+        "wspd": 3.7,
+        "rhum": 86.79
       },
       "sources": {
-        "temp": "NOAA/AWC METAR",
-        "dwpt": "NOAA/AWC METAR",
-        "wspd": "NOAA/AWC METAR"
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "rhum": "IEM/METAR"
       }
     },
     {
@@ -731,13 +741,15 @@
         "temp": 4.0,
         "dwpt": 3.0,
         "wspd": 3.7,
-        "wdir": 320.0
+        "wdir": 320.0,
+        "rhum": 93.19
       },
       "sources": {
-        "temp": "NOAA/AWC METAR",
-        "dwpt": "NOAA/AWC METAR",
-        "wspd": "NOAA/AWC METAR",
-        "wdir": "NOAA/AWC METAR"
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR",
+        "rhum": "IEM/METAR"
       }
     },
     {
@@ -746,13 +758,15 @@
         "temp": 3.0,
         "dwpt": 3.0,
         "wspd": 5.56,
-        "wdir": 350.0
+        "wdir": 350.0,
+        "rhum": 100.0
       },
       "sources": {
-        "temp": "NOAA/AWC METAR",
-        "dwpt": "NOAA/AWC METAR",
-        "wspd": "NOAA/AWC METAR",
-        "wdir": "NOAA/AWC METAR"
+        "temp": "IEM/METAR",
+        "dwpt": "IEM/METAR",
+        "wspd": "IEM/METAR",
+        "wdir": "IEM/METAR",
+        "rhum": "IEM/METAR"
       }
     }
   ]
