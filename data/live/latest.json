@@ -4,10 +4,10 @@
     {
       "kind": "station_observation",
       "station": "LTAC",
-      "observed_at": "2026-12-27T19:20:00+00:00",
+      "observed_at": "2026-12-27T22:50:00+00:00",
       "temperature_c": 5.0,
-      "humidity_percent": 93,
-      "wind_kmh": 18.5,
+      "humidity_percent": 100,
+      "wind_kmh": 13.0,
       "condition": "Yağmurlu",
       "source": "awc"
     }
