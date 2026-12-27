@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-26T20:40:49.462910+03:00",
+  "checked_at": "2026-12-27T10:52:35.681249+03:00",
   "districts": [
     "Akyurt",
     "Altındağ",
@@ -171,11 +171,7 @@
         },
         {
           "source": "IEM",
-          "error": "HTTPError"
-        },
-        {
-          "source": "IEM temperature",
-          "error": "HTTPError"
+          "n": 0
         },
         {
           "source": "Meteostat",
@@ -210,11 +206,15 @@
       "sources": [
         {
           "source": "AWC",
-          "n": 192
+          "n": 193
         },
         {
           "source": "IEM",
-          "n": 1593
+          "error": "HTTPError"
+        },
+        {
+          "source": "IEM temperature",
+          "error": "HTTPError"
         },
         {
           "source": "Meteostat",
@@ -229,31 +229,27 @@
           "error": "HTTPError"
         }
       ],
-      "sample_count": 1593,
-      "qc_days": 43,
+      "sample_count": 193,
+      "qc_days": 44,
       "latest": {
-        "time": "2026-12-26T17:20:00+00:00",
+        "time": "2026-12-27T07:20:00+00:00",
         "values": {
           "temp": 5.0,
-          "dwpt": 3.0,
-          "wspd": 5.56,
-          "wdir": 40.0,
-          "rhum": 86.89
+          "dwpt": 4.0,
+          "wspd": 7.41,
+          "wdir": 50.0
         },
         "sources": {
-          "temp": "IEM/METAR",
-          "dwpt": "IEM/METAR",
-          "wspd": "IEM/METAR",
-          "wdir": "IEM/METAR",
-          "rhum": "IEM/METAR"
+          "temp": "NOAA/AWC METAR",
+          "dwpt": "NOAA/AWC METAR",
+          "wspd": "NOAA/AWC METAR",
+          "wdir": "NOAA/AWC METAR"
         }
       },
       "parameters": [
         "dwpt",
-        "rhum",
         "temp",
         "wdir",
-        "wpgt",
         "wspd"
       ],
       "status": "available"
@@ -276,7 +272,11 @@
         },
         {
           "source": "IEM",
-          "n": 0
+          "error": "HTTPError"
+        },
+        {
+          "source": "IEM temperature",
+          "error": "HTTPError"
         },
         {
           "source": "Meteostat",
