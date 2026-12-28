@@ -1,0 +1,20 @@
+name: METEO source trial
+on:
+  push:
+    branches: [kaynak-arastirmasi]
+permissions:
+  contents: read
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 -u trial/sources.py
+  models:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 -u trial/models.py
+      - run: gzip -9c trial/out/models.json | base64 -w 4000
