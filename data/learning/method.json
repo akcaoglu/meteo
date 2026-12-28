@@ -29,6 +29,47 @@
               "season": 30,
               "power": 2
             },
+            "switch": false,
+            "reason": "current is best",
+            "days": 164
+          },
+          "frost": {
+            "candidate": "blend",
+            "switch": false,
+            "reason": "current is best",
+            "events": 40
+          }
+        },
+        "LTAC": {
+          "temperature": {
+            "candidate": {
+              "window": 45,
+              "season": 30,
+              "power": 2
+            },
+            "switch": false,
+            "reason": "current is best",
+            "days": 180
+          },
+          "frost": {
+            "candidate": "errors",
+            "switch": false,
+            "reason": "current is best",
+            "events": 85
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "stations": {
+        "17130": {
+          "temperature": {
+            "candidate": {
+              "window": 60,
+              "season": 30,
+              "power": 2
+            },
             "days": 164,
             "before": 1.0374,
             "after": 1.0124,
