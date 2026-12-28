@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "algorithm": "bias-variance-v2",
-  "evaluated_at": "2026-12-28T15:03:58.384827+03:00",
+  "evaluated_at": "2026-12-28T17:08:46.001292+03:00",
   "cells": {
     "17130|1|tmin": {
       "target": "17130",
