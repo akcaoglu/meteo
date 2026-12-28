@@ -1,0 +1,1 @@
+{"schema":1,"station":"LTAC","date_utc":"2026-12-27","reports":{"2026-12-27T15:00:00+00:00":{"temp":5.3,"source":"NOAA"},"2026-12-27T18:00:00+00:00":{"temp":4.9,"rain_mm":4.0,"rain_hours":12,"tx":6.7,"source":"NOAA"},"2026-12-27T21:00:00+00:00":{"temp":5.3,"source":"NOAA"}}}
