@@ -2,7 +2,7 @@
 
 METEO deneysel, amatör bir meteoroloji projesidir. Resmi tahmin ve uyarılar için [MGM](https://www.mgm.gov.tr/).
 
-[METEO web sitesi](https://akcaoglu.github.io/meteo/) · [Ana sayfa](../README.md)
+[METEO web sitesi](https://meteo.akcaoglu.com/) · [Ana sayfa](../README.md)
 
 ## Aralık 2026
 

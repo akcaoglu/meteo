@@ -2,9 +2,9 @@
 
 Ankara için **deneysel, amatör bir meteoroloji projesi**: her gün yedi günlük tahmin, her tahmin için gerçek ölçümle sınama.
 
-**[Web sitesini aç →](https://akcaoglu.github.io/meteo/)**
+**[Web sitesini aç →](https://meteo.akcaoglu.com/)**
 
-[Son rapor](reports/2026/12/2026-12-28-update.md) · [Rapor arşivi](reports/README.md) · [Tahmin başarısı](https://akcaoglu.github.io/meteo/dogruluk.html)
+[Son rapor](reports/2026/12/2026-12-28-update.md) · [Rapor arşivi](reports/README.md) · [Tahmin başarısı](https://meteo.akcaoglu.com/dogruluk.html)
 
 | Nokta | Tahmin | Ölçümle sınama |
 |---|---|---|

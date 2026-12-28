@@ -124,7 +124,7 @@ def report(runs):
 def archive_index(root):
     """Rebuild the list of reports, newest first."""
     months=("Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık")
-    lines=["# Rapor arşivi","","METEO deneysel, amatör bir meteoroloji projesidir. Resmi tahmin ve uyarılar için [MGM](https://www.mgm.gov.tr/).","","[METEO web sitesi](https://akcaoglu.github.io/meteo/) · [Ana sayfa](../README.md)"];last=None
+    lines=["# Rapor arşivi","","METEO deneysel, amatör bir meteoroloji projesidir. Resmi tahmin ve uyarılar için [MGM](https://www.mgm.gov.tr/).","","[METEO web sitesi](https://meteo.akcaoglu.com/) · [Ana sayfa](../README.md)"];last=None
     for p in sorted((root/"reports").glob("*/*/????-??-??.md"),reverse=True):
         d=date.fromisoformat(p.stem)
         if (d.year,d.month)!=last:last=(d.year,d.month);lines+=["",f"## {months[d.month-1]} {d.year}",""]

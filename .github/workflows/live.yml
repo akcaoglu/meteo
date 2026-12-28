@@ -49,6 +49,6 @@ jobs:
             [ "$(busy reference.yml)" = 0 ] && gh workflow run reference.yml --ref main
             exit 0
           fi
-          shown=$(curl -fsS --max-time 20 "https://akcaoglu.github.io/meteo/data/version.json?t=$(date +%s)" | jq -r .latest_run || true)
+          shown=$(curl -fsSL --max-time 20 "https://meteo.akcaoglu.com/data/version.json?t=$(date +%s)" | jq -r .latest_run || true)
           echo "Forecast $day, site shows ${shown:-nothing}"
           if [ "$shown" != "$day" ] && [ "$(busy pages.yml)" = 0 ]; then gh workflow run pages.yml --ref main; fi
