@@ -32,6 +32,7 @@ class SynopTest(unittest.TestCase):
         self.assertEqual((v["tmin"],v["tmax"],v["rain_mm"]),(-.6,6.8,3.7))
         # Warming after midnight: the reported minimum belongs to the evening before.
         self.assertEqual(day_values(self.reports([2,3,4,5,6,7,6,5],-3,7.2),date(2026,12,27))["tmin"],2)
+        del r[datetime(2026,12,27,12,tzinfo=U)];self.assertEqual(day_values(r,date(2026,12,27)),v)
         del r[datetime(2026,12,27,0,tzinfo=U)];self.assertFalse(day_values(r,date(2026,12,27))["temp_qc"])
         r[datetime(2026,12,27,18,tzinfo=U)].pop("rain_mm");r[datetime(2026,12,27,18,tzinfo=U)].pop("rain_hours")
         self.assertFalse(day_values(r,date(2026,12,27))["rain_qc"])

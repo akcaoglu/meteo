@@ -72,7 +72,7 @@ Yağış olasılığı kalibre edilmemiştir; istasyon raporlarındaki toplamlar
 
 Kod: [synop_collect.py](verification/synop_collect.py). 17130 ve Esenboğa'nın üç saatlik SYNOP raporları NOAA'dan, Esenboğa'nın eksikleri DWD'den alınır.
 
-- **Geçici sıcaklık.** Sekiz rapor ile raporlardaki en düşük ve en yüksek değer birlikte kullanılır. En düşük değer önceki akşamın 21.00–24.00 arasını da kapsar; hava gece yarısından sonra soğumadıysa kullanılmaz. Saatlik kayıt gelince geçici değerin yerini alır.
+- **Geçici sıcaklık.** Günün raporları ile raporlardaki en düşük ve en yüksek değer birlikte kullanılır. Yalnız 12.00 ve 15.00 raporu eksik olabilir; o saatleri akşam raporundaki en yüksek değer kapsar. En düşük değer önceki akşamın 21.00–24.00 arasını da kapsar; hava gece yarısından sonra soğumadıysa kullanılmaz. Saatlik kayıt gelince geçici değerin yerini alır.
 - **Öğrenmeye girmez.** Cihazın uç değeri ile saatlik örneklerin uç değeri aynı şey değildir. Ölçümün daha erken gelmesi sınamada sıcaklık hatasını azaltmadı; bu yüzden geçici günler yalnız karnede kullanılır.
 - **Yağış.** 6 ve 12 saatlik toplamlar, bir gün önce 21.00'den o gün 21.00'e kadar birleştirilir. Tahmin 00.00–24.00 içindir; üç saatlik kayma puanlamada küçük bir hata kaynağıdır. Parça eksikse gün puanlanmaz.
 

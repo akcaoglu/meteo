@@ -130,13 +130,14 @@ def total(reports,end,hours):
         return None if rest is None else round(rest+r["rain_mm"],1)
     return None
 def day_values(reports,d):
-    """Local day from its eight reports; rain covers 21.00-21.00 local time."""
+    """Local day from its three-hourly reports; rain covers 21.00-21.00 local time."""
     start=datetime(d.year,d.month,d.day,tzinfo=TZ).astimezone(UTC)
     at=[reports.get(start+timedelta(hours=3*i)) for i in range(8)]
     out={"tmin":None,"tmax":None,"temp_qc":False,"rain_mm":None,"rain_qc":False}
     morning=at[3];evening=at[7]              # 09.00 and 21.00 local
-    if all(at) and "tx" in evening and "tn" in morning:
-        t=[r["temp"] for r in at];out["tmax"]=max([evening["tx"],*t])
+    # 12.00 and 15.00 may be missing: the evening maximum covers 09.00-21.00.
+    if all(r for i,r in enumerate(at) if i not in (4,5)) and "tx" in evening and "tn" in morning:
+        t=[r["temp"] for r in at if r];out["tmax"]=max([evening["tx"],*t])
         # The reported minimum also covers 21.00-24.00 of the evening before.
         # It is used only if the night went on cooling after midnight.
         out["tmin"]=min([*t,morning["tn"]] if min(t[1:4])<=t[0] else t)
