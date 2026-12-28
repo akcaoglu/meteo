@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Geçmiş raporlar | METEO</title><meta name="description" content="METEO günlük hava tahmini raporlarının arşivi.">
+<meta name="theme-color" content="#7c3b4c">
+<link rel="icon" href="icon.svg"><link rel="preload" href="fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=31"><script src="common.js?v=31" defer></script><script src="archive.js?v=31" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header class="site-head"><div class="wrap"><a class="brand" href="./"><img src="icon.svg" alt="" width="32" height="32">meteo</a><nav class="site-nav" aria-label="Ana menü"><a href="./">Tahmin</a><a href="dogruluk.html">Doğruluk</a><a href="arsiv.html" aria-current="page">Arşiv</a></nav><label class="field">Tema <select id="theme"><option value="system">Otomatik</option><option value="light">Açık</option><option value="dark">Koyu</option></select></label></div></header>
+<main id="main" class="wrap">
+<section aria-labelledby="title"><h1 id="title">Geçmiş raporlar</h1><p class="quiet measure" style="margin-top:.6rem">Yayımlanan tahmin silinmez; aynı gün güncelleme yapılırsa ayrıca eklenir. Son 30 raporu sitede, daha eskilerini metin olarak açabilirsiniz.</p>
+<div class="controls"><label class="field stack">Ay<select id="month"></select></label></div>
+<p id="count" class="quiet small" role="status" style="margin-top:1rem">Raporlar yükleniyor.</p><ul id="reports" class="reports"></ul></section>
+</main>
+<footer class="site-foot"><div class="wrap"><p class="measure">METEO deneysel, amatör bir projedir; resmi meteoroloji hizmeti değildir. Önemli kararlarda ve tehlikeli havada <a href="https://www.mgm.gov.tr/">MGM</a> tahmin ve uyarılarını esas alın.</p><nav aria-label="Proje bağlantıları"><a href="https://github.com/akcaoglu/meteo/blob/main/METHODOLOGY.md">Yöntem</a><a href="https://github.com/akcaoglu/meteo/blob/main/SOURCES.md">Kaynaklar</a><a href="https://github.com/akcaoglu/meteo">Kod</a><a href="data/site.json">Açık veri</a></nav></div></footer>
+<noscript><p class="wrap">Bu sayfa JavaScript gerektirir. <a href="https://github.com/akcaoglu/meteo/tree/main/reports">Raporları metin olarak okuyun</a>.</p></noscript>
+</body>
+</html>

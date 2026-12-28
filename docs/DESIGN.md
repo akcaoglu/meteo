@@ -1,5 +1,25 @@
 # METEO arayüzü
 
-Güncel hava → yedi günlük tahmin → gerçek ölçümlere göre başarı → veri laboratuvarı → arşiv. Ana ekran kısa, teknik ayrıntılar açılır bölümlerde. Grafiklerde sayısal veri tablosu, ayrı renkler ve çizgi biçimleri, eksik veride boşluk; mobilde tek sütuna akış. Kaynaklar: [WCAG 2.2](https://www.w3.org/TR/WCAG22/), [USWDS tasarım ilkeleri](https://designsystem.digital.gov/design-principles/), [Material responsive layout](https://m1.material.io/layout/responsive-ui.html), [Government Analysis Function grafik renkleri](https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-colours-in-charts/). Otomatik Chromium kontrolleri dört ekran genişliğini sınar; tam erişilebilirlik sertifikası değildir.
+**Tek işi:** Ankara'da önümüzdeki günlerin nasıl geçeceğini ve bu tahmine ne kadar güvenileceğini birkaç saniyede göstermek.
 
-1.0: Lacivert, kış mavisi, gün doğumu kehribarı ve mor-gri; yeşil/turkuaz kullanılmaz. Veri olmayan başarı tabloları gizlenir, ancak gerçek ölçümler biriktikçe otomatik açılır. Don riski ikonu kar yağışı anlamına gelmez. Atmosfer görseli stilize dekoratif çizimdir.
+## Sayfalar
+
+- `index.html`: bugün, son ölçüm, hafta. Haftanın bütün günleri aynı sıcaklık ölçeğindedir; kesikli çizgi 0 °C'dir. Ayrıntı, günün satırına basınca açılır.
+- `dogruluk.html`: önce tek cümlelik sonuç, sonra grafikler, en son açılır teknik ayrıntılar.
+- `arsiv.html`: geçmiş raporlar. `?rapor=YYYY-AA-GG` eski bir tahmini açar.
+
+## Kurallar
+
+- Renk tek başına anlam taşımaz: değer, yazı veya çizgi biçimi hep yanındadır.
+- Belirsizlik gizlenmez: ince çizgi beklenen aralıktır. Çankaya'da bunun yalnız modellerin uçları olduğu yazılır.
+- Ölçüm ile tahmin ayrı yerde ve ayrı adla gösterilir.
+- Her grafiğin tablosu vardır.
+- Dokunma hedefleri en az 44 piksel yüksekliktedir (cümle içi bağlantılar hariç).
+
+## Renk ve yazı
+
+Mor-kızıl Ankara taşından, sarı bozkırdan, mavi ayazdan gelir. Mavi yalnız 0 °C altı, don ve yağış için; sarı 0 °C üstü ve güneş için kullanılır. Yazı tipi Archivo'dur (SIL OFL), siteden sunulur; dış yazı tipi sunucusu kullanılmaz.
+
+## Denetim
+
+`verification/browser.cjs` üç sayfayı dört genişlikte ve iki temada açar: taşma, hedef boyu, klavye, WCAG 2.2 AA (axe). Otomatik denetim bütün erişilebilirlik sorunlarını bulmaz.

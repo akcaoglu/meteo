@@ -2,7 +2,7 @@
 (function(){
 const valid=x=>typeof x==="number"&&Number.isFinite(x);
 const stationNames={local:"Çankaya · yerel istasyon",LTAD:"Etimesgut · havalimanı",LTAC:"Esenboğa · havalimanı"};
-const sources={local:"Yerel gözlem ağı",awc:"NOAA / METAR",iem:"IEM / METAR"};
+const sources={local:"Yerel gözlem ağı",awc:"NOAA METAR",iem:"IEM METAR"};
 function normalize(raw,now=Date.now()){
  if(raw?.schema!==1||!Array.isArray(raw.observations))throw Error("not observations");
  const fresh=raw.observations.filter(r=>{
@@ -51,15 +51,12 @@ const format=(v,unit)=>valid(v)?v.toLocaleString("tr-TR",{maximumFractionDigits:
 const base="https://raw.githubusercontent.com/akcaoglu/meteo/main/data/live/";
 let last=null,busy=false;
 function render(v){
- const age=Math.floor((Date.now()-Date.parse(v.observed_at))/60000);
- const main=make("div",undefined,"current-main");
- main.append(make("span",stationNames[v.station],"current-condition"),make("strong",format(v.temperature_c,"°C")),make("span",v.condition||"Hava durumu bildirilmedi","current-condition"),make("span","Ölçüm: "+new Date(v.observed_at).toLocaleString("tr-TR",{timeZone:"Europe/Istanbul",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+" TSİ · "+age+" dk önce","current-time"));
- const facts=make("div",undefined,"current-facts");
- for(const [name,value] of [[v.source==="local"?"Nem":"Nem (hesaplanan)",valid(v.humidity_percent)?"%"+Math.round(v.humidity_percent):"—"],["Rüzgar",format(v.wind_kmh," km/sa")],["Kaynak",sources[v.source]]]){const fact=make("div",undefined,"current-fact");fact.append(make("small",name),make("strong",value));facts.append(fact)}
- const heading=make("div",undefined,"current-weather-head");heading.append(main);if(v.condition&&typeof weatherIcon==="function")heading.append(weatherIcon(v.condition,true));body.replaceChildren(heading,facts);
- if(v.station!=="local")body.append(make("p","Ankara'da anlık yayımlanan tek açık ölçüm. Kent merkezi farklı olabilir.","current-time"));
+ const age=Math.floor((Date.now()-Date.parse(v.observed_at))/60000),now=make("div",undefined,"live-now"),facts=[];
+ if(v.condition&&typeof weatherIcon==="function")now.append(weatherIcon(v.condition));now.append(make("strong",format(v.temperature_c,"°").replace(/^-/,"−")),make("span",v.condition||"Hava durumu bildirilmedi"));
+ if(valid(v.wind_kmh))facts.push("Rüzgâr "+format(v.wind_kmh," km/sa"));if(valid(v.humidity_percent))facts.push("nem %"+Math.round(v.humidity_percent));
+ body.replaceChildren(now,make("p",facts.join(", ")),make("p","Saat "+new Date(v.observed_at).toLocaleTimeString("tr-TR",{timeZone:"Europe/Istanbul",hour:"2-digit",minute:"2-digit"})+", "+(age<1?"az önce":age+" dakika önce")+", "+sources[v.source]+". Kent merkezi farklı olabilir.","quiet small"));
 }
-function unavailable(){body.replaceChildren(make("p","Güncel gerçek ölçüm alınamıyor.","current-condition"),make("p","Son 90 dakika içinde doğrulanmış ölçüm yok. Günlük tahmin aşağıda.","current-time"))}
+function unavailable(){body.replaceChildren(make("p","Son 90 dakikada ölçüm gelmedi. Birkaç dakika sonra yenileyin."))}
 async function refresh(){
  if(busy)return;busy=true;button.disabled=true;
  const abort=new AbortController(),timeout=setTimeout(()=>abort.abort(),16000);
@@ -73,7 +70,7 @@ async function refresh(){
  }
  last=normalize({schema:1,observations:rows});render(last)
  }
- catch{if(last&&Date.now()-Date.parse(last.observed_at)<=90*60000){render(last);body.append(make("p","Yenileme başarısız; son ölçüm gösteriliyor.","current-time"))}else{last=null;unavailable()}}
+ catch{if(last&&Date.now()-Date.parse(last.observed_at)<=90*60000){render(last);body.append(make("p","Yenilenemedi; son ölçüm gösteriliyor.","quiet small"))}else{last=null;unavailable()}}
  finally{clearTimeout(timeout);button.disabled=false;busy=false}
 }
 button.addEventListener("click",refresh);refresh();

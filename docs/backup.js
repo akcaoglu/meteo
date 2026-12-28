@@ -15,15 +15,14 @@ if(typeof module!=="undefined"&&module.exports)module.exports={normalizeBackup};
 async function showBackup(latestDate){
  const today=new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Istanbul"}),root=document.getElementById("backup-forecast");
  if(!root||latestDate>=today)return;
- root.hidden=false;root.replaceChildren(el("h2","Güncel yedek tahmin"),el("p","Bugünün METEO raporu henüz yayımlanmadı. Güncel model tahmini alınıyor…","muted"));
+ const title=latestDate?"Bugünün METEO tahmini henüz yayımlanmadı":"METEO verisi şu an yüklenemiyor";
+ root.hidden=false;root.replaceChildren(el("h2",title),el("p","Geçici model tahmini alınıyor."));
  const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),12000);
  try{
  const url="https://api.open-meteo.com/v1/forecast?latitude=39.90&longitude=32.85&timezone=Europe%2FIstanbul&forecast_days=7&daily=temperature_2m_min,temperature_2m_max,precipitation_sum";
  const r=await fetch(url,{signal:abort.signal,cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"});if(!r.ok)throw Error("http");
  const rows=normalizeBackup(await r.json(),today);if(rows.length!==7)throw Error("incomplete");
- root.replaceChildren(el("h2","Güncel yedek tahmin"),el("p","Bugünün METEO tahmini henüz yok. Open-Meteo model tahmini · arşiv ve başarı hesabı dışında.","muted"));
- const grid=el("div",undefined,"forecast-grid");
- for(const d of rows){const card=el("div",undefined,"backup-day");card.append(el("strong",dayfmt(d.date)));const temps=el("div",undefined,"temp");temps.append(el("span",fmt(d.tmax)+"°","warm"),el("span",fmt(d.tmin)+"°","cool"));card.append(temps,el("small","Yağış: "+(d.rain===null?"—":fmt(d.rain)+" mm")));grid.append(card)}root.append(grid);
- const footer=el("p",new Date().toLocaleString("tr-TR",{timeZone:"Europe/Istanbul"})+" TSİ · ","muted");footer.append(link("Open-Meteo","https://open-meteo.com/"));root.append(footer);
- }catch{root.replaceChildren(el("h2","Bugünkü tahmin alınamadı"),el("p","Son yayımlanan rapor aşağıda. Güncel resmi tahmin için ","muted"));root.lastChild.append(link("MGM","https://www.mgm.gov.tr/"))}finally{clearTimeout(timer)}
+ const p=el("p","Bu arada Çankaya için ");p.append(link("Open-Meteo","https://open-meteo.com/"),document.createTextNode(" model tahmini. Doğruluk hesabına girmez."));root.replaceChildren(el("h2",title),p);
+ table(root,["Gün","En düşük","En yüksek","Yağış"],rows.map((d,i)=>[(i?weekday(d.date):"Bugün")+", "+shortDate(d.date),deg(d.tmin,0),deg(d.tmax,0),d.rain===null?"—":fmt(d.rain)+" mm"]),[1,2,3]);
+ }catch{const p=el("p",latestDate?"Aşağıda son yayımlanan tahmin var. Bugün için ":"Bugün için ");p.append(link("MGM tahminine bakın","https://www.mgm.gov.tr/"),document.createTextNode("."));root.replaceChildren(el("h2",title),p)}finally{clearTimeout(timer)}
 }

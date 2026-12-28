@@ -1,5 +1,12 @@
 # Yöntem ve yayın değişiklikleri
 
+## 2026-12-28 — 2.1 yeni site tasarımı
+
+- Tek uzun sayfa üçe bölündü: Tahmin, Doğruluk, Arşiv. Eski bağlantılar yeni sayfalara yönlenir.
+- Bütün günler ortak bir sıcaklık ölçeğinde, don sınırıyla birlikte gösterilir; ayrıntılar gün satırında açılır.
+- WCAG 2.2 AA kuralları otomatik denetlenir: üç sayfa, dört genişlik, açık ve koyu tema.
+- Tahmin yöntemi değişmedi.
+
 ## 2026-12-28 — 2.0 ölçümle sınanan tahmin
 
 - Çankaya'ya en yakın resmi istasyon olan Ankara Bölge (17130) için NOAA GHCNh ölçümleri alınıyor; tahminler ilk kez kent merkezinde puanlanabiliyor.
