@@ -5,10 +5,14 @@ on:
 permissions:
   contents: read
 jobs:
-  sources:
+  models:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        m: ["IFS HRES 9km","ARPEGE Europe","ARPEGE World","JMA GSM","KMA GDPS","CMA GRAPES","ICON-EU","GraphCast","AIGFS"]
     steps:
       - uses: actions/checkout@v5
-      - run: pip install -q eccodes
-      - run: python3 -u trial/sources2.py
+      - run: python3 -u trial/models.py "${{ matrix.m }}"
+      - run: echo BEGIN; gzip -9c trial/out/models.json | base64 -w 4000; echo END
