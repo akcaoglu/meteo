@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-28T14:31:14.575860+03:00",
+  "checked_at": "2026-12-28T15:03:09.720507+03:00",
   "sources": [
     {
       "source": "ECMWF IFS cankaya",
@@ -14,7 +14,15 @@
       "status": "retained"
     },
     {
-      "source": "ECMWF IFS LTAD",
+      "source": "ECMWF AIFS cankaya",
+      "status": "retained"
+    },
+    {
+      "source": "ECMWF AIFS 17130",
+      "status": "retained"
+    },
+    {
+      "source": "ECMWF AIFS LTAC",
       "status": "retained"
     },
     {
@@ -30,10 +38,6 @@
       "status": "retained"
     },
     {
-      "source": "NOAA GFS LTAD",
-      "status": "retained"
-    },
-    {
       "source": "DWD ICON cankaya",
       "status": "retained"
     },
@@ -46,7 +50,39 @@
       "status": "retained"
     },
     {
-      "source": "DWD ICON LTAD",
+      "source": "CMC GEM cankaya",
+      "status": "retained"
+    },
+    {
+      "source": "CMC GEM 17130",
+      "status": "retained"
+    },
+    {
+      "source": "CMC GEM LTAC",
+      "status": "retained"
+    },
+    {
+      "source": "UKMO cankaya",
+      "status": "retained"
+    },
+    {
+      "source": "UKMO 17130",
+      "status": "retained"
+    },
+    {
+      "source": "UKMO LTAC",
+      "status": "retained"
+    },
+    {
+      "source": "Ensemble cankaya",
+      "status": "retained"
+    },
+    {
+      "source": "Ensemble 17130",
+      "status": "retained"
+    },
+    {
+      "source": "Ensemble LTAC",
       "status": "retained"
     },
     {
@@ -62,23 +98,6 @@
       "days": 4,
       "qc_days": 3,
       "new_or_improved": 0
-    },
-    {
-      "source": "IEM LTAD",
-      "status": "empty",
-      "days": 0,
-      "qc_days": 0,
-      "new_or_improved": 0
-    },
-    {
-      "source": "AWC LTAD",
-      "status": "failed",
-      "error_type": "JSONDecodeError"
-    },
-    {
-      "source": "Ankara Bölge / Meteostat",
-      "status": "failed",
-      "error_type": "ValueError"
     }
   ]
 }

@@ -1,0 +1,1164 @@
+{
+  "schema": 1,
+  "id": "2026-12-28",
+  "issued_date": "2026-12-28",
+  "issued_at": "2026-12-28T15:04:00.414189+03:00",
+  "target": "LTAC",
+  "place": "Esenboğa",
+  "status": "regular",
+  "method": "2.0-calibrated",
+  "summary": "Yarın −0,7 ile 4,9 °C arası, yağmurlu. Haftada 1 gün yağış öne çıkıyor. 7 gece don bekleniyor.",
+  "limitations": "Esenboğa istasyonunun kendi ölçümleriyle düzeltilmiştir; başka yere uygulanmaz. Olasılıklar topluluk üyelerinin payıdır.",
+  "learning_algorithm": "bias-variance-v2",
+  "learning_evaluated_at": "2026-12-28T15:03:58.384827+03:00",
+  "report": "reports/2026/12/2026-12-28.md",
+  "sources": [
+    {
+      "label": "Open-Meteo · ECMWF IFS (CC BY 4.0)",
+      "url": "https://open-meteo.com/"
+    },
+    {
+      "label": "Open-Meteo · ECMWF AIFS (CC BY 4.0)",
+      "url": "https://open-meteo.com/"
+    },
+    {
+      "label": "Open-Meteo · NOAA GFS (CC BY 4.0)",
+      "url": "https://open-meteo.com/"
+    },
+    {
+      "label": "Open-Meteo · DWD ICON (CC BY 4.0)",
+      "url": "https://open-meteo.com/"
+    },
+    {
+      "label": "Open-Meteo · CMC GEM (CC BY 4.0)",
+      "url": "https://open-meteo.com/"
+    },
+    {
+      "label": "Open-Meteo · UKMO (CC BY 4.0)",
+      "url": "https://open-meteo.com/"
+    }
+  ],
+  "model_access": [
+    {
+      "model": "ECMWF IFS",
+      "retrieved_at": "2026-12-28T06:00:37.207832+03:00"
+    },
+    {
+      "model": "ECMWF AIFS",
+      "retrieved_at": "2026-12-28T14:34:22.960715+03:00"
+    },
+    {
+      "model": "NOAA GFS",
+      "retrieved_at": "2026-12-28T06:00:37.316868+03:00"
+    },
+    {
+      "model": "DWD ICON",
+      "retrieved_at": "2026-12-28T06:00:37.463990+03:00"
+    },
+    {
+      "model": "CMC GEM",
+      "retrieved_at": "2026-12-28T14:34:23.284673+03:00"
+    },
+    {
+      "model": "UKMO",
+      "retrieved_at": "2026-12-28T14:34:23.550380+03:00"
+    }
+  ],
+  "today": {
+    "date": "2026-12-28",
+    "lead": 0,
+    "tmin": 3.7,
+    "tmax": 6.9,
+    "tmin_range": [
+      2.2,
+      3.8
+    ],
+    "tmax_range": [
+      6.8,
+      7.8
+    ],
+    "range_kind": "models",
+    "adaptive": false,
+    "local_baseline": {
+      "name": "Eski yöntem: üç model medyanı",
+      "tmin": null,
+      "tmax": null
+    },
+    "rain_mm": 2.2,
+    "rain_range": [
+      2.1,
+      4.9
+    ],
+    "snow_cm": 0.0,
+    "precipitation_type": "yağmur",
+    "rain_probability": 1.0,
+    "frost_probability": 0.0,
+    "ensemble_members": 122,
+    "rain_event": true,
+    "frost_event": false,
+    "wind_kmh": null,
+    "wind_max_kmh": 8.0,
+    "gust_kmh": 14.0,
+    "wind_direction": "KD",
+    "cloud": 89.0,
+    "weather": "Yağmurlu",
+    "confidence": "Orta",
+    "model_count": 3,
+    "model_agreement": "Yakın",
+    "reference": null,
+    "models": [
+      {
+        "name": "ECMWF AIFS",
+        "tmin": 3.7,
+        "tmax": 6.8,
+        "rain_mm": 4.9
+      },
+      {
+        "name": "CMC GEM",
+        "tmin": 2.2,
+        "tmax": 7.8,
+        "rain_mm": 2.1
+      },
+      {
+        "name": "UKMO",
+        "tmin": 3.8,
+        "tmax": 6.9,
+        "rain_mm": 2.2
+      }
+    ]
+  },
+  "days": [
+    {
+      "date": "2026-12-29",
+      "lead": 1,
+      "tmin": -0.7,
+      "tmax": 4.9,
+      "tmin_range": [
+        -2.4,
+        1.1
+      ],
+      "tmax_range": [
+        3.8,
+        6.0
+      ],
+      "range_kind": "error80",
+      "adaptive": true,
+      "local_baseline": {
+        "name": "Eski yöntem: üç model medyanı",
+        "tmin": 0.1,
+        "tmax": 4.3
+      },
+      "rain_mm": 1.9,
+      "rain_range": [
+        0.7,
+        3.4
+      ],
+      "snow_cm": 0.0,
+      "precipitation_type": "yağmur",
+      "rain_probability": 0.92,
+      "frost_probability": 0.82,
+      "ensemble_members": 122,
+      "rain_event": true,
+      "frost_event": true,
+      "wind_kmh": null,
+      "wind_max_kmh": 13.0,
+      "gust_kmh": 24.0,
+      "wind_direction": "B",
+      "cloud": 89.0,
+      "weather": "Yağmurlu · gece don",
+      "confidence": "Orta",
+      "model_count": 6,
+      "model_agreement": "Farklı",
+      "reference": {
+        "name": "ECMWF IFS",
+        "tmin": -0.6,
+        "tmax": 4.3,
+        "rain_mm": 1.8
+      },
+      "models": [
+        {
+          "name": "ECMWF IFS",
+          "tmin": -0.6,
+          "tmax": 4.3,
+          "rain_mm": 1.8
+        },
+        {
+          "name": "ECMWF AIFS",
+          "tmin": 0.8,
+          "tmax": 4.2,
+          "rain_mm": 3.4
+        },
+        {
+          "name": "NOAA GFS",
+          "tmin": 0.1,
+          "tmax": 3.7,
+          "rain_mm": 1.4
+        },
+        {
+          "name": "DWD ICON",
+          "tmin": 0.1,
+          "tmax": 5.4,
+          "rain_mm": 1.9
+        },
+        {
+          "name": "CMC GEM",
+          "tmin": -3.3,
+          "tmax": 3.8,
+          "rain_mm": 0.7
+        },
+        {
+          "name": "UKMO",
+          "tmin": 1.5,
+          "tmax": 4.6,
+          "rain_mm": 2.2
+        }
+      ],
+      "weights": {
+        "tmin": {
+          "CMC GEM": {
+            "bias": -2.42,
+            "n": 100,
+            "weight": 0.105
+          },
+          "DWD ICON": {
+            "bias": 0.28,
+            "n": 100,
+            "weight": 0.337
+          },
+          "ECMWF AIFS": {
+            "bias": 1.48,
+            "n": 100,
+            "weight": 0.229
+          },
+          "ECMWF IFS": {
+            "bias": 0.82,
+            "n": 100,
+            "weight": 0.14
+          },
+          "NOAA GFS": {
+            "bias": 2.48,
+            "n": 100,
+            "weight": 0.105
+          },
+          "UKMO": {
+            "bias": 1.13,
+            "n": 100,
+            "weight": 0.085
+          }
+        },
+        "tmax": {
+          "CMC GEM": {
+            "bias": -0.31,
+            "n": 100,
+            "weight": 0.153
+          },
+          "DWD ICON": {
+            "bias": -0.76,
+            "n": 100,
+            "weight": 0.162
+          },
+          "ECMWF AIFS": {
+            "bias": -1.02,
+            "n": 100,
+            "weight": 0.214
+          },
+          "ECMWF IFS": {
+            "bias": -0.3,
+            "n": 100,
+            "weight": 0.158
+          },
+          "NOAA GFS": {
+            "bias": -0.16,
+            "n": 100,
+            "weight": 0.161
+          },
+          "UKMO": {
+            "bias": -0.96,
+            "n": 100,
+            "weight": 0.152
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "lead": 2,
+      "tmin": -2.9,
+      "tmax": 4.3,
+      "tmin_range": [
+        -4.8,
+        -1.0
+      ],
+      "tmax_range": [
+        2.9,
+        5.5
+      ],
+      "range_kind": "error80",
+      "adaptive": true,
+      "local_baseline": {
+        "name": "Eski yöntem: üç model medyanı",
+        "tmin": -2.5,
+        "tmax": 4.0
+      },
+      "rain_mm": 0.0,
+      "rain_range": [
+        0.0,
+        0.8
+      ],
+      "snow_cm": 0.0,
+      "precipitation_type": null,
+      "rain_probability": 0.0,
+      "frost_probability": 1.0,
+      "ensemble_members": 122,
+      "rain_event": false,
+      "frost_event": true,
+      "wind_kmh": null,
+      "wind_max_kmh": 10.0,
+      "gust_kmh": 16.0,
+      "wind_direction": "GB",
+      "cloud": 57.0,
+      "weather": "Parçalı bulutlu · gece don",
+      "confidence": "Orta",
+      "model_count": 6,
+      "model_agreement": "Belirgin fark",
+      "reference": {
+        "name": "ECMWF IFS",
+        "tmin": -2.5,
+        "tmax": 3.6,
+        "rain_mm": 0.0
+      },
+      "models": [
+        {
+          "name": "ECMWF IFS",
+          "tmin": -2.5,
+          "tmax": 3.6,
+          "rain_mm": 0.0
+        },
+        {
+          "name": "ECMWF AIFS",
+          "tmin": -0.8,
+          "tmax": 4.2,
+          "rain_mm": 0.8
+        },
+        {
+          "name": "NOAA GFS",
+          "tmin": -0.9,
+          "tmax": 4.1,
+          "rain_mm": 0.0
+        },
+        {
+          "name": "DWD ICON",
+          "tmin": -2.6,
+          "tmax": 4.0,
+          "rain_mm": 0.0
+        },
+        {
+          "name": "CMC GEM",
+          "tmin": -7.3,
+          "tmax": 3.2,
+          "rain_mm": 0.0
+        },
+        {
+          "name": "UKMO",
+          "tmin": -1.0,
+          "tmax": 2.5,
+          "rain_mm": 0.0
+        }
+      ],
+      "weights": {
+        "tmin": {
+          "CMC GEM": {
+            "bias": -2.96,
+            "n": 100,
+            "weight": 0.104
+          },
+          "DWD ICON": {
+            "bias": 0.38,
+            "n": 100,
+            "weight": 0.296
+          },
+          "ECMWF AIFS": {
+            "bias": 1.45,
+            "n": 100,
+            "weight": 0.237
+          },
+          "ECMWF IFS": {
+            "bias": 0.69,
+            "n": 100,
+            "weight": 0.138
+          },
+          "NOAA GFS": {
+            "bias": 2.52,
+            "n": 100,
+            "weight": 0.104
+          },
+          "UKMO": {
+            "bias": 1.21,
+            "n": 100,
+            "weight": 0.121
+          }
+        },
+        "tmax": {
+          "CMC GEM": {
+            "bias": -0.6,
+            "n": 100,
+            "weight": 0.151
+          },
+          "DWD ICON": {
+            "bias": -0.76,
+            "n": 100,
+            "weight": 0.154
+          },
+          "ECMWF AIFS": {
+            "bias": -1.1,
+            "n": 100,
+            "weight": 0.211
+          },
+          "ECMWF IFS": {
+            "bias": -0.41,
+            "n": 100,
+            "weight": 0.135
+          },
+          "NOAA GFS": {
+            "bias": -0.08,
+            "n": 100,
+            "weight": 0.185
+          },
+          "UKMO": {
+            "bias": -1.03,
+            "n": 100,
+            "weight": 0.163
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-12-31",
+      "lead": 3,
+      "tmin": -3.8,
+      "tmax": 5.3,
+      "tmin_range": [
+        -5.8,
+        -1.8
+      ],
+      "tmax_range": [
+        3.8,
+        6.6
+      ],
+      "range_kind": "error80",
+      "adaptive": true,
+      "local_baseline": {
+        "name": "Eski yöntem: üç model medyanı",
+        "tmin": -3.2,
+        "tmax": 5.3
+      },
+      "rain_mm": 0.0,
+      "rain_range": [
+        0.0,
+        0.0
+      ],
+      "snow_cm": 0.0,
+      "precipitation_type": null,
+      "rain_probability": 0.0,
+      "frost_probability": 1.0,
+      "ensemble_members": 122,
+      "rain_event": false,
+      "frost_event": true,
+      "wind_kmh": null,
+      "wind_max_kmh": 8.0,
+      "gust_kmh": 15.0,
+      "wind_direction": "GB",
+      "cloud": 29.0,
+      "weather": "Az bulutlu · gece don",
+      "confidence": "Orta",
+      "model_count": 6,
+      "model_agreement": "Belirgin fark",
+      "reference": {
+        "name": "ECMWF IFS",
+        "tmin": -3.2,
+        "tmax": 5.3,
+        "rain_mm": 0.0
+      },
+      "models": [
+        {
+          "name": "ECMWF IFS",
+          "tmin": -3.2,
+          "tmax": 5.3,
+          "rain_mm": 0.0
+        },
+        {
+          "name": "ECMWF AIFS",
+          "tmin": -2.4,
+          "tmax": 4.8,
+          "rain_mm": 0.0
+        },
+        {
+          "name": "NOAA GFS",
+          "tmin": -0.5,
+          "tmax": 5.3,
+          "rain_mm": 0.0
+        },
+        {
+          "name": "DWD ICON",
+          "tmin": -3.8,
+          "tmax": 4.1,
+          "rain_mm": 0.0
+        },
+        {
+          "name": "CMC GEM",
+          "tmin": -7.7,
+          "tmax": 4.2,
+          "rain_mm": 0.0
+        },
+        {
+          "name": "UKMO",
+          "tmin": -1.5,
+          "tmax": 3.5,
+          "rain_mm": 0.0
+        }
+      ],
+      "weights": {
+        "tmin": {
+          "CMC GEM": {
+            "bias": -2.92,
+            "n": 100,
+            "weight": 0.12
+          },
+          "DWD ICON": {
+            "bias": 0.31,
+            "n": 100,
+            "weight": 0.268
+          },
+          "ECMWF AIFS": {
+            "bias": 1.35,
+            "n": 100,
+            "weight": 0.254
+          },
+          "ECMWF IFS": {
+            "bias": 0.52,
+            "n": 100,
+            "weight": 0.132
+          },
+          "NOAA GFS": {
+            "bias": 2.46,
+            "n": 100,
+            "weight": 0.107
+          },
+          "UKMO": {
+            "bias": 1.39,
+            "n": 100,
+            "weight": 0.119
+          }
+        },
+        "tmax": {
+          "CMC GEM": {
+            "bias": -0.72,
+            "n": 100,
+            "weight": 0.148
+          },
+          "DWD ICON": {
+            "bias": -0.76,
+            "n": 100,
+            "weight": 0.172
+          },
+          "ECMWF AIFS": {
+            "bias": -1.14,
+            "n": 100,
+            "weight": 0.205
+          },
+          "ECMWF IFS": {
+            "bias": -0.54,
+            "n": 100,
+            "weight": 0.138
+          },
+          "NOAA GFS": {
+            "bias": -0.25,
+            "n": 100,
+            "weight": 0.183
+          },
+          "UKMO": {
+            "bias": -0.98,
+            "n": 100,
+            "weight": 0.154
+          }
+        }
+      }
+    },
+    {
+      "date": "2027-01-01",
+      "lead": 4,
+      "tmin": -3.4,
+      "tmax": 7.4,
+      "tmin_range": [
+        -5.5,
+        -1.1
+      ],
+      "tmax_range": [
+        5.6,
+        9.0
+      ],
+      "range_kind": "error80",
+      "adaptive": true,
+      "local_baseline": {
+        "name": "Eski yöntem: üç model medyanı",
+        "tmin": -1.5,
+        "tmax": 8.1
+      },
+      "rain_mm": 0.0,
+      "rain_range": [
+        0.0,
+        0.0
+      ],
+      "snow_cm": 0.0,
+      "precipitation_type": null,
+      "rain_probability": 0.0,
+      "frost_probability": 1.0,
+      "ensemble_members": 122,
+      "rain_event": false,
+      "frost_event": true,
+      "wind_kmh": null,
+      "wind_max_kmh": 6.0,
+      "gust_kmh": 12.0,
+      "wind_direction": "D",
+      "cloud": 19.0,
+      "weather": "Açık · gece don",
+      "confidence": "Orta",
+      "model_count": 6,
+      "model_agreement": "Belirgin fark",
+      "reference": {
+        "name": "ECMWF IFS",
+        "tmin": -1.5,
+        "tmax": 8.1,
+        "rain_mm": 0.0
+      },
+      "models": [
+        {
+          "name": "ECMWF IFS",
+          "tmin": -1.5,
+          "tmax": 8.1,
+          "rain_mm": 0.0
+        },
+        {
+          "name": "ECMWF AIFS",
+          "tmin": -2.3,
+          "tmax": 6.5,
+          "rain_mm": 0.0
+        },
+        {
+          "name": "NOAA GFS",
+          "tmin": 1.3,
+          "tmax": 8.3,
+          "rain_mm": 0.0
+        },
+        {
+          "name": "DWD ICON",
+          "tmin": -3.8,
+          "tmax": 5.2,
+          "rain_mm": 0.0
+        },
+        {
+          "name": "CMC GEM",
+          "tmin": -8.8,
+          "tmax": 6.2,
+          "rain_mm": 0.0
+        },
+        {
+          "name": "UKMO",
+          "tmin": -1.3,
+          "tmax": 6.0,
+          "rain_mm": 0.0
+        }
+      ],
+      "weights": {
+        "tmin": {
+          "CMC GEM": {
+            "bias": -2.87,
+            "n": 100,
+            "weight": 0.108
+          },
+          "DWD ICON": {
+            "bias": 0.36,
+            "n": 100,
+            "weight": 0.282
+          },
+          "ECMWF AIFS": {
+            "bias": 1.27,
+            "n": 100,
+            "weight": 0.255
+          },
+          "ECMWF IFS": {
+            "bias": 0.42,
+            "n": 100,
+            "weight": 0.137
+          },
+          "NOAA GFS": {
+            "bias": 2.48,
+            "n": 100,
+            "weight": 0.108
+          },
+          "UKMO": {
+            "bias": 1.13,
+            "n": 100,
+            "weight": 0.111
+          }
+        },
+        "tmax": {
+          "CMC GEM": {
+            "bias": -0.53,
+            "n": 100,
+            "weight": 0.142
+          },
+          "DWD ICON": {
+            "bias": -0.71,
+            "n": 100,
+            "weight": 0.151
+          },
+          "ECMWF AIFS": {
+            "bias": -1.23,
+            "n": 100,
+            "weight": 0.208
+          },
+          "ECMWF IFS": {
+            "bias": -0.53,
+            "n": 100,
+            "weight": 0.144
+          },
+          "NOAA GFS": {
+            "bias": -0.09,
+            "n": 100,
+            "weight": 0.168
+          },
+          "UKMO": {
+            "bias": -1.01,
+            "n": 100,
+            "weight": 0.187
+          }
+        }
+      }
+    },
+    {
+      "date": "2027-01-02",
+      "lead": 5,
+      "tmin": -1.9,
+      "tmax": 8.2,
+      "tmin_range": [
+        -4.3,
+        0.9
+      ],
+      "tmax_range": [
+        6.1,
+        10.2
+      ],
+      "range_kind": "error80",
+      "adaptive": true,
+      "local_baseline": {
+        "name": "Eski yöntem: üç model medyanı",
+        "tmin": -0.7,
+        "tmax": 8.6
+      },
+      "rain_mm": 0.0,
+      "rain_range": [
+        0.0,
+        0.0
+      ],
+      "snow_cm": 0.0,
+      "precipitation_type": null,
+      "rain_probability": 0.0,
+      "frost_probability": 0.92,
+      "ensemble_members": 122,
+      "rain_event": false,
+      "frost_event": true,
+      "wind_kmh": null,
+      "wind_max_kmh": 7.0,
+      "gust_kmh": 9.0,
+      "wind_direction": "D",
+      "cloud": 37.0,
+      "weather": "Az bulutlu · gece don",
+      "confidence": "Düşük",
+      "model_count": 6,
+      "model_agreement": "Belirgin fark",
+      "reference": {
+        "name": "ECMWF IFS",
+        "tmin": -0.7,
+        "tmax": 8.6,
+        "rain_mm": 0.0
+      },
+      "models": [
+        {
+          "name": "ECMWF IFS",
+          "tmin": -0.7,
+          "tmax": 8.6,
+          "rain_mm": 0.0
+        },
+        {
+          "name": "ECMWF AIFS",
+          "tmin": -0.6,
+          "tmax": 6.9,
+          "rain_mm": 0.0
+        },
+        {
+          "name": "NOAA GFS",
+          "tmin": 3.4,
+          "tmax": 8.7,
+          "rain_mm": 0.0
+        },
+        {
+          "name": "DWD ICON",
+          "tmin": -2.0,
+          "tmax": 7.0,
+          "rain_mm": 0.0
+        },
+        {
+          "name": "CMC GEM",
+          "tmin": -7.3,
+          "tmax": 7.5,
+          "rain_mm": 0.0
+        },
+        {
+          "name": "UKMO",
+          "tmin": -0.7,
+          "tmax": 7.2,
+          "rain_mm": 0.0
+        }
+      ],
+      "weights": {
+        "tmin": {
+          "CMC GEM": {
+            "bias": -3.06,
+            "n": 100,
+            "weight": 0.106
+          },
+          "DWD ICON": {
+            "bias": 1.06,
+            "n": 100,
+            "weight": 0.192
+          },
+          "ECMWF AIFS": {
+            "bias": 1.36,
+            "n": 100,
+            "weight": 0.293
+          },
+          "ECMWF IFS": {
+            "bias": 0.37,
+            "n": 100,
+            "weight": 0.174
+          },
+          "NOAA GFS": {
+            "bias": 2.42,
+            "n": 100,
+            "weight": 0.12
+          },
+          "UKMO": {
+            "bias": 1.15,
+            "n": 100,
+            "weight": 0.114
+          }
+        },
+        "tmax": {
+          "CMC GEM": {
+            "bias": -0.59,
+            "n": 100,
+            "weight": 0.152
+          },
+          "DWD ICON": {
+            "bias": -0.15,
+            "n": 100,
+            "weight": 0.153
+          },
+          "ECMWF AIFS": {
+            "bias": -1.16,
+            "n": 100,
+            "weight": 0.218
+          },
+          "ECMWF IFS": {
+            "bias": -0.5,
+            "n": 100,
+            "weight": 0.17
+          },
+          "NOAA GFS": {
+            "bias": 0.02,
+            "n": 100,
+            "weight": 0.154
+          },
+          "UKMO": {
+            "bias": -0.78,
+            "n": 100,
+            "weight": 0.154
+          }
+        }
+      }
+    },
+    {
+      "date": "2027-01-03",
+      "lead": 6,
+      "tmin": -1.6,
+      "tmax": 8.2,
+      "tmin_range": [
+        -4.3,
+        1.5
+      ],
+      "tmax_range": [
+        5.8,
+        10.4
+      ],
+      "range_kind": "error80",
+      "adaptive": true,
+      "local_baseline": {
+        "name": "Eski yöntem: üç model medyanı",
+        "tmin": -0.3,
+        "tmax": 8.6
+      },
+      "rain_mm": 0.0,
+      "rain_range": [
+        0.0,
+        0.0
+      ],
+      "snow_cm": 0.0,
+      "precipitation_type": null,
+      "rain_probability": 0.01,
+      "frost_probability": 0.89,
+      "ensemble_members": 122,
+      "rain_event": false,
+      "frost_event": true,
+      "wind_kmh": null,
+      "wind_max_kmh": 6.0,
+      "gust_kmh": 9.0,
+      "wind_direction": "D",
+      "cloud": 30.0,
+      "weather": "Az bulutlu · gece don",
+      "confidence": "Düşük",
+      "model_count": 6,
+      "model_agreement": "Belirgin fark",
+      "reference": {
+        "name": "ECMWF IFS",
+        "tmin": -0.3,
+        "tmax": 8.8,
+        "rain_mm": 0.0
+      },
+      "models": [
+        {
+          "name": "ECMWF IFS",
+          "tmin": -0.3,
+          "tmax": 8.8,
+          "rain_mm": 0.0
+        },
+        {
+          "name": "ECMWF AIFS",
+          "tmin": 0.1,
+          "tmax": 8.1,
+          "rain_mm": 0.0
+        },
+        {
+          "name": "NOAA GFS",
+          "tmin": 2.6,
+          "tmax": 8.6,
+          "rain_mm": 0.0
+        },
+        {
+          "name": "DWD ICON",
+          "tmin": -2.6,
+          "tmax": 7.5,
+          "rain_mm": 0.0
+        },
+        {
+          "name": "CMC GEM",
+          "tmin": -8.6,
+          "tmax": 6.8,
+          "rain_mm": 0.0
+        },
+        {
+          "name": "UKMO",
+          "tmin": -0.0,
+          "tmax": 6.5,
+          "rain_mm": 0.0
+        }
+      ],
+      "weights": {
+        "tmin": {
+          "CMC GEM": {
+            "bias": -3.65,
+            "n": 100,
+            "weight": 0.125
+          },
+          "DWD ICON": {
+            "bias": 0.75,
+            "n": 100,
+            "weight": 0.161
+          },
+          "ECMWF AIFS": {
+            "bias": 1.3,
+            "n": 100,
+            "weight": 0.308
+          },
+          "ECMWF IFS": {
+            "bias": -0.01,
+            "n": 100,
+            "weight": 0.166
+          },
+          "NOAA GFS": {
+            "bias": 2.12,
+            "n": 100,
+            "weight": 0.125
+          },
+          "UKMO": {
+            "bias": 0.79,
+            "n": 100,
+            "weight": 0.116
+          }
+        },
+        "tmax": {
+          "CMC GEM": {
+            "bias": -0.76,
+            "n": 100,
+            "weight": 0.16
+          },
+          "DWD ICON": {
+            "bias": -0.1,
+            "n": 100,
+            "weight": 0.174
+          },
+          "ECMWF AIFS": {
+            "bias": -1.14,
+            "n": 100,
+            "weight": 0.18
+          },
+          "ECMWF IFS": {
+            "bias": -0.44,
+            "n": 100,
+            "weight": 0.185
+          },
+          "NOAA GFS": {
+            "bias": 0.42,
+            "n": 100,
+            "weight": 0.128
+          },
+          "UKMO": {
+            "bias": -0.63,
+            "n": 100,
+            "weight": 0.172
+          }
+        }
+      }
+    },
+    {
+      "date": "2027-01-04",
+      "lead": 7,
+      "tmin": -1.5,
+      "tmax": 8.2,
+      "tmin_range": [
+        -4.2,
+        1.9
+      ],
+      "tmax_range": [
+        5.7,
+        11.0
+      ],
+      "range_kind": "error80",
+      "adaptive": true,
+      "local_baseline": {
+        "name": "Eski yöntem: üç model medyanı",
+        "tmin": 0.8,
+        "tmax": 7.5
+      },
+      "rain_mm": 0.0,
+      "rain_range": [
+        0.0,
+        1.5
+      ],
+      "snow_cm": 0.0,
+      "precipitation_type": null,
+      "rain_probability": 0.03,
+      "frost_probability": 0.95,
+      "ensemble_members": 82,
+      "rain_event": false,
+      "frost_event": true,
+      "wind_kmh": null,
+      "wind_max_kmh": 6.0,
+      "gust_kmh": 13.0,
+      "wind_direction": "KD",
+      "cloud": 12.0,
+      "weather": "Açık · gece don",
+      "confidence": "Düşük",
+      "model_count": 4,
+      "model_agreement": "Belirgin fark",
+      "reference": {
+        "name": "ECMWF IFS",
+        "tmin": -0.4,
+        "tmax": 9.2,
+        "rain_mm": 0.0
+      },
+      "models": [
+        {
+          "name": "ECMWF IFS",
+          "tmin": -0.4,
+          "tmax": 9.2,
+          "rain_mm": 0.0
+        },
+        {
+          "name": "ECMWF AIFS",
+          "tmin": -0.8,
+          "tmax": 7.4,
+          "rain_mm": 0.0
+        },
+        {
+          "name": "NOAA GFS",
+          "tmin": 2.0,
+          "tmax": 5.8,
+          "rain_mm": 1.5
+        },
+        {
+          "name": "CMC GEM",
+          "tmin": -8.7,
+          "tmax": 7.2,
+          "rain_mm": 0.0
+        }
+      ],
+      "weights": {
+        "tmin": {
+          "CMC GEM": {
+            "bias": -4.02,
+            "n": 100,
+            "weight": 0.166
+          },
+          "ECMWF AIFS": {
+            "bias": 0.93,
+            "n": 100,
+            "weight": 0.408
+          },
+          "ECMWF IFS": {
+            "bias": -0.38,
+            "n": 100,
+            "weight": 0.252
+          },
+          "NOAA GFS": {
+            "bias": 1.79,
+            "n": 100,
+            "weight": 0.174
+          }
+        },
+        "tmax": {
+          "CMC GEM": {
+            "bias": -0.88,
+            "n": 100,
+            "weight": 0.258
+          },
+          "ECMWF AIFS": {
+            "bias": -1.18,
+            "n": 100,
+            "weight": 0.289
+          },
+          "ECMWF IFS": {
+            "bias": -0.62,
+            "n": 100,
+            "weight": 0.275
+          },
+          "NOAA GFS": {
+            "bias": 0.48,
+            "n": 100,
+            "weight": 0.179
+          }
+        }
+      }
+    }
+  ]
+}

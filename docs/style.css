@@ -25,3 +25,10 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 .current-main .current-condition:first-child{font-size:.95rem;color:#d9eaf4}.current-fact:last-child strong{font-size:.88rem}.current-body>.current-time{margin-top:12px}.current-weather .current-source a{color:#ffe0b5}
 
 #backup-forecast[hidden]{display:none}.backup-day{border:1px solid var(--line);background:var(--soft);padding:12px;border-radius:12px;min-width:0}.backup-day small{display:block;color:var(--muted)}#backup-forecast .forecast-grid{margin:15px 0}#backup-forecast h2{font-size:1.5rem}
+
+/* 2.0 — location choice, today strip, six models */
+:root{--model4:#0f7a5a;--model5:#7a5a12;--model6:#b0357c}
+:root[data-theme=dark]{--model4:#7fdcb8;--model5:#e3c46f;--model6:#ff9fd0}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){--model4:#7fdcb8;--model5:#e3c46f;--model6:#ff9fd0}}
+.places{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}.place{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid #b1c4e6;background:#13264480;color:#f4faff;font-weight:650;cursor:pointer}.place[aria-pressed=true]{background:#ffe4c4;color:#34263a;border-color:#ffe4c4}.place-note{font-size:.83rem;color:#dbe8f5;max-width:52ch}
+.today{display:flex;align-items:center;gap:12px;margin:14px 0 0}.today:empty{display:none}.today .weather-icon{margin:0;flex-shrink:0}.today small,.today strong,.today span{display:block}.today small{color:#dbe8f5}.today strong{font-size:1.6rem;line-height:1.15;letter-spacing:-.03em}

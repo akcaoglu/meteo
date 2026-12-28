@@ -1,0 +1,106 @@
+{
+  "model": "CMC GEM",
+  "point": "LTAC",
+  "retrieved_at": "2026-12-28T14:34:23.284673+03:00",
+  "run_initialized_at": null,
+  "kind": "prospective_live_api_snapshot",
+  "source_url": "https://open-meteo.com/",
+  "days": [
+    {
+      "date": "2026-12-28",
+      "lead": 0,
+      "tmin": 2.2,
+      "tmax": 7.8,
+      "rain_mm": 2.1,
+      "snow_cm": 0.0,
+      "wind_kmh": 7.9,
+      "gust_kmh": 13.3,
+      "wind_deg": 11.0,
+      "cloud": 80.0
+    },
+    {
+      "date": "2026-12-29",
+      "lead": 1,
+      "tmin": -3.3,
+      "tmax": 3.8,
+      "rain_mm": 0.7,
+      "snow_cm": 0.0,
+      "wind_kmh": 12.6,
+      "gust_kmh": 20.5,
+      "wind_deg": 245.0,
+      "cloud": 73.0
+    },
+    {
+      "date": "2026-12-30",
+      "lead": 2,
+      "tmin": -7.3,
+      "tmax": 3.2,
+      "rain_mm": 0.0,
+      "snow_cm": 0.0,
+      "wind_kmh": 8.3,
+      "gust_kmh": 11.5,
+      "wind_deg": 234.0,
+      "cloud": 27.0
+    },
+    {
+      "date": "2026-12-31",
+      "lead": 3,
+      "tmin": -7.7,
+      "tmax": 4.2,
+      "rain_mm": 0.0,
+      "snow_cm": 0.0,
+      "wind_kmh": 8.6,
+      "gust_kmh": 13.3,
+      "wind_deg": 245.0,
+      "cloud": 19.0
+    },
+    {
+      "date": "2027-01-01",
+      "lead": 4,
+      "tmin": -8.8,
+      "tmax": 6.2,
+      "rain_mm": 0.0,
+      "snow_cm": 0.0,
+      "wind_kmh": 10.4,
+      "gust_kmh": 16.6,
+      "wind_deg": 10.0,
+      "cloud": 4.0
+    },
+    {
+      "date": "2027-01-02",
+      "lead": 5,
+      "tmin": -7.3,
+      "tmax": 7.5,
+      "rain_mm": 0.0,
+      "snow_cm": 0.0,
+      "wind_kmh": 7.2,
+      "gust_kmh": 10.4,
+      "wind_deg": 55.0,
+      "cloud": 5.0
+    },
+    {
+      "date": "2027-01-03",
+      "lead": 6,
+      "tmin": -8.6,
+      "tmax": 6.8,
+      "rain_mm": 0.0,
+      "snow_cm": 0.0,
+      "wind_kmh": 6.5,
+      "gust_kmh": 7.6,
+      "wind_deg": 57.0,
+      "cloud": 32.0
+    },
+    {
+      "date": "2027-01-04",
+      "lead": 7,
+      "tmin": -8.7,
+      "tmax": 7.2,
+      "rain_mm": 0.0,
+      "snow_cm": 0.0,
+      "wind_kmh": 8.6,
+      "gust_kmh": 12.6,
+      "wind_deg": 57.0,
+      "cloud": 8.0
+    }
+  ]
+}

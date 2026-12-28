@@ -1,15 +1,19 @@
 # METEO
 
-Ankara ve özellikle Çankaya için **deneysel, amatör bir meteoroloji projesi**. Günlük hava tahmini ve tahminlerin gerçekleşen ölçümlerle karşılaştırılması.
+Ankara için **deneysel, amatör bir meteoroloji projesi**: her gün yedi günlük tahmin, her tahmin için gerçek ölçümle sınama.
 
 **[Web sitesini aç →](https://akcaoglu.github.io/meteo/)**
 
-[Son rapor](reports/2026/12/2026-12-28.md) · [Rapor arşivi](reports/README.md) · [Tahmin başarısı](https://akcaoglu.github.io/meteo/#performance)
+[Son rapor](reports/2026/12/2026-12-28-update.md) · [Rapor arşivi](reports/README.md) · [Tahmin başarısı](https://akcaoglu.github.io/meteo/#performance)
 
-Günlük otomatik yayın hedefi: 06.30 (Türkiye saati).
+| Nokta | Tahmin | Ölçümle sınama |
+|---|---|---|
+| Çankaya | Altı modelin ortancası | Yok: kamuya açık ölçüm bulunmuyor |
+| Ankara Bölge (WMO 17130, yaklaşık 6 km) | İstasyona göre düzeltilmiş | Var, yaklaşık beş gün gecikmeli |
+| Esenboğa (LTAC, yaklaşık 28 km) | İstasyona göre düzeltilmiş | Var, günlük |
 
-[Yöntem](METHODOLOGY.md) · [Kaynaklar](SOURCES.md) · [Doğrulama](verification/README.md) · [Açık veri](data/README.md) · [Değişiklikler](CHANGELOG.md)
+[Yöntem](METHODOLOGY.md) · [Kaynaklar](SOURCES.md) · [Doğrulama](verification/README.md) · [Açık veri](data/README.md) · [Zamanlayıcı](ops/README.md) · [Değişiklikler](CHANGELOG.md)
 
-METEO yapay zeka desteğiyle yürütülür; resmi meteoroloji hizmeti değildir. Önemli kararlar ve tehlikeli hava koşullarında [Meteoroloji Genel Müdürlüğünün](https://www.mgm.gov.tr/) güncel tahmin ve uyarılarını esas alın.
+Hedef yayın saati 06.30 (Türkiye). Sistem GitHub Actions üzerinde çalışır; kişisel sunucu veya yapay zekâ servisi gerekmez.
 
-Otomatik tahmin, ölçüm ve öğrenme: GitHub Actions. ChatGPT veya kişisel sunucu gerekmez.
+METEO resmi meteoroloji hizmeti değildir. Önemli kararlarda ve tehlikeli hava koşullarında [Meteoroloji Genel Müdürlüğünün](https://www.mgm.gov.tr/) tahmin ve uyarılarını esas alın.

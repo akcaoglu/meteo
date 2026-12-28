@@ -1,3 +1,3 @@
-# Günlük gözlem özetleri
+# Çankaya ölçümleri
 
-Henüz doğrulanabilir, yeniden yayımlanmasına izin verilen tamamlanmış günlük gözlem bulunmuyor. [Veri sözleşmesi](../README.md). İstasyon kimlikleri ve ham paketler yayımlanmaz.
+Çankaya noktası için kamuya açık ölçüm bulunmadığından bu klasör boştur. İstasyon ölçümleri `../reference/observations/` altındadır.

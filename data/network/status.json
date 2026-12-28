@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-28T14:31:14.645947+03:00",
+  "checked_at": "2026-12-28T15:03:09.812843+03:00",
   "districts": [
     "Akyurt",
     "Altındağ",
@@ -32,7 +32,7 @@
     {
       "id": "17070",
       "wmo": "17070",
-      "name": "BOLU",
+      "name": "Bolu",
       "latitude": 40.733,
       "longitude": 31.6,
       "elevation": 743.0,
@@ -43,27 +43,55 @@
       "sources": [
         {
           "source": "Meteostat",
-          "error": "missing time column"
+          "n": 1006
         },
         {
-          "source": "NOAA ISD",
-          "error": "missing ISD fields"
+          "source": "NOAA GHCNh",
+          "n": 817
         },
         {
           "source": "NOAA GHCN-Daily",
-          "error": "TypeError"
+          "n_days": 82
         }
       ],
-      "sample_count": 0,
-      "qc_days": 0,
-      "latest": null,
-      "parameters": [],
-      "status": "no_observations"
+      "sample_count": 1006,
+      "qc_days": 39,
+      "latest": {
+        "time": "2026-12-27T18:00:00+00:00",
+        "values": {
+          "temp": 5.1,
+          "rhum": 95.0,
+          "wspd": 0.0,
+          "wdir": 0.0,
+          "pres": 1010.4,
+          "cldc": 8.0
+        },
+        "sources": {
+          "temp": "Meteostat/dwd_poi",
+          "rhum": "Meteostat/dwd_poi",
+          "wspd": "Meteostat/dwd_poi",
+          "wdir": "Meteostat/dwd_poi",
+          "pres": "Meteostat/dwd_poi",
+          "cldc": "Meteostat/dwd_poi"
+        }
+      },
+      "parameters": [
+        "cldc",
+        "dwpt",
+        "prcp",
+        "pres",
+        "rhum",
+        "snwd",
+        "temp",
+        "wdir",
+        "wspd"
+      ],
+      "status": "available"
     },
     {
       "id": "17072",
       "wmo": "17072",
-      "name": "DUZCE",
+      "name": "Düzce",
       "latitude": 40.833,
       "longitude": 31.167,
       "elevation": 146.0,
@@ -74,15 +102,15 @@
       "sources": [
         {
           "source": "Meteostat",
-          "error": "HTTPError"
+          "error": "HTTPError 404"
         },
         {
-          "source": "NOAA ISD",
-          "error": "missing ISD fields"
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
         },
         {
           "source": "NOAA GHCN-Daily",
-          "error": "HTTPError"
+          "error": "HTTPError 404"
         }
       ],
       "sample_count": 0,
@@ -94,7 +122,7 @@
     {
       "id": "17080",
       "wmo": "17080",
-      "name": "CANKIRI",
+      "name": "Çankırı",
       "latitude": 40.6,
       "longitude": 33.617,
       "elevation": 751.0,
@@ -105,27 +133,54 @@
       "sources": [
         {
           "source": "Meteostat",
-          "error": "missing time column"
+          "n": 819
         },
         {
-          "source": "NOAA ISD",
-          "error": "missing ISD fields"
+          "source": "NOAA GHCNh",
+          "n": 819
         },
         {
           "source": "NOAA GHCN-Daily",
-          "error": "TypeError"
+          "n_days": 82
         }
       ],
-      "sample_count": 0,
-      "qc_days": 0,
-      "latest": null,
-      "parameters": [],
-      "status": "no_observations"
+      "sample_count": 819,
+      "qc_days": 32,
+      "latest": {
+        "time": "2026-12-23T19:00:00+00:00",
+        "values": {
+          "temp": 0.3,
+          "rhum": 92.0,
+          "wspd": 3.6,
+          "wdir": 50.0,
+          "pres": 1026.7,
+          "dwpt": -0.8
+        },
+        "sources": {
+          "temp": "NOAA/GHCNh",
+          "rhum": "NOAA/GHCNh",
+          "wspd": "NOAA/GHCNh",
+          "wdir": "NOAA/GHCNh",
+          "pres": "NOAA/GHCNh",
+          "dwpt": "NOAA/GHCNh"
+        }
+      },
+      "parameters": [
+        "dwpt",
+        "prcp",
+        "pres",
+        "rhum",
+        "snwd",
+        "temp",
+        "wdir",
+        "wspd"
+      ],
+      "status": "available"
     },
     {
       "id": "17118",
       "wmo": "17118",
-      "name": "SIVRIHISAR",
+      "name": "Sivrihisar",
       "latitude": 39.451,
       "longitude": 31.365,
       "elevation": 970.8,
@@ -136,15 +191,15 @@
       "sources": [
         {
           "source": "Meteostat",
-          "error": "HTTPError"
+          "error": "HTTPError 404"
         },
         {
-          "source": "NOAA ISD",
-          "error": "missing ISD fields"
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
         },
         {
           "source": "NOAA GHCN-Daily",
-          "error": "HTTPError"
+          "error": "HTTPError 404"
         }
       ],
       "sample_count": 0,
@@ -175,15 +230,15 @@
         },
         {
           "source": "Meteostat",
-          "error": "HTTPError"
+          "error": "HTTPError 404"
         },
         {
-          "source": "NOAA ISD",
-          "error": "missing ISD fields"
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
         },
         {
           "source": "NOAA GHCN-Daily",
-          "error": "HTTPError"
+          "error": "HTTPError 404"
         }
       ],
       "sample_count": 0,
@@ -210,41 +265,46 @@
         },
         {
           "source": "IEM",
-          "n": 1585
+          "n": 1587
         },
         {
           "source": "Meteostat",
-          "error": "missing time column"
+          "n": 1063
         },
         {
-          "source": "NOAA ISD",
-          "error": "missing ISD fields"
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
         },
         {
           "source": "NOAA GHCN-Daily",
-          "error": "HTTPError"
+          "error": "HTTPError 404"
         }
       ],
-      "sample_count": 1586,
+      "sample_count": 2649,
       "qc_days": 45,
       "latest": {
-        "time": "2026-12-28T11:20:00+00:00",
+        "time": "2026-12-28T11:50:00+00:00",
         "values": {
           "temp": 7.0,
-          "dwpt": 4.0,
-          "wspd": 11.11,
-          "wdir": 20.0
+          "dwpt": 5.0,
+          "wspd": 9.26,
+          "wdir": 40.0,
+          "rhum": 87.08
         },
         "sources": {
-          "temp": "NOAA/AWC METAR",
-          "dwpt": "NOAA/AWC METAR",
-          "wspd": "NOAA/AWC METAR",
-          "wdir": "NOAA/AWC METAR"
+          "temp": "IEM/METAR",
+          "dwpt": "IEM/METAR",
+          "wspd": "IEM/METAR",
+          "wdir": "IEM/METAR",
+          "rhum": "IEM/METAR"
         }
       },
       "parameters": [
+        "cldc",
         "dwpt",
+        "pres",
         "rhum",
+        "snwd",
         "temp",
         "wdir",
         "wpgt",
@@ -270,30 +330,47 @@
         },
         {
           "source": "IEM",
-          "error": "HTTPError"
-        },
-        {
-          "source": "IEM temperature",
-          "error": "HTTPError"
+          "n": 0
         },
         {
           "source": "Meteostat",
-          "error": "missing time column"
+          "n": 321
         },
         {
-          "source": "NOAA ISD",
-          "error": "missing ISD fields"
+          "source": "NOAA GHCNh",
+          "n": 321
         },
         {
           "source": "NOAA GHCN-Daily",
-          "error": "HTTPError"
+          "error": "HTTPError 404"
         }
       ],
-      "sample_count": 0,
+      "sample_count": 321,
       "qc_days": 0,
-      "latest": null,
-      "parameters": [],
-      "status": "no_observations"
+      "latest": {
+        "time": "2026-12-23T18:00:00+00:00",
+        "values": {
+          "temp": 2.4,
+          "rhum": 90.0,
+          "dwpt": 1.0
+        },
+        "sources": {
+          "temp": "NOAA/GHCNh",
+          "rhum": "NOAA/GHCNh",
+          "dwpt": "NOAA/GHCNh"
+        }
+      },
+      "parameters": [
+        "dwpt",
+        "prcp",
+        "pres",
+        "rhum",
+        "snwd",
+        "temp",
+        "wdir",
+        "wspd"
+      ],
+      "status": "available"
     },
     {
       "id": "17130",
@@ -309,22 +386,49 @@
       "sources": [
         {
           "source": "Meteostat",
-          "error": "missing time column"
+          "n": 835
         },
         {
-          "source": "NOAA ISD",
-          "error": "missing ISD fields"
+          "source": "NOAA GHCNh",
+          "n": 835
         },
         {
           "source": "NOAA GHCN-Daily",
-          "error": "TypeError"
+          "n_days": 81
         }
       ],
-      "sample_count": 0,
-      "qc_days": 0,
-      "latest": null,
-      "parameters": [],
-      "status": "no_observations"
+      "sample_count": 835,
+      "qc_days": 35,
+      "latest": {
+        "time": "2026-12-23T19:00:00+00:00",
+        "values": {
+          "temp": 3.5,
+          "rhum": 85.0,
+          "wspd": 7.56,
+          "wdir": 50.0,
+          "pres": 1024.7,
+          "dwpt": 1.2
+        },
+        "sources": {
+          "temp": "NOAA/GHCNh",
+          "rhum": "NOAA/GHCNh",
+          "wspd": "NOAA/GHCNh",
+          "wdir": "NOAA/GHCNh",
+          "pres": "NOAA/GHCNh",
+          "dwpt": "NOAA/GHCNh"
+        }
+      },
+      "parameters": [
+        "dwpt",
+        "prcp",
+        "pres",
+        "rhum",
+        "snwd",
+        "temp",
+        "wdir",
+        "wspd"
+      ],
+      "status": "available"
     },
     {
       "id": "LTAB",
@@ -348,27 +452,46 @@
         },
         {
           "source": "Meteostat",
-          "error": "HTTPError"
+          "error": "HTTPError 404"
         },
         {
-          "source": "NOAA ISD",
-          "error": "missing ISD fields"
+          "source": "NOAA GHCNh",
+          "n": 323
         },
         {
           "source": "NOAA GHCN-Daily",
-          "error": "HTTPError"
+          "error": "HTTPError 404"
         }
       ],
-      "sample_count": 0,
+      "sample_count": 323,
       "qc_days": 0,
-      "latest": null,
-      "parameters": [],
-      "status": "no_observations"
+      "latest": {
+        "time": "2026-12-23T18:00:00+00:00",
+        "values": {
+          "temp": 3.0,
+          "dwpt": 0.5,
+          "rhum": 84.0
+        },
+        "sources": {
+          "temp": "NOAA/GHCNh",
+          "dwpt": "NOAA/GHCNh",
+          "rhum": "NOAA/GHCNh"
+        }
+      },
+      "parameters": [
+        "dwpt",
+        "pres",
+        "rhum",
+        "temp",
+        "wdir",
+        "wspd"
+      ],
+      "status": "available"
     },
     {
       "id": "17135",
       "wmo": "17135",
-      "name": "KIRIKKALE",
+      "name": "Kırıkkale",
       "latitude": 39.85,
       "longitude": 33.517,
       "elevation": 748.0,
@@ -379,27 +502,52 @@
       "sources": [
         {
           "source": "Meteostat",
-          "error": "HTTPError"
+          "error": "HTTPError 404"
         },
         {
-          "source": "NOAA ISD",
-          "error": "missing ISD fields"
+          "source": "NOAA GHCNh",
+          "n": 826
         },
         {
           "source": "NOAA GHCN-Daily",
-          "error": "HTTPError"
+          "error": "HTTPError 404"
         }
       ],
-      "sample_count": 0,
-      "qc_days": 0,
-      "latest": null,
-      "parameters": [],
-      "status": "no_observations"
+      "sample_count": 826,
+      "qc_days": 32,
+      "latest": {
+        "time": "2026-12-23T19:00:00+00:00",
+        "values": {
+          "temp": -0.5,
+          "dwpt": -1.1,
+          "rhum": 96.0,
+          "wspd": 3.6,
+          "wdir": 150.0,
+          "pres": 1028.2
+        },
+        "sources": {
+          "temp": "NOAA/GHCNh",
+          "dwpt": "NOAA/GHCNh",
+          "rhum": "NOAA/GHCNh",
+          "wspd": "NOAA/GHCNh",
+          "wdir": "NOAA/GHCNh",
+          "pres": "NOAA/GHCNh"
+        }
+      },
+      "parameters": [
+        "dwpt",
+        "pres",
+        "rhum",
+        "temp",
+        "wdir",
+        "wspd"
+      ],
+      "status": "available"
     },
     {
       "id": "17160",
       "wmo": "17160",
-      "name": "KIRSEHIR",
+      "name": "Kırşehir",
       "latitude": 39.15,
       "longitude": 34.167,
       "elevation": 1007.0,
@@ -410,27 +558,51 @@
       "sources": [
         {
           "source": "Meteostat",
-          "error": "missing time column"
+          "n": 834
         },
         {
-          "source": "NOAA ISD",
-          "error": "missing ISD fields"
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
         },
         {
           "source": "NOAA GHCN-Daily",
-          "error": "TypeError"
+          "n_days": 82
         }
       ],
-      "sample_count": 0,
-      "qc_days": 0,
-      "latest": null,
-      "parameters": [],
-      "status": "no_observations"
+      "sample_count": 834,
+      "qc_days": 33,
+      "latest": {
+        "time": "2026-12-23T19:00:00+00:00",
+        "values": {
+          "temp": 2.3,
+          "rhum": 75.0,
+          "wspd": 7.6,
+          "wdir": 120.0,
+          "pres": 1024.7
+        },
+        "sources": {
+          "temp": "Meteostat/ghcnh",
+          "rhum": "Meteostat/ghcnh",
+          "wspd": "Meteostat/ghcnh",
+          "wdir": "Meteostat/ghcnh",
+          "pres": "Meteostat/ghcnh"
+        }
+      },
+      "parameters": [
+        "prcp",
+        "pres",
+        "rhum",
+        "snwd",
+        "temp",
+        "wdir",
+        "wspd"
+      ],
+      "status": "available"
     },
     {
       "id": "17190",
       "wmo": "17190",
-      "name": "AFYON",
+      "name": "Afyon",
       "latitude": 38.726,
       "longitude": 30.601,
       "elevation": 1008.9,
@@ -441,27 +613,49 @@
       "sources": [
         {
           "source": "Meteostat",
-          "error": "missing time column"
+          "n": 843
         },
         {
-          "source": "NOAA ISD",
-          "error": "missing ISD fields"
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
         },
         {
           "source": "NOAA GHCN-Daily",
           "n_days": 0
         }
       ],
-      "sample_count": 0,
-      "qc_days": 0,
-      "latest": null,
-      "parameters": [],
-      "status": "no_observations"
+      "sample_count": 843,
+      "qc_days": 35,
+      "latest": {
+        "time": "2026-12-23T19:00:00+00:00",
+        "values": {
+          "temp": 5.3,
+          "rhum": 77.0,
+          "wspd": 1.8,
+          "wdir": 160.0
+        },
+        "sources": {
+          "temp": "Meteostat/ghcnh",
+          "rhum": "Meteostat/ghcnh",
+          "wspd": "Meteostat/ghcnh",
+          "wdir": "Meteostat/ghcnh"
+        }
+      },
+      "parameters": [
+        "prcp",
+        "pres",
+        "rhum",
+        "snwd",
+        "temp",
+        "wdir",
+        "wspd"
+      ],
+      "status": "available"
     },
     {
       "id": "17191",
       "wmo": "17191",
-      "name": "CIHANBEYLI",
+      "name": "Cihanbeyli",
       "latitude": 38.65,
       "longitude": 32.95,
       "elevation": 969.0,
@@ -472,15 +666,15 @@
       "sources": [
         {
           "source": "Meteostat",
-          "error": "HTTPError"
+          "error": "HTTPError 404"
         },
         {
-          "source": "NOAA ISD",
-          "error": "missing ISD fields"
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
         },
         {
           "source": "NOAA GHCN-Daily",
-          "error": "HTTPError"
+          "error": "HTTPError 404"
         }
       ],
       "sample_count": 0,
@@ -492,7 +686,7 @@
     {
       "id": "17194",
       "wmo": "17194",
-      "name": "KAPADOKYA",
+      "name": "Kapadokya",
       "latitude": 38.772,
       "longitude": 34.535,
       "elevation": 944.9,
@@ -503,15 +697,15 @@
       "sources": [
         {
           "source": "Meteostat",
-          "error": "HTTPError"
+          "error": "HTTPError 404"
         },
         {
-          "source": "NOAA ISD",
-          "error": "missing ISD fields"
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
         },
         {
           "source": "NOAA GHCN-Daily",
-          "error": "HTTPError"
+          "error": "HTTPError 404"
         }
       ],
       "sample_count": 0,
@@ -533,15 +727,15 @@
       "sources": [
         {
           "source": "Meteostat",
-          "error": "HTTPError"
+          "error": "HTTPError 404"
         },
         {
-          "source": "NOAA ISD",
-          "error": "missing ISD fields"
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
         },
         {
           "source": "NOAA GHCN-Daily",
-          "error": "HTTPError"
+          "error": "HTTPError 404"
         }
       ],
       "sample_count": 0,
@@ -563,15 +757,15 @@
       "sources": [
         {
           "source": "Meteostat",
-          "error": "HTTPError"
+          "error": "HTTPError 404"
         },
         {
-          "source": "NOAA ISD",
-          "error": "missing ISD fields"
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
         },
         {
           "source": "NOAA GHCN-Daily",
-          "error": "HTTPError"
+          "error": "HTTPError 404"
         }
       ],
       "sample_count": 0,
@@ -593,15 +787,15 @@
       "sources": [
         {
           "source": "Meteostat",
-          "error": "HTTPError"
+          "error": "HTTPError 404"
         },
         {
-          "source": "NOAA ISD",
-          "error": "missing ISD fields"
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
         },
         {
           "source": "NOAA GHCN-Daily",
-          "error": "HTTPError"
+          "error": "HTTPError 404"
         }
       ],
       "sample_count": 0,
@@ -623,15 +817,15 @@
       "sources": [
         {
           "source": "Meteostat",
-          "error": "HTTPError"
+          "error": "HTTPError 404"
         },
         {
-          "source": "NOAA ISD",
-          "error": "missing ISD fields"
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
         },
         {
           "source": "NOAA GHCN-Daily",
-          "error": "HTTPError"
+          "error": "HTTPError 404"
         }
       ],
       "sample_count": 0,
@@ -653,15 +847,15 @@
       "sources": [
         {
           "source": "Meteostat",
-          "error": "HTTPError"
+          "error": "HTTPError 404"
         },
         {
-          "source": "NOAA ISD",
-          "error": "missing ISD fields"
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
         },
         {
           "source": "NOAA GHCN-Daily",
-          "error": "HTTPError"
+          "error": "HTTPError 404"
         }
       ],
       "sample_count": 0,
@@ -683,15 +877,15 @@
       "sources": [
         {
           "source": "Meteostat",
-          "error": "HTTPError"
+          "error": "HTTPError 404"
         },
         {
-          "source": "NOAA ISD",
-          "error": "missing ISD fields"
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
         },
         {
           "source": "NOAA GHCN-Daily",
-          "error": "HTTPError"
+          "error": "HTTPError 404"
         }
       ],
       "sample_count": 0,
@@ -713,15 +907,15 @@
       "sources": [
         {
           "source": "Meteostat",
-          "error": "HTTPError"
+          "error": "HTTPError 404"
         },
         {
-          "source": "NOAA ISD",
-          "error": "missing ISD fields"
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
         },
         {
           "source": "NOAA GHCN-Daily",
-          "error": "HTTPError"
+          "error": "HTTPError 404"
         }
       ],
       "sample_count": 0,
@@ -743,15 +937,15 @@
       "sources": [
         {
           "source": "Meteostat",
-          "error": "HTTPError"
+          "error": "HTTPError 404"
         },
         {
-          "source": "NOAA ISD",
-          "error": "missing ISD fields"
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
         },
         {
           "source": "NOAA GHCN-Daily",
-          "error": "HTTPError"
+          "error": "HTTPError 404"
         }
       ],
       "sample_count": 0,
@@ -773,15 +967,15 @@
       "sources": [
         {
           "source": "Meteostat",
-          "error": "HTTPError"
+          "error": "HTTPError 404"
         },
         {
-          "source": "NOAA ISD",
-          "error": "missing ISD fields"
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
         },
         {
           "source": "NOAA GHCN-Daily",
-          "error": "HTTPError"
+          "error": "HTTPError 404"
         }
       ],
       "sample_count": 0,
@@ -803,15 +997,15 @@
       "sources": [
         {
           "source": "Meteostat",
-          "error": "HTTPError"
+          "error": "HTTPError 404"
         },
         {
-          "source": "NOAA ISD",
-          "error": "missing ISD fields"
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
         },
         {
           "source": "NOAA GHCN-Daily",
-          "error": "HTTPError"
+          "error": "HTTPError 404"
         }
       ],
       "sample_count": 0,
@@ -833,15 +1027,15 @@
       "sources": [
         {
           "source": "Meteostat",
-          "error": "HTTPError"
+          "error": "HTTPError 404"
         },
         {
-          "source": "NOAA ISD",
-          "error": "missing ISD fields"
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
         },
         {
           "source": "NOAA GHCN-Daily",
-          "error": "HTTPError"
+          "error": "HTTPError 404"
         }
       ],
       "sample_count": 0,
@@ -863,15 +1057,15 @@
       "sources": [
         {
           "source": "Meteostat",
-          "error": "HTTPError"
+          "error": "HTTPError 404"
         },
         {
-          "source": "NOAA ISD",
-          "error": "missing ISD fields"
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
         },
         {
           "source": "NOAA GHCN-Daily",
-          "error": "HTTPError"
+          "error": "HTTPError 404"
         }
       ],
       "sample_count": 0,
@@ -893,15 +1087,15 @@
       "sources": [
         {
           "source": "Meteostat",
-          "error": "HTTPError"
+          "error": "HTTPError 404"
         },
         {
-          "source": "NOAA ISD",
-          "error": "missing ISD fields"
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
         },
         {
           "source": "NOAA GHCN-Daily",
-          "error": "HTTPError"
+          "error": "HTTPError 404"
         }
       ],
       "sample_count": 0,
@@ -923,15 +1117,15 @@
       "sources": [
         {
           "source": "Meteostat",
-          "error": "HTTPError"
+          "error": "HTTPError 404"
         },
         {
-          "source": "NOAA ISD",
-          "error": "missing ISD fields"
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
         },
         {
           "source": "NOAA GHCN-Daily",
-          "error": "HTTPError"
+          "error": "HTTPError 404"
         }
       ],
       "sample_count": 0,
@@ -941,6 +1135,6 @@
       "status": "no_observations"
     }
   ],
-  "source": "Meteostat CC BY 4.0; NOAA NCEI; IEM METAR",
+  "source": "Meteostat CC BY 4.0; NOAA NCEI (GHCNh, GHCN-Daily); IEM METAR",
   "scope": "known Ankara stations and regional bounding box candidates"
 }

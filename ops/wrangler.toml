@@ -1,0 +1,8 @@
+name = "meteo-scheduler"
+main = "scheduler-worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+[triggers]
+# UTC. 03.12 = 06.12 Istanbul: daily forecast. Hourly: live data and watchdog.
+crons = ["12 3 * * *", "20 * * * *"]

@@ -3,7 +3,7 @@ import json, math, csv, io
 from datetime import datetime, timedelta, timezone
 from reference_collect import ROOT, get, number, IEM, write
 UTC=timezone.utc
-STATIONS=("LTAD","LTAC")
+STATIONS=("LTAC",)
 def bounded(value,lo,hi):
     v=number(value)
     return v if v is not None and lo<=v<=hi else None

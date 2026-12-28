@@ -1,6 +1,6 @@
 "use strict";
 const $=id=>document.getElementById(id), repo="https://github.com/akcaoglu/meteo/blob/main/";
-const num=x=>typeof x==="number"&&Number.isFinite(x), fmt=(x,n=1)=>num(x)?x.toLocaleString("tr-TR",{maximumFractionDigits:n}):"—", pct=x=>num(x)?fmt(x*100,0)+"%":"—";
+const num=x=>typeof x==="number"&&Number.isFinite(x), fmt=(x,n=1)=>num(x)?x.toLocaleString("tr-TR",{maximumFractionDigits:n}):"—", pct=x=>num(x)?"%"+fmt(x*100,0):"—";
 const el=(tag,txt,cls)=>{const x=document.createElement(tag);if(txt!==undefined)x.textContent=txt;if(cls)x.className=cls;return x};
 const link=(label,url)=>{const x=el("a",label);if(typeof url==="string"&&/^https:\/\//.test(url))x.href=url;return x};
 const clear=(id)=>{const x=$(id);x.replaceChildren();return x};
@@ -20,10 +20,15 @@ function plot(id,rows,series,unit){
  });grid.append(row)}
  root.append(grid);
 }
-let data;
+let data,place="cankaya";
+const placeInfo={cankaya:{name:"Çankaya",note:"Altı modelin ortancası. Bu noktada kamuya açık ölçüm yok, başarısı ölçülemiyor."},"17130":{name:"Ankara Bölge",note:"Keçiören'deki resmi istasyon, Çankaya noktasına yaklaşık 6 km. Kendi ölçümleriyle düzeltilir."},LTAC:{name:"Esenboğa",note:"Havalimanı, Çankaya noktasına yaklaşık 28 km. Kendi ölçümleriyle düzeltilir."}};
+const placeRuns=()=>place==="cankaya"?data.runs:data.stations?.[place]?.runs||[];
+const scorePlace=()=>place==="cankaya"?"17130":place;
+const monthYear=s=>new Intl.DateTimeFormat("tr-TR",{month:"short",year:"numeric",timeZone:"UTC"}).format(new Date(s+"T12:00:00Z"));
+const temp=v=>num(v)?fmt(v)+"°":"—";
 function weatherIcon(s,large=false){
  const n=svg("svg",{viewBox:"0 0 80 70",class:large?"featured-icon":"weather-icon","aria-hidden":"true"});
- const unknown=/yetersiz|bilinmiyor|veri yok|^soğuk|^gece don|^yağış az|^yağış miktarı|^yağış bekleniyor/i.test(s),snow=/(^|[\s;,.])kar(?:la|lı| yağışı| ihtimali|$|[\s;,.])/i.test(s),rain=/yağmur|sağanak/i.test(s),clearSky=/açık|güneş|az bulut/i.test(s)&&!rain&&!snow,part=/parçalı|az bulut/i.test(s);
+ const frostNight=/· gece don/i.test(s),unknown=/yetersiz|bilinmiyor|veri yok|^soğuk|^gece don|^yağış az|^yağış miktarı|^yağış bekleniyor|^yağış beklenmiyor/i.test(s),snow=/(^|[\s;,.])kar(?:la|lı| yağış| ihtimali|$|[\s;,.])/i.test(s),rain=/yağmur|sağanak/i.test(s),clearSky=/açık|güneş|az bulut/i.test(s)&&!rain&&!snow,part=/parçalı|az bulut/i.test(s);
  const add=(t,a)=>n.append(svg(t,a));
  if(/don ihtimali|don riski|^soğuk/i.test(s)){
    add("path",{d:"M36 12a5 5 0 0 1 10 0v29a12 12 0 1 1-10 0Z",fill:"#e3ecfa",stroke:"#5077ac","stroke-width":2.5});
@@ -42,51 +47,67 @@ function weatherIcon(s,large=false){
 const longDay=s=>new Intl.DateTimeFormat("tr-TR",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"}).format(new Date(s+"T12:00:00Z"));
 const rainText=d=>num(d.rain_probability)?pct(d.rain_probability):num(d.rain_mm)?fmt(d.rain_mm)+" mm":"—";
 const modelAgreement=d=>{if(d.model_agreement)return d.model_agreement;const ranges=[d.tmin_range,d.tmax_range].filter(a=>Array.isArray(a)&&a.length===2&&a.every(num));if(ranges.length!==2||d.model_count<2)return "—";const width=Math.max(...ranges.map(a=>a[1]-a[0]));return width<=2?"Yakın":width<=4?"Farklı":"Belirgin fark"};
+const rangeText=(a)=>Array.isArray(a)?fmt(a[0])+" … "+fmt(a[1])+"°":"—";
+function facts(root,rows){const box=el("div",undefined,"featured-facts");for(const [name,value] of rows){const a=el("div",undefined,"fact");a.append(el("small",name),el("strong",value));box.append(a)}root.append(box)}
 function showDay(r,d){
  const f=clear("featured"),top=el("div",undefined,"featured-top"),left=el("div");
- left.append(el("p",longDay(d.date)+" · Tahmin","featured-date"),el("p",val(d.tmax,d.tmax_range),"featured-temp warm"),el("p","En düşük "+val(d.tmin,d.tmin_range),"featured-min cool"));
- top.append(left,weatherIcon(d.weather||"",true));left.append(el("p",d.weather,"featured-weather"));f.append(top);
- const facts=el("div",undefined,"featured-facts");
- for(const [name,value] of [["Yağış ihtimali",num(d.rain_probability)?pct(d.rain_probability):"—"],["Model uyumu",modelAgreement(d)],["Rüzgar",num(d.wind_kmh)?fmt(d.wind_kmh)+" km/sa "+(d.wind_direction||""):"—"],["Yağış miktarı",num(d.rain_mm)?fmt(d.rain_mm)+" mm":"Veri yok"]]){const a=el("div",undefined,"fact");a.append(el("small",name),el("strong",value));facts.append(a)}
- f.append(facts);document.querySelectorAll(".day").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.date===d.date)));
+ left.append(el("p",longDay(d.date)+" · "+(r.place||"Çankaya"),"featured-date"),el("p",val(d.tmax,d.tmax_range),"featured-temp warm"),el("p","En düşük "+val(d.tmin,d.tmin_range),"featured-min cool"),el("p",d.weather,"featured-weather"));
+ top.append(left,weatherIcon(d.weather||"",true));f.append(top);
+ const kind=d.precipitation_type&&d.rain_mm>0?" · "+d.precipitation_type:"";
+ facts(f,[["Yağış olasılığı (≥ 1 mm)",pct(d.rain_probability)],["Yağış miktarı",num(d.rain_mm)?fmt(d.rain_mm)+" mm"+kind:"—"],["Don olasılığı",pct(d.frost_probability)],["Rüzgâr · hamle",num(d.wind_max_kmh)?fmt(d.wind_max_kmh,0)+" · "+fmt(d.gust_kmh,0)+" km/sa "+(d.wind_direction||""):"—"],["En düşük için aralık",rangeText(d.tmin_range)],["En yüksek için aralık",rangeText(d.tmax_range)]]);
+ f.append(el("p",d.range_kind==="error80"?"Aralık: son bir yılda ölçümlerin %80'i tahminin bu kadar yakınında kaldı.":"Aralık: modellerin en düşük ve en yüksek değeri; olasılık aralığı değildir.","muted"));
+ document.querySelectorAll(".day").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.date===d.date)));
+}
+function renderPlaces(){
+ const box=clear("places");for(const id of ["cankaya","17130","LTAC"]){const info=placeInfo[id];if(id!=="cankaya"&&!data.stations?.[id]?.runs?.length)continue;const b=el("button",info.name,"place");b.type="button";b.setAttribute("aria-pressed",String(id===place));b.addEventListener("click",()=>{if(place!==id)setPlace(id)});box.append(b)}
+}
+function setPlace(id){
+ place=id;$("title").textContent=placeInfo[id].name;$("place-note").textContent=placeInfo[id].note;try{localStorage.setItem("meteo-place",id)}catch{}
+ renderPlaces();const s=$("run-select"),old=s.value;s.replaceChildren();for(const r of placeRuns()){const o=el("option",r.issued_date+(r.revision?" · güncelleme":r.status==="deneme"?" · ilk rapor":""));o.value=r.id;s.append(o)}
+ const run=placeRuns().find(r=>r.id===old)||placeRuns()[0];s.value=run.id;renderRun(run);renderMetrics();renderHistory();if(typeof renderLab==="function"&&typeof labData!=="undefined"&&labData)renderLab();
+}
+function renderToday(r,isOld){
+ const box=clear("today"),d=r.today;if(!d||isOld)return;
+ box.append(weatherIcon(d.weather||"",false));const t=el("div");t.append(el("small","Bugün"),el("strong",temp(d.tmax)+" / "+temp(d.tmin)),el("span",d.weather+(num(d.rain_probability)?" · yağış "+pct(d.rain_probability):"")));box.append(t);
 }
 function renderRun(r){
- const today=new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Istanbul"}),status=$("status"),isOld=r.issued_date<today,selected=r.id!==data.runs[0].id;
- status.textContent=(selected?"Arşiv raporu":isOld?"Son yayın":"Yayın tarihi")+" · "+new Intl.DateTimeFormat("tr-TR",{dateStyle:"long",timeZone:"UTC"}).format(new Date(r.issued_date+"T12:00:00Z"))+(r.revision?" · Akşam güncellemesi":r.status==="deneme"?" · İlk rapor":"");
- const sum=clear("summary");sum.append(el("p",r.summary));const evidence=r.aprs;if(evidence){const label={used:"Yerel gözlemler kullanıldı",limited:"Yerel gözlemler sınırlı kullanıldı",unavailable:"Yerel ölçüm doğrulanamadı"}[evidence.status];sum.append(el("p",label,"muted"))}const review=(data.reviews||{})[r.id];if(r.status==="deneme"&&!r.revision)sum.append(el("p","İlk rapor, sınırlı veriyle hazırlandı.","muted"));if(!selected&&isOld)sum.append(el("p","Bugün için yeni rapor henüz yayımlanmadı.","muted"));
+ const today=new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Istanbul"}),isOld=r.issued_date<today,selected=r.id!==placeRuns()[0].id;
+ const clock=r.issued_at?" "+new Date(r.issued_at).toLocaleTimeString("tr-TR",{timeZone:"Europe/Istanbul",hour:"2-digit",minute:"2-digit"}):"";
+ $("status").textContent=(selected?"Arşiv raporu":isOld?"Son yayın":"Yayın")+" · "+new Intl.DateTimeFormat("tr-TR",{dateStyle:"long",timeZone:"UTC"}).format(new Date(r.issued_date+"T12:00:00Z"))+clock+(r.revision?" · güncelleme":r.status==="deneme"?" · ilk rapor":"");
+ renderToday(r,isOld);const sum=clear("summary");sum.append(el("p",r.summary));if(!selected&&isOld)sum.append(el("p","Bugünün raporu henüz yayımlanmadı.","muted"));
  $("hero-report").href=repo+r.report;$("forecast-title").textContent=selected||isOld?"7 günlük görünüm":"7 günlük tahmin";
  const cards=clear("cards");
- for(const d of r.days){const a=el("button",undefined,"day");a.type="button";a.dataset.date=d.date;a.setAttribute("aria-pressed","false");a.append(el("span",dayfmt(d.date),"day-date"),weatherIcon(d.weather||""));const t=el("span",undefined,"temp");for(const [name,value,cls] of [["Maks.",val(d.tmax,d.tmax_range),"warm"],["Min.",val(d.tmin,d.tmin_range),"cool"]]){const part=el("span",undefined,cls);part.append(el("small",name),document.createTextNode(value));t.append(part)}a.append(t,el("span",d.weather,"condition"),el("span","Yağış: "+rainText(d),"rain"));a.setAttribute("aria-label",longDay(d.date)+", "+d.weather+", en yüksek "+val(d.tmax,d.tmax_range)+", en düşük "+val(d.tmin,d.tmin_range));a.setAttribute("aria-controls","featured");a.addEventListener("click",()=>{showDay(r,d);if(window.matchMedia("(max-width:700px)").matches){const f=$("featured");if(f.getBoundingClientRect().bottom>window.innerHeight)f.scrollIntoView({block:"nearest",behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"})}});cards.append(a)}
+ for(const d of r.days){const a=el("button",undefined,"day");a.type="button";a.dataset.date=d.date;a.setAttribute("aria-pressed","false");a.append(el("span",dayfmt(d.date),"day-date"),weatherIcon(d.weather||""));const t=el("span",undefined,"temp");for(const [name,value,cls] of [["Maks.",val(d.tmax,d.tmax_range),"warm"],["Min.",val(d.tmin,d.tmin_range),"cool"]]){const part=el("span",undefined,cls);part.append(el("small",name),document.createTextNode(value));t.append(part)}
+  const wet=num(d.rain_probability)?"Yağış "+pct(d.rain_probability)+(d.rain_mm>=.1?" · "+fmt(d.rain_mm)+" mm":""):num(d.rain_mm)?"Yağış "+fmt(d.rain_mm)+" mm":"Yağış —";
+  a.append(t,el("span",d.weather,"condition"),el("span",wet,"rain"));a.setAttribute("aria-label",longDay(d.date)+", "+d.weather+", en yüksek "+val(d.tmax,d.tmax_range)+", en düşük "+val(d.tmin,d.tmin_range)+", "+wet);a.setAttribute("aria-controls","featured");
+  a.addEventListener("click",()=>{showDay(r,d);if(window.matchMedia("(max-width:700px)").matches){const f=$("featured");if(f.getBoundingClientRect().bottom>window.innerHeight)f.scrollIntoView({block:"nearest",behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"})}});cards.append(a)}
  showDay(r,r.days[0]);
- const hero=clear("hero-day"),valid=r.days.filter(d=>num(d.tmin)||Array.isArray(d.tmin_range)),frost=valid.filter(d=>num(d.tmin)?d.tmin<0:d.tmin_range[0]<0),rain=r.days.filter(d=>num(d.rain_mm)),counts=r.days.map(d=>d.model_count).filter(num);
+ const hero=clear("hero-day"),valid=r.days.filter(d=>num(d.tmin)||Array.isArray(d.tmin_range)),frost=valid.filter(d=>typeof d.frost_event==="boolean"?/gece don$/.test(d.weather)||d.frost_event&&!num(d.frost_probability):num(d.tmin)?d.tmin<0:d.tmin_range[0]<0),rain=r.days.filter(d=>num(d.rain_mm)),gust=r.days.filter(d=>num(d.gust_kmh)),counts=r.days.map(d=>d.model_count).filter(num),top=(a,f)=>a.reduce((x,y)=>f(y)>f(x)?y:x);
  hero.append(el("h3","Haftanın görünümü"));
- const facts=el("div",undefined,"featured-facts");
- for(const [name,value] of [["Don riski bulunan gün",valid.length?frost.length+" / "+valid.length:"—"],["En yüksek günlük yağış",rain.length?fmt(Math.max(...rain.map(d=>d.rain_mm)))+" mm":"—"],["Model sayısı",counts.length?(Math.min(...counts)===Math.max(...counts)?String(counts[0]):Math.min(...counts)+"–"+Math.max(...counts)):"—"],["Yerel ölçüm",r.aprs?.status==="used"?"Kullanıldı":r.aprs?.status==="limited"?"Sınırlı":"Doğrulanmadı"]]){const a=el("div",undefined,"fact");a.append(el("small",name),el("strong",value));facts.append(a)}hero.append(facts);hero.append(el("p","Don riski: beklenen en düşük sıcaklık 0 °C’nin altında.","muted"));
-
- plot("temperature-chart",r.days.map(d=>({...d,label:dayfmt(d.date)})),[{label:"En düşük",color:"#86c9ff",get:d=>d.tmin_range||d.tmin},{label:"En yüksek",color:"#ffc17d",get:d=>d.tmax_range||d.tmax}],"°");
+ facts(hero,[["Don beklenen gece",valid.length?frost.length+" / "+valid.length:"—"],["En yağışlı gün",rain.length&&Math.max(...rain.map(d=>d.rain_mm))>0?dayfmt(top(rain,d=>d.rain_mm).date)+" · "+fmt(Math.max(...rain.map(d=>d.rain_mm)))+" mm":"Yok"],["En kuvvetli hamle",gust.length?dayfmt(top(gust,d=>d.gust_kmh).date)+" · "+fmt(Math.max(...gust.map(d=>d.gust_kmh)),0)+" km/sa":"—"],["Kullanılan model",counts.length?(Math.min(...counts)===Math.max(...counts)?String(counts[0]):Math.min(...counts)+"–"+Math.max(...counts)):"—"]]);
+ plot("temperature-chart",r.days.map(d=>({...d,label:dayfmt(d.date)})),[{label:"En düşük",get:d=>d.tmin_range||d.tmin},{label:"En yüksek",get:d=>d.tmax_range||d.tmax}],"°");
  if(typeof renderWeek==="function")renderWeek(r);
- const detail=clear("report-detail");if(evidence)detail.append(el("p",evidence.summary),el("p",evidence.effect));if(review&&!r.revision)detail.append(el("p",review.summary),el("p",review.effect));if(r.original_report)detail.append(link("İlk rapor (güncelleme öncesi) ↗",repo+r.original_report));detail.append(el("p",r.limitations,"muted"),link("Raporun tamamı ↗",repo+r.report));for(const s of r.sources||[]){const p=el("p");p.append(link(s.label,s.url));detail.append(p)}
+ const detail=clear("report-detail");if(r.original_report)detail.append(link("Günün ilk raporu ↗",repo+r.original_report));detail.append(el("p",r.limitations,"muted"),link("Raporun tamamı ↗",repo+r.report));for(const s of r.sources||[]){const p=el("p");p.append(link(s.label,s.url));detail.append(p)}
 }
 function table(root,heads,rows){const wrap=el("div",undefined,"table-scroll"),t=el("table"),thead=el("thead"),tr=el("tr");heads.forEach(h=>tr.append(el("th",h)));thead.append(tr);t.append(thead);const body=el("tbody");rows.forEach(row=>{const line=el("tr");row.forEach(v=>line.append(el("td",String(v))));body.append(line)});t.append(body);wrap.append(t);root.append(wrap)}
 function renderMetrics(){
- const m=data.metrics,period=$("period").value,rows=period==="all"?m.all:m.rolling[period],one=rows.find(x=>x.lead===1),seven=rows.find(x=>x.lead===7);
- const three=rows.find(x=>x.lead===3);const cutoff=period==="all"?"0000":new Date(Date.parse(data.asof+"T00:00:00Z")-Number(period)*86400000).toISOString().slice(0,10);const matched=m.daily.filter(r=>r.date>=cutoff&&(num(r.tmin)&&num(r.tmin_observed)||num(r.tmax)&&num(r.tmax_observed)));const unique=new Set(matched.map(r=>r.date)).size;const any=rows.some(r=>r.observed);
- const k=clear("kpis");
- $("performance").classList.toggle("no-matches",!any);$("performance-state").classList.toggle("empty-state",!any);
- $("performance-state").textContent=rows.some(r=>r.observed)?"Yalnızca ölçümü doğrulanmış günler hesaba katılır. Düşük hata daha iyi tahmin demektir.":"Çankaya için henüz doğrulanmış tahmin–ölçüm eşleşmesi yok.";
- for(const [label,value,n] of [["1 gün önce · en yüksek sıcaklık hatası",fmt(one.tmax.mae)+" °C",one.tmax.n],["3 gün önce · en yüksek sıcaklık hatası",fmt(three.tmax.mae)+" °C",three.tmax.n],["7 gün önce · en yüksek sıcaklık hatası",fmt(seven.tmax.mae)+" °C",seven.tmax.n],["Ölçümü bulunan günler",String(unique),unique]]){const a=el("div",undefined,"kpi"),last=label==="Ölçümü bulunan günler";a.append(el("small",label),el("strong",n||last?value:"—",n||last?"":"empty"),el("small",last?"Seçili dönem":n?n+" karşılaştırma":"Ölçüm bekleniyor"));k.append(a)}
- plot("error-chart",rows.map(r=>({...r,label:r.lead+". gün"})),[{label:"En düşük",color:"#86c9ff",get:r=>r.tmin.mae},{label:"En yüksek",color:"#ffc17d",get:r=>r.tmax.mae}],"°");
- const body=$("scores").querySelector("tbody");body.replaceChildren();
- const extra=clear("extra"),cal=clear("calibration");$("scores").closest("details").hidden=!any;
- if(!any){cal.append(el("p","Ölçüm birikince değerlendirilecek.","muted"));return}
- for(const r of rows.filter(r=>r.observed)){const tr=el("tr");[r.lead+" gün",r.due+" / "+r.observed,fmt(r.tmin.mae)+" / "+r.tmin.n,fmt(r.tmax.mae)+" / "+r.tmax.n,fmt(r.tmin.bias),fmt(r.tmax.rmse),fmt(r.rain.brier,3)+" / "+r.rain.n,fmt(r.frost.brier,3)+" / "+r.frost.n].forEach(x=>tr.append(el("td",x)));body.append(tr)}
- const local=m.local_comparison||[];extra.append(el("h3","Yerel gözlemlerin tahmine katkısı"));if(local.some(r=>r.tmin.n||r.tmax.n))table(extra,["Gün","Min. APRS ile / yalnız model (n)","Maks. APRS ile / yalnız model (n)"],local.map(r=>[r.lead,fmt(r.tmin.with_aprs_mae)+" / "+fmt(r.tmin.baseline_mae)+" ("+r.tmin.n+")",fmt(r.tmax.with_aprs_mae)+" / "+fmt(r.tmax.baseline_mae)+" ("+r.tmax.n+")"]));else extra.append(el("p","Henüz iki yöntemi karşılaştırmak için yeterli ölçüm yok.","muted"));extra.append(el("p","MAE: ortalama mutlak hata; RMSE: büyük hatalara duyarlı hata ölçüsü; bias: sistematik sapma. Brier: olasılık tahmini hatası. n: karşılaştırma sayısı.","muted"));
- table(extra,["Ufuk","Min. RMSE","Maks. bias","Min./maks. kapsama (n)","Maks. referans MAE / n","Maks. MAE skill","Yağış BSS","Yağış POD/FAR/CSI","Don POD/FAR/CSI","Yağış mm MAE / n","Rüzgar MAE / n"],rows.filter(r=>r.observed).map(r=>[r.lead,fmt(r.tmin.rmse),fmt(r.tmax.bias),pct(r.tmin.range_coverage)+" ("+r.tmin.range_n+") / "+pct(r.tmax.range_coverage)+" ("+r.tmax.range_n+")",fmt(r.tmax.reference_mae)+" / "+r.tmax.paired_n,pct(r.tmax.mae_skill),fmt(r.rain.brier_skill,3),[r.rain.pod,r.rain.far,r.rain.csi].map(pct).join(" / "),[r.frost.pod,r.frost.far,r.frost.csi].map(pct).join(" / "),fmt(r.rain_mm.mae)+" / "+r.rain_mm.n,fmt(r.wind_kmh.mae)+" / "+r.wind_kmh.n]));
- extra.append(el("h3","Aylık gelişim (tüm ufuklar, örneklem karışımı değişebilir)"));table(extra,["Ay","Min. MAE / n","Maks. MAE / n","Yağış Brier / n"],m.monthly.filter(r=>r.observed).map(r=>[r.month,fmt(r.tmin.mae)+" / "+r.tmin.n,fmt(r.tmax.mae)+" / "+r.tmax.n,fmt(r.rain.brier,3)+" / "+r.rain.n]));
- cal.append(el("p","Karşılaştırılan sıcaklık günleri: "+m.unique_observation_days+". Yeni yöntemler önce geçmiş verilerle sınanır, daha iyi sonuç verdiği doğrulanırsa kullanılır."));
- if(!m.calibration.length)cal.append(el("p","Yöntemi değerlendirmek için henüz yeterli ölçüm yok.","muted"));else table(cal,["Referans","Değişken","Ufuk","Test n","Ham MAE","Düzeltilmiş MAE","Durum"],m.calibration.map(c=>[c.reference,c.field,c.lead,c.n,fmt(c.raw_mae),fmt(c.corrected_mae),c.status==="review_candidate"?"İnceleme adayı":"Yetersiz veri / kazanç yok"]));
+ const id=scorePlace(),info=data.stations?.[id],field=$("score-field").value,cells=[1,2,3,4,5,6,7].map(k=>data.learning?.cells?.[id+"|"+k+"|"+field]).filter(c=>c&&num(c.mae));
+ $("performance-place").textContent=(info?info.name+" · "+info.detail:"")+(place==="cankaya"?" (en yakın ölçüm noktası)":"");
+ const state=$("performance-state"),k=clear("kpis"),chart=$("error-chart"),any=cells.length>0;$("performance").classList.toggle("no-matches",!any);state.classList.toggle("empty-state",!any);
+ if(!any){state.textContent="Sınama sonucu henüz yok.";chart.replaceChildren()}
+ else{
+  state.textContent=(place==="cankaya"?"Çankaya'da kamuya açık ölçüm yok; sonuçlar Ankara Bölge istasyonuna aittir. ":"")+"Her gün yalnız o tarihte bilinebilen verilerle yeniden tahmin edildi ve gerçek ölçümle karşılaştırıldı.";
+  for(const lead of [1,3,7]){const c=cells.find(x=>x.lead===lead);if(!c)continue;const active=c.status==="active",v=active?c.mae:c.median_mae,a=el("div",undefined,"kpi");a.append(el("small",lead+" gün önce"),el("strong","± "+fmt(v)+" °C"),el("small",active?"Eski yöntem "+fmt(c.median_mae)+" °C":"Düzeltme kapalı"));k.append(a)}
+  const n=el("div",undefined,"kpi");n.append(el("small","Sınanan gün"),el("strong",String(cells[0].n)),el("small",monthYear(cells[0].first)+" – "+monthYear(cells[0].last)));k.append(n);
+  lineChart(chart,cells.map(c=>({date:"D+"+c.lead,label:c.lead+". gün",now:c.status==="active"?c.mae:c.median_mae,old:c.median_mae,same:c.persistence_mae})),[{key:"now",label:"METEO",color:"var(--warm)"},{key:"old",label:"Eski yöntem (üç model ortancası)",color:"var(--cold)"},{key:"same",label:"Dünkü değer sürseydi",color:"var(--model3)"}]);
+ }
+ const live=clear("live-table"),rows=(info?.metrics?.all||[]).filter(r=>r.tmin.n||r.tmax.n);
+ if(!rows.length)live.append(el("p","Yayımlanan tahminler ölçümle eşleştikçe burada görünür. Bu istasyonun ölçümleri yaklaşık beş gün gecikmeli gelir.","muted"));
+ else table(live,["Gün önce","En düşük: hata / sapma (n)","En yüksek: hata / sapma (n)","Don olasılığı Brier (n)"],rows.map(r=>[r.lead,fmt(r.tmin.mae)+" / "+fmt(r.tmin.bias)+" ("+r.tmin.n+")",fmt(r.tmax.mae)+" / "+fmt(r.tmax.bias)+" ("+r.tmax.n+")",r.frost.n?fmt(r.frost.brier,2)+" ("+r.frost.n+")":"—"]));
+ live.append(el("p","Gerçekten yayımlanmış tahminler; 28 Aralık 2026 öncesi eski yöntemdir. Hata: ortalama mutlak fark. Sapma: tahmin eksi ölçüm. Brier: 0 en iyidir.","muted"));
 }
-function renderHistory(){const root=clear("history"),date=$("target-date").value;const rows=data.metrics.daily.filter(r=>r.date===date).sort((a,b)=>b.lead-a.lead);if(!rows.length){root.append(el("p","Henüz karşılaştırmaya hazır geçmiş tahmin yok.","muted"));return}table(root,["Yayın","Ufuk","Min. tahmin / ölçüm","Maks. tahmin / ölçüm","Yağış olasılığı / ölçüm mm"],rows.map(r=>[r.issue,r.lead,fmt(r.tmin)+" / "+fmt(r.tmin_observed),fmt(r.tmax)+" / "+fmt(r.tmax_observed),pct(r.rain_probability)+" / "+fmt(r.rain_observed)]))}
+const historyDaily=()=>data.stations?.[scorePlace()]?.metrics.daily||[];
+function renderHistory(){const root=clear("history"),date=$("target-date").value;const rows=historyDaily().filter(r=>r.date===date).sort((a,b)=>b.lead-a.lead);if(!rows.length){root.append(el("p","Henüz karşılaştırmaya hazır geçmiş tahmin yok.","muted"));return}table(root,["Yayın","Gün önce","En düşük: tahmin / ölçüm","En yüksek: tahmin / ölçüm"],rows.map(r=>[r.issue,r.lead,fmt(r.tmin)+" / "+fmt(r.tmin_observed),fmt(r.tmax)+" / "+fmt(r.tmax_observed)]))}
 
 function renderReference(){
  const r=data.reference_network||{},box=clear("reference-data"),scores=clear("reference-scores");
@@ -94,9 +115,9 @@ function renderReference(){
  if(r.status){box.append(el("p","Son veri taraması: "+new Date(r.status.checked_at).toLocaleString("tr-TR",{timeZone:"Europe/Istanbul"}),"muted"));table(box,["Kaynak","Durum"],r.status.sources.map(s=>[s.source,({available:"Veri alındı",retained:"Önceki kayıt korundu",failed:"Erişilemedi",empty:"Kayıt yok"})[s.status]||s.status]))}else box.append(el("p","Henüz otomatik veri taraması sonucu yok.","muted"));
  const models=r.current_models||[];
  if(models.length){box.append(el("h3","Çankaya için model tahminleri (°C)"));table(box,["Tarih",...models.map(m=>m.model)],models[0].days.map(d=>[d.date,...models.map(m=>{const v=m.days.find(x=>x.date===d.date);return v?fmt(v.tmin)+" / "+fmt(v.tmax):"—"})]));box.append(link("Model verileri: Open-Meteo (CC BY 4.0)","https://open-meteo.com/"))}
- scores.append(el("p","Ankara Bölge, Esenboğa ve Etimesgut: her istasyon kendi konumundaki model tahminiyle karşılaştırılır. Bu sonuçlar Çankaya puanı değildir."));
+ scores.append(el("p","Canlı arşivdeki ham model tahminleri, her istasyonun kendi ölçümüyle karşılaştırılır."));
  if(r.quality_days)table(scores,["İstasyon","Kalite kontrolünden geçen gün","Son gün"],Object.entries(r.quality_days).map(([s,n])=>[s,n,r.latest[s]||"—"]));
- if(r.scores&&r.scores.length)table(scores,["İstasyon","Gün önce","Değişken","Model","MAE / n","Üç model ortak MAE / n"],r.scores.map(x=>[x.station,x.lead,x.field==="tmin"?"En düşük":"En yüksek",x.model,fmt(x.mae)+" / "+x.n,fmt(x.common_mae)+" / "+x.common_n]));else scores.append(el("p","Henüz vadesi gelmiş, eşleşmiş model tahmini ve ölçüm yok.","muted"));
+ if(r.scores&&r.scores.length)table(scores,["İstasyon","Gün önce","Değişken","Model","MAE / n","Ortak günlerde MAE / n"],r.scores.map(x=>[x.station,x.lead,x.field==="tmin"?"En düşük":"En yüksek",x.model,fmt(x.mae)+" / "+x.n,fmt(x.common_mae)+" / "+x.common_n]));else scores.append(el("p","Henüz vadesi gelmiş, eşleşmiş model tahmini ve ölçüm yok.","muted"));
  scores.append(link("Gözlem arşivi: Iowa Environmental Mesonet","https://mesonet.agron.iastate.edu/request/download.phtml?network=TR__ASOS"));
 }
 
@@ -104,4 +125,11 @@ const theme=$("theme");
 function setTheme(value){if(value==="light"||value==="dark")document.documentElement.dataset.theme=value;else delete document.documentElement.dataset.theme;theme.value=value;try{localStorage.setItem("meteo-theme",value)}catch{}}
 let preference="system";try{const s=localStorage.getItem("meteo-theme");if(["system","light","dark"].includes(s))preference=s}catch{}setTheme(preference);theme.addEventListener("change",()=>setTheme(theme.value));
 
-fetch("data/site.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("veri");return r.json()}).then(d=>{data=d;if(!d.runs.length)throw Error("rapor yok");const s=$("run-select"),archive=clear("archive-list");for(const r of d.runs){const opt=el("option",r.issued_date+(r.revision?" · akşam güncellemesi":r.status==="deneme"?" · ilk rapor":""));opt.value=r.id;s.append(opt);const a=link(undefined,repo+r.report);a.className="archive-row";a.dataset.date=r.issued_date;a.append(el("strong",longDay(r.issued_date)+" "+r.issued_date.slice(0,4)+" ↗"),el("span",r.summary));archive.append(a)}s.addEventListener("change",()=>renderRun(d.runs.find(r=>r.id===s.value)));renderRun(d.runs[0]);if(typeof showBackup==="function")showBackup(d.runs[0].issued_date);renderReference();if(typeof initLab==="function")initLab(d);$("period").addEventListener("change",renderMetrics);renderMetrics();const target=$("target-date");for(const date of [...new Set(d.metrics.daily.map(r=>r.date))].sort().reverse()){const option=el("option",date);option.value=date;target.append(option)}target.disabled=!target.options.length;target.closest("details").hidden=target.disabled;target.addEventListener("change",renderHistory);renderHistory()}).catch(()=>{$("status").textContent="Tahmin şu anda yüklenemiyor.";if(typeof showBackup==="function")showBackup("");clear("summary").append(link("Rapor arşivini aç ↗","https://github.com/akcaoglu/meteo/tree/main/reports"));clear("featured").append(el("p","Tahmin verisi kullanılamıyor.","muted"));clear("hero-day").append(el("p","Tahmin verisi kullanılamıyor."))});
+fetch("data/site.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("veri");return r.json()}).then(d=>{
+ data=d;if(!d.runs.length)throw Error("rapor yok");const archive=clear("archive-list");
+ for(const r of d.archive||d.runs){const a=link(undefined,repo+r.report);a.className="archive-row";a.dataset.date=r.issued_date;a.append(el("strong",longDay(r.issued_date)+" "+r.issued_date.slice(0,4)+" ↗"),el("span",r.summary));archive.append(a)}
+ let first="cankaya";try{const s=localStorage.getItem("meteo-place");if(d.stations?.[s]?.runs?.length)first=s}catch{}
+ $("run-select").addEventListener("change",()=>renderRun(placeRuns().find(r=>r.id===$("run-select").value)));$("score-field").addEventListener("change",renderMetrics);
+ if(typeof initLab==="function")initLab(d);setPlace(first);if(typeof showBackup==="function")showBackup(d.runs[0].issued_date);renderReference();
+ const target=$("target-date");for(const date of [...new Set(["17130","LTAC"].flatMap(s=>(d.stations?.[s]?.metrics.daily||[]).map(r=>r.date)))].sort().reverse()){const o=el("option",date);o.value=date;target.append(o)}target.disabled=!target.options.length;target.closest("details").hidden=target.disabled;target.addEventListener("change",renderHistory);renderHistory()
+}).catch(e=>{console.error(e);$("status").textContent="Tahmin şu anda yüklenemiyor.";if(typeof showBackup==="function")showBackup("");clear("summary").append(link("Rapor arşivini aç ↗","https://github.com/akcaoglu/meteo/tree/main/reports"));clear("featured").append(el("p","Tahmin verisi kullanılamıyor.","muted"));clear("hero-day").append(el("p","Tahmin verisi kullanılamıyor."))});

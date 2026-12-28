@@ -1,6 +1,6 @@
 import unittest
 from datetime import date,timedelta
-from build import build,summary,valid_run,calibration
+from build import build,summary,valid_run
 def run():
     days=[]
     for k in range(1,8):
@@ -32,8 +32,4 @@ class Tests(unittest.TestCase):
     def test_low_coverage_rejected(self):
         o=obs();o["hour_bins"]=8
         with self.assertRaises(AssertionError): build([run()],[o],"2026-01-04")
-    def test_calibration_not_activated_on_one_sample(self):
-        x=build([run()],[obs()],"2026-01-04")["metrics"]["calibration"]
-        self.assertTrue(x)
-        self.assertTrue(all(r["status"]!="review_candidate" for r in x))
 if __name__=="__main__": unittest.main()

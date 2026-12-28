@@ -7,13 +7,16 @@ import csv,gzip,io,json,math,statistics
 from concurrent.futures import ThreadPoolExecutor
 from collections import defaultdict
 from datetime import datetime,timedelta,timezone
+from urllib.error import HTTPError
 from urllib.request import Request,urlopen
-from reference_collect import ROOT,TZ,number,write,get,IEM
+from quality import despike
+from reference_collect import ROOT,TZ,number,write,get,IEM,MIN_HOURS,MAX_GAP
 UTC=timezone.utc
 # Known public station identifiers, not a claim of active measurements.
 KNOWN={"17130":"Ankara Bölge / Keçiören","17128":"Esenboğa","17129":"Etimesgut","17127":"Akıncı / Kahramankazan","17131":"Güvercinlik / Yenimahalle","17134":"Gölbaşı","17137":"Elmadağ Radar","18045":"Ayaş","17729":"Bala","17680":"Beypazarı","17715":"Elmadağ","17733":"Haymana","18001":"Keçiören deneme","17725":"MGM Genel Müdürlük / Keçiören","17664":"Kızılcahamam","17679":"Nallıhan","17728":"Polatlı","17651":"Polatlı TİGEM","17731":"Şereflikoçhisar"}
+NEARBY={"17070":"Bolu","17072":"Düzce","17080":"Çankırı","17118":"Sivrihisar","17135":"Kırıkkale","17160":"Kırşehir","17190":"Afyon","17191":"Cihanbeyli","17194":"Kapadokya"}
 AIRPORT={"17128":"LTAC","17129":"LTAD","17127":"LTAE","17131":"LTAB"}
-# Public station network, separate from private APRS.
+# Public station network.
 DISTRICTS=["Akyurt","Altındağ","Ayaş","Bala","Beypazarı","Çamlıdere","Çankaya","Çubuk","Elmadağ","Etimesgut","Evren","Gölbaşı","Güdül","Haymana","Kahramankazan","Kalecik","Keçiören","Kızılcahamam","Mamak","Nallıhan","Polatlı","Pursaklar","Sincan","Şereflikoçhisar","Yenimahalle"]
 ALLOWED={"metar","gsa_synop","dwd_poi","ghcnh","isd_lite","dwd_hourly","gsa_hourly","eccc_hourly"}
 LIMITS={"temp":(-55,55),"rhum":(0,100),"dwpt":(-90,55),"wspd":(0,300),"wpgt":(0,400),"wdir":(0,360),"pres":(800,1100),"prcp":(0,300),"snwd":(0,3000),"tsun":(0,60),"cldc":(0,100),"vsby":(0,200000)}
@@ -34,7 +37,7 @@ def find_stations():
         if not code.isdigit() or r.get("USAF","").endswith("9"):continue
         if code not in KNOWN and (r.get("END") or "")<"20200101":continue
         key=AIRPORT.get(code,code)
-        row={"id":key,"wmo":code,"name":KNOWN.get(code,r.get("STATION NAME") or code),"latitude":lat,"longitude":lon,"elevation":elev if elev is not None and 0<=elev<=3000 else None,"icao":r.get("ICAO") or AIRPORT.get(code),"metadata_source":"NOAA ISD station history","metadata_end":r.get("END"),"scope":"Ankara public station" if code in KNOWN else "regional search candidate"}
+        row={"id":key,"wmo":code,"name":KNOWN.get(code) or NEARBY.get(code) or r.get("STATION NAME") or code,"latitude":lat,"longitude":lon,"elevation":elev if elev is not None and 0<=elev<=3000 else None,"icao":r.get("ICAO") or AIRPORT.get(code),"metadata_source":"NOAA ISD station history","metadata_end":r.get("END"),"scope":"Ankara public station" if code in KNOWN else "regional search candidate"}
         if key not in rows or row["metadata_end"]>rows[key]["metadata_end"]:rows[key]=row
     return rows
 def ts(value):
@@ -48,13 +51,14 @@ def parse_meteostat(body,now):
     # when the corresponding field has explicitly observational provenance.
     if not reader.fieldnames:raise ValueError("missing header")
     reader.fieldnames=[x.strip().lower() for x in reader.fieldnames]
-    if not ("time" in reader.fieldnames or "date" in reader.fieldnames):raise ValueError("missing time column")
+    split={"year","month","day","hour"}<=set(reader.fieldnames) # current Meteostat layout
+    if not (split or "time" in reader.fieldnames or "date" in reader.fieldnames):raise ValueError("missing time column")
     if not any(f+"_source" in reader.fieldnames for f in LIMITS):
         raise ValueError("missing parameter provenance")
     out=[]
     for r in reader:
-        time=r.get("time") or r.get("date")
-        if time and len(time)==10 and r.get("hour") is not None:time+="T"+r["hour"].zfill(2)+":00:00"
+        time="{}-{:0>2}-{:0>2}T{:0>2}:00:00".format(r["year"],r["month"],r["day"],r["hour"]) if split else r.get("time") or r.get("date")
+        if not split and time and len(time)==10 and r.get("hour") is not None:time+="T"+r["hour"].zfill(2)+":00:00"
         t=ts(time)
         if t is None or not now-timedelta(days=45)<=t<=now:continue
         values={};sources={}
@@ -64,29 +68,22 @@ def parse_meteostat(body,now):
             if source in ALLOWED and v is not None and lo<=v<=hi:values[f]=v;sources[f]="Meteostat/"+source
         if values:out.append({"time":t.isoformat(),"values":values,"sources":sources})
     return out
-def parse_isd(body,now):
-    reader=csv.DictReader(io.StringIO(body))
-    if not {"DATE","TMP"}.issubset(reader.fieldnames or []):raise ValueError("missing ISD fields")
+GHCNH="https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/{y}/psv/GHCNh_{id}_{y}.psv"
+def parse_ghcnh(body,now):
+    """NOAA GHCNh (successor of ISD): measured values that carry no failed check."""
+    reader=csv.DictReader(io.StringIO(body),delimiter="|")
+    if not {"DATE","temperature","temperature_Quality_Code"}.issubset(reader.fieldnames or []):raise ValueError("missing GHCNh fields")
     out=[]
-    # NOAA quality flags 0,1,4,5: passed checks; reject suspect/missing.
-    def qvalue(v,i,q,scale,missing):
-        a=(v or "").split(",")
-        if len(a)<=max(i,q) or a[q] not in {"0","1","4","5"}:return None
-        x=number(a[i])
-        return x*scale if x is not None and abs(x)!=missing else None
     for r in reader:
         t=ts(r.get("DATE"))
         if t is None or not now-timedelta(days=45)<=t<=now:continue
-        fields={"temp":qvalue(r.get("TMP"),0,1,.1,9999),"dwpt":qvalue(r.get("DEW"),0,1,.1,9999),"pres":qvalue(r.get("SLP"),0,1,.1,99999),"wspd":qvalue(r.get("WND"),3,4,.36,9999),"wdir":qvalue(r.get("WND"),0,1,1,999),"vsby":qvalue(r.get("VIS"),0,1,1,999999)}
-        # WND speed is in tenths of m/s. Only 1-hour precipitation,
-        # explicit valid condition codes, no overlapping totals.
-        a=(r.get("AA1") or "").split(",")
-        if len(a)>=4 and a[0]=="01" and a[2] in {"0","1","2","3","4","5","6","7","8","9","E","I","J"}:
-            # Condition flags can encode trace or an incomplete interval;
-            # accept only normal/no special condition, never assume zero.
-            if a[2]=="9":fields["prcp"]=qvalue(r.get("AA1"),1,3,.1,9999)
-        v={f:x for f,x in fields.items() if x is not None and LIMITS[f][0]<=x<=LIMITS[f][1]}
-        if v:out.append({"time":t.isoformat(),"values":v,"sources":{f:"NOAA/ISD" for f in v}})
+        v={}
+        for f,(column,scale) in {"temp":("temperature",1),"dwpt":("dew_point_temperature",1),"rhum":("relative_humidity",1),"wspd":("wind_speed",3.6),"wpgt":("wind_gust",3.6),"wdir":("wind_direction",1),"pres":("sea_level_pressure",1)}.items():
+            x=number(r.get(column))
+            if x is None or (r.get(column+"_Quality_Code") or "").strip() not in {"","0","1","4","5"}:continue
+            x=round(x*scale,2)
+            if LIMITS[f][0]<=x<=LIMITS[f][1]:v[f]=x
+        if v:out.append({"time":t.isoformat(),"values":v,"sources":{f:"NOAA/GHCNh" for f in v}})
     return out
 def parse_iem(body,now,station):
     reader=csv.DictReader(io.StringIO("\n".join(x for x in body.splitlines() if not x.startswith("#"))))
@@ -118,6 +115,7 @@ def merge(rows):
         if v:result.append({"time":t.isoformat(),"values":v,"sources":src})
     return result
 def summarize(rows,station,now):
+    kept={t for t,_ in despike(sorted((ts(r["time"]),r["values"]["temp"]) for r in rows if "temp" in r["values"]))}
     groups=defaultdict(list)
     for r in rows:
         t=ts(r["time"]).astimezone(TZ)
@@ -126,12 +124,12 @@ def summarize(rows,station,now):
     for day,a in sorted(groups.items()):
         stats={}
         for f in LIMITS:
-            series=[(t,r["values"][f],r["sources"][f]) for t,r in a if f in r["values"]]
+            series=[(t,r["values"][f],r["sources"][f]) for t,r in a if f in r["values"] and (f!="temp" or t.astimezone(UTC) in kept)]
             if not series:continue
             start=datetime.combine(day,datetime.min.time(),TZ)
             times=[start]+[t for t,_,_ in series]+[start+timedelta(days=1)]
             gap=max((y-x).total_seconds()/3600 for x,y in zip(times,times[1:]))
-            bins=len({t.hour for t,_,_ in series});qc=bins>=22 and gap<=2.5
+            bins=len({t.hour for t,_,_ in series});qc=bins>=MIN_HOURS and gap<=MAX_GAP
             values=[v for _,v,_ in series]
             item={"n":len(values),"hour_bins":bins,"max_gap_hours":round(gap,3),"qc":qc,"sources":sorted({s for _,_,s in series}),"min":min(values),"max":max(values)}
             # Mean only for scalar quantities, not wind directions; no
@@ -162,7 +160,7 @@ def parse_awc_raw(raw,now,station):
 def reason(e):
     # Public source names only, no URLs or private station details.
     if isinstance(e,ValueError):return str(e)[:120]
-    return type(e).__name__
+    return type(e).__name__+(f" {e.code}" if isinstance(e,HTTPError) else "")
 def ghcnd(meta,now):
     # Separate published daily summaries: reporting-day convention not
     # established as Istanbul civil day, so never feed main scores.
@@ -181,7 +179,7 @@ def ghcnd(meta,now):
             except ValueError:continue
             if v==-9999 or not (now-timedelta(days=90)<=t<now):continue
             result[t.date().isoformat()][f]={"value":round(v*allowed[f],2),"measurement_flag":entry[5:6].strip(),"source_flag":entry[7:8].strip()}
-    if result:write(ROOT/"data/network/daily_reports"/meta["id"]+".json",{"schema":1,"station":meta["id"],"source":"NOAA GHCN-Daily","reporting_day":"source-defined; not used for local-day verification","days":[{"date":d,"values":v} for d,v in sorted(result.items())]})
+    if result:write(ROOT/"data/network/daily_reports"/(meta["id"]+".json"),{"schema":1,"station":meta["id"],"source":"NOAA GHCN-Daily","reporting_day":"source-defined; not used for local-day verification","days":[{"date":d,"values":v} for d,v in sorted(result.items())]},compact=True)
     return len(result)
 
 def station_task(meta,now):
@@ -208,8 +206,9 @@ def station_task(meta,now):
             r=parse_meteostat(gzip.decompress(download(f"https://data.meteostat.net/hourly/{y}/{meta['wmo']}.csv.gz")).decode("utf-8-sig"),now);rows.extend(r);status.append({"source":"Meteostat","n":len(r)})
         except Exception as e:status.append({"source":"Meteostat","error":reason(e)})
         try:
-            r=parse_isd(download(f"https://www.ncei.noaa.gov/data/global-hourly/access/{y}/{meta['wmo']}099999.csv").decode("utf-8-sig"),now);rows.extend(r);status.append({"source":"NOAA ISD","n":len(r)})
-        except Exception as e:status.append({"source":"NOAA ISD","error":reason(e)})
+            id="TUI0000"+key if key in AIRPORT.values() else "TUM000"+meta["wmo"]
+            r=parse_ghcnh(download(GHCNH.format(y=y,id=id)).decode("latin1"),now);rows.extend(r);status.append({"source":"NOAA GHCNh","n":len(r)})
+        except Exception as e:status.append({"source":"NOAA GHCNh","error":reason(e)})
     try:status.append({"source":"NOAA GHCN-Daily","n_days":ghcnd(meta,now)})
     except Exception as e:status.append({"source":"NOAA GHCN-Daily","error":reason(e)})
     rows=merge(rows);days=summarize(rows,key,now)
@@ -219,16 +218,17 @@ def station_task(meta,now):
     for day,items in byday.items():
         path=ROOT/"data/network/hourly"/key/(day+".json")
         if path.exists():items=merge(json.loads(path.read_text())["rows"]+items)
-        write(path,{"schema":1,"station":key,"date":day,"rows":items})
+        write(path,{"schema":1,"station":key,"date":day,"rows":items},compact=True)
     for d in days:
-        p=ROOT/"data/reference/observations"/key/(d["date"]+".json")
+        p=ROOT/"data/reference/observations"/key/(d["date"]+".json");old=None
         if p.exists():
             old=json.loads(p.read_text())
             if old.get("temp_qc"):
                 # Preserve previously accepted extrema; enrich other parameters.
                 d={**old,"parameters":{**old.get("parameters",{}),**d["parameters"]}}
             elif old.get("hour_bins",0)>d["hour_bins"] and not d["temp_qc"]:d={**old,"parameters":d["parameters"]}
-        write(p,d)
+        # A new access time alone is not a change.
+        if old is None or {**d,"available_at":0}!={**old,"available_at":0}:write(p,d,compact=True)
     newest=rows[-1] if rows else None
     # Existing verified daily records are not erased by a new source outage.
     old_days=[json.loads(p.read_text()) for p in (ROOT/"data/reference/observations"/key).glob("*.json")]
@@ -244,6 +244,6 @@ def main():
         key=AIRPORT.get(code,code)
         stations.setdefault(key,{"id":key,"wmo":code,"name":label,"latitude":None,"longitude":None,"elevation":None,"icao":AIRPORT.get(code),"scope":"Ankara public station","metadata_source":"public station identifier; coordinates not verified"})
     with ThreadPoolExecutor(max_workers=6) as pool:results=list(pool.map(lambda m:station_task(m,now),stations.values()))
-    write(path,{"schema":1,"checked_at":now.isoformat(),"districts":DISTRICTS,"stations":results,"source":"Meteostat CC BY 4.0; NOAA NCEI; IEM METAR","scope":"known Ankara stations and regional bounding box candidates"})
+    write(path,{"schema":1,"checked_at":now.isoformat(),"districts":DISTRICTS,"stations":results,"source":"Meteostat CC BY 4.0; NOAA NCEI (GHCNh, GHCN-Daily); IEM METAR","scope":"known Ankara stations and regional bounding box candidates"})
     print("Stations attempted:",len(results),"observations:",sum(s["sample_count"]>0 for s in results),"quality days:",sum(s["qc_days"] for s in results))
 if __name__=="__main__":main()

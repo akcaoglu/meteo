@@ -23,17 +23,10 @@ def ratio(a,b):
 def load(folder):
     return [json.loads(p.read_text(encoding="utf-8")) for p in sorted((ROOT/"data"/folder).glob("*.json"))]
 
-def valid_run(r):
-    assert r["schema"] == 1 and r["target"] == TARGET
+def valid_run(r,target=TARGET):
+    assert r["schema"] == 1 and r["target"] == target
     assert r["id"] == r["issued_date"]
     d0 = date.fromisoformat(r["issued_date"])
-    if r["status"]!="deneme" and d0>=date(2026,12,14):
-        evidence=r["aprs"]
-        assert evidence["status"] in ("used","limited","unavailable")
-        assert isinstance(evidence["summary"],str) and evidence["summary"].strip()
-        assert isinstance(evidence["effect"],str) and evidence["effect"].strip()
-        if evidence["status"]=="used":
-            assert evidence.get("verified_stations",0)>=1
     if r["status"] != "deneme":
         dt = datetime.fromisoformat(r["issued_at"])
         assert dt.tzinfo and dt.astimezone(TZ).date() == d0
@@ -78,18 +71,18 @@ def valid_obs(o):
         assert number(o.get("wind_kmh")) and o["wind_kmh"]>=0 and o.get("wind_complete") is True
     return o
 
-def matches(runs,observations,asof):
+def matches(runs,observations,asof,target=TARGET):
     # Fixed verification target: A only; never silently switch station.
     obs={}
     for o in observations:
-        valid_obs(o)
+        if target==TARGET:valid_obs(o)
         if o["source_code"]!="A": continue
         key=o["date"]
         if key in obs: raise ValueError("duplicate primary observation day "+key)
         obs[key]=o
     seen=set(); out=[]
     for r in runs:
-        valid_run(r)
+        valid_run(r,target)
         if r["id"] in seen: raise ValueError("duplicate issue date")
         seen.add(r["id"])
         if r["status"]=="deneme": continue
@@ -98,7 +91,7 @@ def matches(runs,observations,asof):
             if d["date"]>=asof: continue
             o=obs.get(d["date"])
             if o and o.get("available_at") and datetime.fromisoformat(o["available_at"]).astimezone(TZ).date().isoformat()>asof: o=None
-            out.append({"issue":r["issued_date"],"issued_at":issued.isoformat(),"date":d["date"],"lead":d["lead"],"forecast":d,"obs":o,"method":r["method"],"aprs_status":(r.get("aprs") or {}).get("status","unavailable")})
+            out.append({"issue":r["issued_date"],"issued_at":issued.isoformat(),"date":d["date"],"lead":d["lead"],"forecast":d,"obs":o,"method":r["method"]})
     return out
 
 def scored(rows,field):
@@ -134,44 +127,26 @@ def events(rows,kind):
 def summary(rows):
     return {"due":len(rows),"observed":sum(bool(r["obs"] and (r["obs"]["temp_qc"] or r["obs"]["rain_qc"] or r["obs"]["wind_qc"])) for r in rows),"tmin":continuous(rows,"tmin"),"tmax":continuous(rows,"tmax"),"rain_mm":continuous(rows,"rain_mm"),"wind_kmh":continuous(rows,"wind_kmh"),"rain":events(rows,"rain"),"frost":events(rows,"frost")}
 
-def calibration(rows,field,lead):
-    # Compare raw reference with a prospective mean-bias correction, using
-    # observations available before each issue only. Never activate here.
-    candidates=[]
-    for r,p,a in scored([r for r in rows if r["lead"]==lead],field):
-        ref=r["forecast"].get("reference") or {}
-        if ref.get("name") and number(ref.get(field)):
-            candidates.append((r,ref["name"],ref[field],a))
-    results=[]
-    for name in sorted({x[1] for x in candidates}):
-        pairs=sorted([x for x in candidates if x[1]==name],key=lambda x:x[0]["date"])
-        errors=[]; raw=[]; used=[]
-        for r,_,p,a in pairs:
-            t=datetime.fromisoformat(r["issued_at"])
-            history=[b-y for old,_,b,y in pairs if old["date"]<r["date"] and datetime.fromisoformat(old["obs"]["available_at"])<t]
-            if len(history)<MIN_TRAIN: continue
-            correction=max(-3,min(3,st.mean(history[-90:])))
-            raw.append(abs(p-a));errors.append(abs(p-correction-a));used.append(r["date"])
-        n=len(errors); a=mean(raw); b=mean(errors)
-        results.append({"reference":name,"field":field,"lead":lead,"n":n,"raw_mae":a,"corrected_mae":b,"status":"review_candidate" if n>=MIN_TEST and a is not None and a-b>=0.1 else "insufficient_or_no_gain","first_test":used[0] if used else None,"last_test":used[-1] if used else None})
-    return results
-
-def local_comparison(rows):
-    out=[]
-    for k in range(1,8):
-        result={"lead":k}
-        for field in ("tmin","tmax"):
-            paired=[]
-            for r,p,a in scored([r for r in rows if r["lead"]==k and r["aprs_status"]=="used"],field):
-                b=r["forecast"].get("local_baseline") or {}
-                if b.get("name") and number(b.get(field)):paired.append((p,a,b[field]))
-            final=mean([abs(p-a) for p,a,b in paired]);base=mean([abs(b-a) for p,a,b in paired])
-            result[field]={"n":len(paired),"with_aprs_mae":final,"baseline_mae":base,"gain":round(base-final,4) if base is not None and final is not None else None}
-        out.append(result)
+def station_runs(target):
+    """Issued station forecasts; records before 2.0 held only temperatures."""
+    out=[];new=sorted((ROOT/"data/station_forecasts"/target).glob("*.json"));names={p.name for p in new}
+    for p in [p for p in sorted((ROOT/"data/learning/reference_forecasts"/target).glob("*.json")) if p.name not in names]+new:
+        r=json.loads(p.read_text(encoding="utf-8"))
+        if "status" not in r:
+            r={"schema":1,"id":p.stem,"issued_date":p.stem,"issued_at":r["issued_at"],"target":target,"status":"regular","method":"1.2-median","days":r["days"]}
+        out.append(r)
     return out
 
-def build(runs,obs,asof):
-    rows=matches(runs,obs,asof)
+def station_obs(target):
+    """Measured daily extremes in the shape matches() expects."""
+    out=[]
+    for p in sorted((ROOT/"data/reference/observations"/target).glob("*.json")):
+        o=json.loads(p.read_text(encoding="utf-8"))
+        out.append({"source_code":"A","date":o["date"],"available_at":o["available_at"],"temp_qc":o["temp_qc"],"tmin":o["tmin"],"tmax":o["tmax"],"rain_qc":False,"wind_qc":False})
+    return out
+
+def build(runs,obs,asof,target=TARGET):
+    rows=matches(runs,obs,asof,target)
     leads=[{"lead":k,**summary([r for r in rows if r["lead"]==k])} for k in range(1,8)]
     months=[{"month":m,**summary([r for r in rows if r["date"].startswith(m)])} for m in sorted({r["date"][:7] for r in rows})]
     rolling={str(n):[{"lead":k,**summary([r for r in rows if r["lead"]==k and r["date"]>=(date.fromisoformat(asof)-timedelta(days=n)).isoformat()])} for k in range(1,8)] for n in (30,90)}
@@ -179,27 +154,36 @@ def build(runs,obs,asof):
     for r in rows:
         o=r["obs"]; f=r["forecast"]
         daily.append({"issue":r["issue"],"date":r["date"],"lead":r["lead"],"method":r["method"],"tmin":f.get("tmin"),"tmax":f.get("tmax"),"tmin_observed":o["tmin"] if o and o["temp_qc"] else None,"tmax_observed":o["tmax"] if o and o["temp_qc"] else None,"rain_probability":f.get("rain_probability"),"rain_observed":o["rain_mm"] if o and o["rain_qc"] else None})
-    return {"schema":1,"asof":asof,"runs":sorted(runs,key=lambda r:r["issued_date"],reverse=True),"metrics":{"local_comparison":local_comparison(rows),"all":leads,"rolling":rolling,"monthly":months,"unique_observation_days":len({r["date"] for r in rows if r["obs"] and r["obs"]["temp_qc"]}),"calibration":[x for k in range(1,8) for f in ("tmin","tmax") for x in calibration(rows,f,k)],"daily":daily}}
+    return {"schema":1,"asof":asof,"runs":sorted(runs,key=lambda r:r["issued_date"],reverse=True),"metrics":{"all":leads,"rolling":rolling,"monthly":months,"unique_observation_days":len({r["date"] for r in rows if r["obs"] and r["obs"]["temp_qc"]}),"daily":daily}}
+
+STATIONS={"17130":{"name":"Ankara Bölge","detail":"Keçiören · WMO 17130 · Çankaya tahmin noktasına yaklaşık 6 km","source":"NOAA GHCNh, Meteostat"},
+          "LTAC":{"name":"Esenboğa","detail":"Havalimanı · Çankaya tahmin noktasına yaklaşık 28 km","source":"IEM / NOAA METAR"}}
+FULL_RUNS=30   # older runs keep only their archive line on the site
 
 def main():
     runs=load("forecasts"); obs=load("observations")
     asof=datetime.now(TZ).date().isoformat()
+    revisions={r["id"]:r for r in load("revisions")}
     payload=build(runs,obs,asof)
     from reference_score import build_reference
-    payload['reference_network']=build_reference(ROOT,asof)
+    payload["reference_network"]=build_reference(ROOT,asof)
     payload["generated_at"]=datetime.now(TZ).isoformat()
-    payload["reviews"]={r["id"]:r for r in load("reviews")}
+    for i,r in enumerate(payload["runs"]):
+        if r["id"] in revisions:
+            revision=revisions[r["id"]];valid_run(revision);r.update(revision)
+    payload["archive"]=[{k:r.get(k) for k in ("id","issued_date","summary","report","status","revision")} for r in payload["runs"]]
+    payload["runs"]=payload["runs"][:FULL_RUNS]
     lp=ROOT/"data/learning/state.json"
     payload["learning"]=json.loads(lp.read_text()) if lp.exists() else None
     np=ROOT/"data/network/status.json"
     payload["network"]=json.loads(np.read_text()) if np.exists() else None
-    revisions={r["id"]:r for r in load("revisions")}
-    for r in payload["runs"]:
-        if r["id"] in revisions and r["status"]=="deneme":
-            revision=revisions[r["id"]]
-            valid_run(revision)
-            r.update(revision)
+    payload["stations"]={}
+    for t,info in STATIONS.items():
+        b=build(station_runs(t),station_obs(t),asof,t);latest=[r for r in b["runs"] if r["method"]!="1.2-median"]
+        payload["stations"][t]={**info,"runs":latest[:FULL_RUNS],"metrics":b["metrics"]}
     output=ROOT/"docs"/"data"/"site.json";output.parent.mkdir(parents=True,exist_ok=True)
-    output.write_text(json.dumps(payload,ensure_ascii=False,allow_nan=False,indent=2)+"\n",encoding="utf-8")
-    print("Built",len(runs),"runs;",len(payload["metrics"]["daily"]),"due matches;",payload["metrics"]["unique_observation_days"],"verified temperature days.")
+    output.write_text(json.dumps(payload,ensure_ascii=False,allow_nan=False,separators=(",",":"))+"\n",encoding="utf-8")
+    # Small file the watchdog reads to see what is really published.
+    output.with_name("version.json").write_text(json.dumps({"latest_run":payload["runs"][0]["id"],"generated_at":payload["generated_at"]})+"\n")
+    print("Built",len(runs),"runs;",{t:s["metrics"]["unique_observation_days"] for t,s in payload["stations"].items()},"scored station days;",output.stat().st_size,"bytes")
 if __name__=="__main__": main()

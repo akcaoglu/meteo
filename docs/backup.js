@@ -21,7 +21,7 @@ async function showBackup(latestDate){
  const url="https://api.open-meteo.com/v1/forecast?latitude=39.90&longitude=32.85&timezone=Europe%2FIstanbul&forecast_days=7&daily=temperature_2m_min,temperature_2m_max,precipitation_sum";
  const r=await fetch(url,{signal:abort.signal,cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"});if(!r.ok)throw Error("http");
  const rows=normalizeBackup(await r.json(),today);if(rows.length!==7)throw Error("incomplete");
- root.replaceChildren(el("h2","Güncel yedek tahmin"),el("p","METEO'nun bugünkü arşivli tahmini henüz yok. Open-Meteo model tahmini · arşiv ve başarı hesabı dışında.","muted"));
+ root.replaceChildren(el("h2","Güncel yedek tahmin"),el("p","Bugünün METEO tahmini henüz yok. Open-Meteo model tahmini · arşiv ve başarı hesabı dışında.","muted"));
  const grid=el("div",undefined,"forecast-grid");
  for(const d of rows){const card=el("div",undefined,"backup-day");card.append(el("strong",dayfmt(d.date)));const temps=el("div",undefined,"temp");temps.append(el("span",fmt(d.tmax)+"°","warm"),el("span",fmt(d.tmin)+"°","cool"));card.append(temps,el("small","Yağış: "+(d.rain===null?"—":fmt(d.rain)+" mm")));grid.append(card)}root.append(grid);
  const footer=el("p",new Date().toLocaleString("tr-TR",{timeZone:"Europe/Istanbul"})+" TSİ · ","muted");footer.append(link("Open-Meteo","https://open-meteo.com/"));root.append(footer);

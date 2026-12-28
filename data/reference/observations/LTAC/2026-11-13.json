@@ -1,15 +1,1 @@
-{
-  "schema": 1,
-  "station": "LTAC",
-  "date": "2026-11-13",
-  "available_at": "2026-12-13T19:23:00.242525+03:00",
-  "source": "Iowa Environmental Mesonet / METAR",
-  "source_url": "https://mesonet.agron.iastate.edu/request/download.phtml?network=TR__ASOS",
-  "kind": "sampled_temperature_extrema",
-  "count": 48,
-  "hour_bins": 24,
-  "max_gap_hours": 0.5,
-  "temp_qc": true,
-  "tmin": 6.0,
-  "tmax": 18.0
-}
+{"schema":1,"station":"LTAC","date":"2026-11-13","available_at":"2026-12-13T19:23:00.242525+03:00","source":"Iowa Environmental Mesonet / METAR","source_url":"https://mesonet.agron.iastate.edu/request/download.phtml?network=TR__ASOS","kind":"sampled_temperature_extrema","count":48,"hour_bins":24,"max_gap_hours":0.5,"temp_qc":true,"tmin":6.0,"tmax":18.0,"parameters":{"temp":{"n":8,"hour_bins":8,"max_gap_hours":16.0,"qc":false,"sources":["Meteostat/dwd_poi","Meteostat/metar"],"min":12.0,"max":17.0,"sample_mean":14.338},"rhum":{"n":8,"hour_bins":8,"max_gap_hours":16.0,"qc":false,"sources":["Meteostat/dwd_poi","Meteostat/metar"],"min":52.0,"max":67.0,"sample_mean":59.25},"wspd":{"n":2,"hour_bins":2,"max_gap_hours":18.0,"qc":false,"sources":["Meteostat/dwd_poi"],"min":15.0,"max":21.0,"sample_mean":18.0},"wdir":{"n":8,"hour_bins":8,"max_gap_hours":16.0,"qc":false,"sources":["Meteostat/dwd_poi","Meteostat/metar"],"min":150.0,"max":240.0},"pres":{"n":8,"hour_bins":8,"max_gap_hours":16.0,"qc":false,"sources":["Meteostat/dwd_poi","Meteostat/metar"],"min":1016.9,"max":1020.0,"sample_mean":1018.9},"cldc":{"n":8,"hour_bins":8,"max_gap_hours":16.0,"qc":false,"sources":["Meteostat/dwd_poi","Meteostat/metar"],"min":4.0,"max":6.0,"sample_mean":4.375}}}

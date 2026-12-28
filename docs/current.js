@@ -35,7 +35,7 @@ function parseIemCsv(text,now=Date.now()){
 }
 async function directIem(signal){
  const now=new Date(),start=new Date(now.getTime()-86400000),end=new Date(now.getTime()+86400000),p=new URLSearchParams({tz:"Etc/UTC",format:"onlycomma",latlon:"no",elev:"no",missing:"M",trace:"T",direct:"no"});
- for(const s of ["LTAC","LTAD"])p.append("station",s);
+ p.append("station","LTAC");
  for(const f of ["tmpc","dwpc","sknt","wxcodes","skyc1","skyc2","skyc3","skyc4"])p.append("data",f);
  for(const [i,d] of [[1,start],[2,end]]){p.set("year"+i,d.getUTCFullYear());p.set("month"+i,d.getUTCMonth()+1);p.set("day"+i,d.getUTCDate())}
  p.append("report_type","3");p.append("report_type","4");
@@ -55,9 +55,9 @@ function render(v){
  const main=make("div",undefined,"current-main");
  main.append(make("span",stationNames[v.station],"current-condition"),make("strong",format(v.temperature_c,"°C")),make("span",v.condition||"Hava durumu bildirilmedi","current-condition"),make("span","Ölçüm: "+new Date(v.observed_at).toLocaleString("tr-TR",{timeZone:"Europe/Istanbul",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+" TSİ · "+age+" dk önce","current-time"));
  const facts=make("div",undefined,"current-facts");
- for(const [name,value] of [[v.source==="local"?"Nem":"Nem (hesaplanan)",format(v.humidity_percent,"%")],["Rüzgar",format(v.wind_kmh," km/sa")],["Kaynak",sources[v.source]]]){const fact=make("div",undefined,"current-fact");fact.append(make("small",name),make("strong",value));facts.append(fact)}
+ for(const [name,value] of [[v.source==="local"?"Nem":"Nem (hesaplanan)",valid(v.humidity_percent)?"%"+Math.round(v.humidity_percent):"—"],["Rüzgar",format(v.wind_kmh," km/sa")],["Kaynak",sources[v.source]]]){const fact=make("div",undefined,"current-fact");fact.append(make("small",name),make("strong",value));facts.append(fact)}
  const heading=make("div",undefined,"current-weather-head");heading.append(main);if(v.condition&&typeof weatherIcon==="function")heading.append(weatherIcon(v.condition,true));body.replaceChildren(heading,facts);
- if(v.station!=="local")body.append(make("p","Çankaya için güncel yerel ölçüm yok. Gösterilen değer havalimanına aittir.","current-time"));
+ if(v.station!=="local")body.append(make("p","Ankara'da anlık yayımlanan tek açık ölçüm. Kent merkezi farklı olabilir.","current-time"));
 }
 function unavailable(){body.replaceChildren(make("p","Güncel gerçek ölçüm alınamıyor.","current-condition"),make("p","Son 90 dakika içinde doğrulanmış ölçüm yok. Günlük tahmin aşağıda.","current-time"))}
 async function refresh(){
@@ -65,8 +65,7 @@ async function refresh(){
  const abort=new AbortController(),timeout=setTimeout(()=>abort.abort(),16000);
  const read=async name=>{try{const r=await fetch(base+name+"?t="+Math.floor(Date.now()/60000),{signal:abort.signal,cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"});if(!r.ok)return [];const j=await r.json();return j.schema===1&&Array.isArray(j.observations)?j.observations:[]}catch{return []}};
  try{
- const [local,official]=await Promise.all([read("local.json"),read("latest.json")]);
- const rows=[...local,...official];let chosen=null;try{chosen=normalize({schema:1,observations:rows})}catch{}
+ const rows=[...await read("latest.json")];let chosen=null;try{chosen=normalize({schema:1,observations:rows})}catch{}
  // No dependency on scheduled jobs when the repository's last observation is missing or old.
  if(!chosen||chosen.station!=="local"&&Date.now()-Date.parse(chosen.observed_at)>35*60000){
    const backup=new AbortController(),timer=setTimeout(()=>backup.abort(),12000);

@@ -1,5 +1,19 @@
 # Yöntem ve yayın değişiklikleri
 
+## 2026-12-28 — 2.0 ölçümle sınanan tahmin
+
+- Çankaya'ya en yakın resmi istasyon olan Ankara Bölge (17130) için NOAA GHCNh ölçümleri alınıyor; tahminler ilk kez kent merkezinde puanlanabiliyor.
+- Düzeltme yöntemi yenilendi: altı model, model başına sapma, mevsim penceresi. Son bir yılın sıralı sınamasında 17130'da bir gün sonrası hatası en düşük sıcaklıkta 0,95'ten 0,70 °C'ye, en yüksekte 0,88'den 0,66 °C'ye indi.
+- Yağış ve don olasılığı, rüzgâr, hamle, bulut, kar ve bugünün özeti eklendi. Etiketler ile olay alanları aynı kuralı kullanıyor.
+- Yayın zinciri onarıldı: yedekten üretilen tahmin artık siteyi de yeniliyor, denetim yayımlanan sayfaya bakıyor.
+- Meteostat'ın yeni sütun düzeni ve GHCN-Daily kayıt hatası düzeltildi; kapanan NOAA ISD yerine GHCNh kullanılıyor. Tek ölçümlük sıçramalar eleniyor.
+- Veri kesintisi artık GitHub'da kayıt açıyor.
+- Kullanılmayan yerel istasyon (APRS) bağlantısı kaldırıldı.
+
+## 2026-12-14 — 1.2 otomatik öğrenme
+
+- Günlük otomatik tahmin, istasyon ağı taraması ve ilk uyarlamalı ağırlık denemesi. Hiçbir düzeltme devreye girmedi.
+
 ## 0.9 — Otomatik yayın ve veri laboratuvarı
 
 - Günlük tahmin üretimi, yeniden deneme ve Pages dağıtımı GitHub Actions üzerinde çalışır.

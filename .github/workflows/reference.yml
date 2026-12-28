@@ -1,25 +1,18 @@
 name: METEO reference data
 on:
   schedule:
-    - cron: '17 3,4,5,6,9,12,15 * * *'
+    # GitHub starts scheduled runs hours late, so many early slots are listed.
+    # Runs before 05.00 Istanbul time only refresh measurements.
+    - cron: '7,37 0-5 * * *'
+    - cron: '17 7,9,12,15,18 * * *'
   workflow_dispatch:
   push:
     branches: [main]
-    paths:
-      - 'verification/network_collect.py'
-      - 'verification/test_network.py'
-      - 'verification/adaptive.py'
-      - 'verification/test_adaptive.py'
-      - 'verification/central_collect.py'
-      - 'verification/regional_forecast.py'
-      - 'verification/auto_forecast.py'
-      - 'verification/test_auto_forecast.py'
-      - 'verification/reference_collect.py'
-      - 'verification/reference_score.py'
-      - 'verification/test_reference.py'
-      - '.github/workflows/reference.yml'
+    paths: ['verification/*.py','data/backtest/**','.github/workflows/reference.yml']
 permissions:
   contents: write
+  actions: write
+  issues: write
 concurrency:
   group: meteo-reference
   cancel-in-progress: false
@@ -27,31 +20,36 @@ jobs:
   collect:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: main
-          fetch-depth: 0
       - name: Test and collect real data
         run: |
           python3 -m unittest discover -s verification -p 'test_*.py'
           python3 verification/reference_collect.py
           python3 verification/network_collect.py
-          python3 verification/adaptive.py
+          python3 verification/calibration.py
           python3 verification/auto_forecast.py
-          python3 verification/regional_forecast.py
           python3 verification/build.py
-          git restore -- docs/data/site.json
       - name: Commit data and original daily forecast
         run: |
           git config user.name 'meteo-data[bot]'
           git config user.email 'meteo-data[bot]@users.noreply.github.com'
-          git add data/reference/ data/network/ data/learning/ data/forecasts/ reports/ README.md
+          git add data/ reports/ README.md
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'METEO daily automatic update'
-          git pull --rebase origin main
           for attempt in 1 2 3; do
-            if git push origin HEAD:main; then exit 0; fi
             git pull --rebase origin main
+            if git push origin HEAD:main; then exit 0; fi
           done
           exit 1
+      # Pushes and runs made with GITHUB_TOKEN start no other workflow, except
+      # through workflow_dispatch: publish explicitly.
+      - name: Publish the site
+        run: gh workflow run pages.yml --ref main
+      - name: Report data outages
+        if: always()
+        run: python3 verification/health.py

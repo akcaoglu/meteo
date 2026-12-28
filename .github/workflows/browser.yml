@@ -1,8 +1,10 @@
 name: METEO browser checks
 on:
   push:
-    branches: [main]
+    branches: [main, 'claude/**']
     paths: ['docs/**','verification/**','.github/workflows/browser.yml']
+  schedule:
+    - cron: '41 10 * * 1'
   workflow_dispatch:
 permissions:
   contents: read
@@ -11,11 +13,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Build and check mobile layouts
         run: |
           python3 verification/build.py
-          npm install --no-save --no-package-lock playwright
+          npm install --no-save --no-package-lock playwright@1
           npx playwright install --with-deps chromium
           python3 -m http.server 8765 --directory docs &
           node verification/browser.cjs
