@@ -17,3 +17,7 @@ Ankara için **deneysel, amatör bir meteoroloji projesi**: her gün yedi günl�
 Hedef yayın saati 06.30 (Türkiye). Sistem GitHub Actions üzerinde çalışır; kişisel sunucu veya yapay zekâ servisi gerekmez.
 
 METEO resmi meteoroloji hizmeti değildir. Önemli kararlarda ve tehlikeli hava koşullarında [Meteoroloji Genel Müdürlüğünün](https://www.mgm.gov.tr/) tahmin ve uyarılarını esas alın.
+
+## Lisans
+
+Kod: [MIT](LICENSE). Tahminler, raporlar ve veri derlemeleri: [CC BY 4.0](data/LICENSE.md). Üçüncü taraf verileri [kendi koşullarına](SOURCES.md) tabidir.

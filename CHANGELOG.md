@@ -9,6 +9,7 @@
 - Meteostat'ın yeni sütun düzeni ve GHCN-Daily kayıt hatası düzeltildi; kapanan NOAA ISD yerine GHCNh kullanılıyor. Tek ölçümlük sıçramalar eleniyor.
 - Veri kesintisi artık GitHub'da kayıt açıyor.
 - Kullanılmayan yerel istasyon (APRS) bağlantısı kaldırıldı.
+- Lisans eklendi: kod MIT, veri CC BY 4.0.
 
 ## 2026-12-14 — 1.2 otomatik öğrenme
 
