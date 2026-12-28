@@ -1,14 +1,18 @@
 """Turn silent data outages into one GitHub issue that opens and closes itself."""
 import json,os,subprocess
-from datetime import date,datetime
+from datetime import date,datetime,timedelta
 from reference_collect import ROOT,TZ,MODELS,ISSUE_HOUR
 TITLE="METEO: veri kesintisi"
 MAX_AGE={"17130":12,"LTAC":4}   # days since the last accepted measured day
+MAX_SYNOP=timedelta(hours=36)
 def problems(root,now):
     today=now.date();out=[]
     for s,limit in MAX_AGE.items():
         last=max((o["date"] for o in (json.loads(p.read_text()) for p in (root/"data/reference/observations"/s).glob("*.json")) if o.get("temp_qc")),default=None)
         if last is None or (today-date.fromisoformat(last)).days>limit:out.append(f"{s}: son kalite kontrollü ölçüm günü {last or 'yok'} (sınır {limit} gün)")
+    p=root/"data/reference/synop/status.json"
+    for s,t in (json.loads(p.read_text())["latest"] if p.exists() else {}).items():
+        if t is None or now-datetime.fromisoformat(t)>MAX_SYNOP:out.append(f"{s}: son istasyon raporu {t or 'yok'}")
     if now.hour>=ISSUE_HOUR+3:
         key=today.isoformat();n=len(list((root/"data/reference/models"/key).glob("*-cankaya.json")))
         if n<4:out.append(f"Bugün yalnız {n}/{len(MODELS)} model alındı")

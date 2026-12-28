@@ -30,9 +30,13 @@ jobs:
         run: |
           python3 -m unittest discover -s verification -p 'test_*.py'
           python3 verification/reference_collect.py
+          # New sources never stop the daily forecast.
+          python3 verification/synop_collect.py || echo '::warning::station reports failed'
           python3 verification/network_collect.py
           python3 verification/calibration.py
           python3 verification/auto_forecast.py
+          python3 verification/candidates.py || echo '::warning::trial sources failed'
+          python3 verification/candidates.py report || echo '::warning::trial report failed'
           python3 verification/build.py
       - name: Commit data and original daily forecast
         run: |

@@ -11,6 +11,8 @@ Her ikisinde de ortalama mutlak hata ve sapma (tahmin eksi ölçüm) verilir. Ka
 |---|---|
 | `reference_collect.py` | Model, topluluk ve METAR kayıtları |
 | `network_collect.py` | İstasyon ağı: GHCNh, Meteostat, METAR |
+| `synop_collect.py` | Üç saatlik istasyon raporları, yağış |
+| `candidates.py` | Denenen kaynakların kaydı ve karşılaştırması |
 | `quality.py` | Tek ölçümlük sıçramaları eler |
 | `calibration.py` | Düzeltme ve sıralı sınama |
 | `contest.py` | Aylık yöntem yarışması |

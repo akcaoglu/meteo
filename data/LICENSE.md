@@ -4,4 +4,4 @@
 
 Atıf örneği: "METEO, Ertuğrul Akçaoğlu, https://github.com/akcaoglu/meteo, CC BY 4.0".
 
-Bu lisans üçüncü tarafların verileri üzerinde yeni bir hak vermez. Model değerleri (Open-Meteo) ve istasyon ölçümleri (NOAA, Meteostat, IEM) kendi koşullarına tabidir; bunları kullanırken kaynağa da atıf yapın. Liste: [SOURCES.md](../SOURCES.md).
+Bu lisans üçüncü tarafların verileri üzerinde yeni bir hak vermez. Model değerleri (Open-Meteo) ve istasyon ölçümleri (NOAA, Meteostat, IEM, Deutscher Wetterdienst) kendi koşullarına tabidir; bunları kullanırken kaynağa da atıf yapın. Liste: [SOURCES.md](../SOURCES.md).

@@ -1,6 +1,6 @@
 # Tahmin yöntemi
 
-Sürüm 2.2, 28 Aralık 2026. METEO deneysel, amatör bir projedir; resmi meteoroloji hizmeti değildir.
+Sürüm 2.3, 28 Aralık 2026. METEO deneysel, amatör bir projedir; resmi meteoroloji hizmeti değildir.
 
 ## Noktalar
 
@@ -58,7 +58,7 @@ Yürürlükteki ayar geçmiş veride seçildiği için, sitedeki bir yıllık s�
 - **Yağış türü.** Kar suyu eşdeğerinin toplam yağıştaki payı: %70 ve üstü kar, %20–70 karla karışık, altı yağmur.
 - **Gece don.** En düşük sıcaklık 0 °C altındaysa yazılır. Üyelerin yarısından azı aynı görüşteyse "olası" denir.
 
-Yağış olasılığı kalibre edilmemiştir. Don olasılığı Brier skoruyla izlenir. Yağış, güvenilir yerel gün toplamı bulunmadığı için puanlanmaz.
+Yağış olasılığı kalibre edilmemiştir; istasyon raporlarındaki toplamlarla puanlanır. Düzeltme, yeterli yağışlı gün birikince değerlendirilecektir.
 
 ## Ölçüm kalitesi
 
@@ -67,6 +67,18 @@ Yağış olasılığı kalibre edilmemiştir. Don olasılığı Brier skoruyla i
 - Üç saat içindeki iki komşusundan da aynı yönde en az 7 °C sapan tek ölçüm atılır. Örnek: 7 Aralık 2026 saat 09.00'da 17130'un 19,1 °C kaydı.
 - Günlük uç değerler saatlik kayıtlardan hesaplanır; cihazın kesintisiz ölçtüğü uçlardan az farklı olabilir.
 - Kabul edilmiş günlük kayıt korunur.
+
+### İstasyon raporları
+
+Kod: [synop_collect.py](verification/synop_collect.py). 17130 ve Esenboğa'nın üç saatlik SYNOP raporları NOAA'dan, Esenboğa'nın eksikleri DWD'den alınır.
+
+- **Geçici sıcaklık.** Sekiz rapor ile raporlardaki en düşük ve en yüksek değer birlikte kullanılır. En düşük değer önceki akşamın 21.00–24.00 arasını da kapsar; hava gece yarısından sonra soğumadıysa kullanılmaz. Saatlik kayıt gelince geçici değerin yerini alır.
+- **Öğrenmeye girmez.** Cihazın uç değeri ile saatlik örneklerin uç değeri aynı şey değildir. Ölçümün daha erken gelmesi sınamada sıcaklık hatasını azaltmadı; bu yüzden geçici günler yalnız karnede kullanılır.
+- **Yağış.** 6 ve 12 saatlik toplamlar, bir gün önce 21.00'den o gün 21.00'e kadar birleştirilir. Tahmin 00.00–24.00 içindir; üç saatlik kayma puanlamada küçük bir hata kaynağıdır. Parça eksikse gün puanlanmaz.
+
+### Denenen kaynaklar
+
+[candidates.py](verification/candidates.py), arşivi bulunamayan kaynakları (ECMWF AIFS ENS, NOAA AIGEFS, CMC GEPS, DWD MOSMIX) her gün kaydeder ve aynı günlerde yayımlanan tahminle karşılaştırır. Tahmine girmezler. Sonuç için en az 60 gün, yağışta ayrıca 15 yağışlı gün aranır. MOSMIX'in yağış olasılığı 09.00–09.00 içindir.
 
 ## Kesintiye karşı koruma
 

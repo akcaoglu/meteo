@@ -11,20 +11,36 @@ function update(){
  else $("claim").textContent="Bu istasyon için sınama sonucu henüz yok.";
  lineChart($("error-chart"),cells.map(c=>({label:c.lead+" gün",now:shown(c),old:c.median_mae,same:c.persistence_mae})),[{key:"now",label:"METEO",color:"var(--stone)",strong:true},{key:"old",label:"Eski yöntem",color:"var(--frost-ink)"},{key:"same",label:"Bilinen son gün sürseydi",color:"var(--c3)"}]);
  $("method-note").textContent=one?`${PLACES[station]} istasyonunda ${when(one.first,{month:"long",year:"numeric"})} ile ${when(one.last,{month:"long",year:"numeric"})} arasındaki ${one.n} gün, yalnız o tarihte bilinebilecek verilerle yeniden tahmin edildi. Eski yöntem, üç modelin düzeltilmemiş ortancasıdır.${station==="17130"?" Bu istasyon Çankaya noktasına yaklaşık 6 km uzaktadır; Çankaya’da kamuya açık ölçüm yoktur.":""}`:"";
- trend();learning();contests();liveTable();models();history();
+ trend();rainScores();learning();contests();trials();liveTable();models();history();
 }
 const daily=()=>site.stations?.[station]?.metrics?.daily||[];
 const since=()=>{const p=$("period").value;return p==="all"?"0":new Date(Date.parse(site.asof+"T00:00:00Z")-Number(p)*864e5).toISOString().slice(0,10)};
 const gaps=a=>a.map((r,i)=>({...r,gap:i>0&&Date.parse(r.date)-Date.parse(a[i-1].date)>864e5}));
 function trend(){
  const lead=Number($("lead").value),rows=gaps(daily().filter(r=>r.lead===lead&&r.date>=since()&&num(r[field])&&num(r[field+"_observed"])).sort((a,b)=>a.date.localeCompare(b.date))),root=$("trend");
- lineChart(root,rows,[{key:field,label:"Tahmin",color:"var(--stone)",strong:true},{key:field+"_observed",label:"Ölçüm",color:"var(--frost-ink)"}],{empty:"Bu seçim için ölçümle eşleşen tahmin henüz yok. Ankara Bölge ölçümleri yaklaşık beş gün gecikmeli gelir.",zero:false});
+ lineChart(root,rows,[{key:field,label:"Tahmin",color:"var(--stone)",strong:true},{key:field+"_observed",label:"Ölçüm",color:"var(--frost-ink)"}],{empty:"Bu seçim için ölçümle eşleşen tahmin henüz yok.",zero:false});
  if(!rows.length)return;
  const e=rows.map(r=>r[field]-r[field+"_observed"]),mean=a=>a.reduce((x,y)=>x+y,0)/a.length,b=mean(e);
  root.prepend(el("p",`${rows.length} günde ortalama hata ${fmt(mean(e.map(Math.abs)))} °C. Tahminler ölçümden ortalama ${fmt(Math.abs(b))} °C ${b<0?"düşük":"yüksek"} kaldı.`));
+ const temp=rows.filter(r=>r.provisional).length;if(temp)root.firstChild.append(` Son ölçümlerin ${temp} günü geçicidir; saatlik kayıt gelince yenilenir.`);
  root.firstChild.style.marginBottom="1rem";
  const btn=el("button","Verileri CSV olarak indir","button");btn.type="button";btn.style.marginTop="1rem";
  btn.addEventListener("click",()=>{const csv=["date,lead,forecast,observed",...rows.map(r=>[r.date,r.lead,r[field],r[field+"_observed"]].join(","))].join("\n"),a=el("a"),u=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.href=u;a.download=`meteo-${station}-${field}-${lead}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});root.append(btn);
+}
+function rainScores(){
+ const root=clear("rain"),rows=(site.stations?.[station]?.metrics?.all||[]).filter(r=>r.rain.n),seen=daily().filter(r=>num(r.rain_observed));
+ root.append(el("p","İstasyonda ölçülen yağış, bir gün önce saat 21.00’den o gün 21.00’e kadarki toplamdır. En az 1 mm yağan gün yağışlı sayılır.","measure"));
+ const last=seen.sort((a,b)=>b.date.localeCompare(a.date))[0];if(last)root.append(el("p",`Son ölçüm: ${dayMonth(last.date)}, ${fmt(last.rain_observed)} mm.`));
+ if(!rows.length){root.append(el("p","Olasılıklı yağış tahminleri 28 Aralık 2026’da başladı. İlk günler ölçülünce sonuçlar burada görünür.","quiet measure"));return}
+ table(root,["Kaç gün önce","Olasılık hatası","Bilinen yağış","Boş alarm","Kaçırılan","Gün sayısı"],rows.map(r=>[r.lead,fmt(r.rain.brier,2),r.rain.hits,r.rain.false_alarms,r.rain.misses,r.rain.n]),[1,2,3,4,5]);
+ root.append(el("p","Olasılık hatası Brier skorudur: 0 kusursuzdur, her gün yüzde 50 demek 0,25 verir. Az sayıda günle sonuç çıkarılmaz.","quiet small measure"));
+}
+function trials(){
+ const root=clear("trials"),c=site.candidates,list=(c?.rows||[]).filter(r=>r.station===station);
+ root.append(el("p","Bu kaynaklar her gün kaydedilir ve aynı günlerde bizim tahminimizle karşılaştırılır. Tahmine karışmazlar.","measure"));
+ if(!list.length){root.append(el("p","Karşılaştırma henüz başlamadı.","quiet"));return}
+ table(root,["Kaynak","Konu","Gün","Bize göre hata","Durum"],list.map(r=>[r.source,r.kind==="rain"?"Yağış olasılığı":"Sıcaklık",r.days,num(r.gain)&&r.enough?(r.gain>0?"%"+fmt(100*r.gain)+" az":"%"+fmt(-100*r.gain)+" çok"):"—",r.enough?"Karşılaştırılabilir":"Veri birikiyor"]),[2]);
+ root.append(el("p",`Sonuç için en az ${c.min_days} gün, yağışta ayrıca en az ${c.min_rain_days} yağışlı gün gerekir.`,"quiet small measure"));
 }
 const recipe=c=>c?`son ${c.window} gün, geçen yılın aynı dönemi ±${c.season} gün, ${c.power>=2?"güçlü":"ılımlı"} ağırlık farkı`:"";
 const FROST={ensemble:"topluluk üyelerinin payı",errors:"istasyondaki geçmiş hatalar",blend:"istasyondaki geçmiş hatalar ile altı modelin payının ortalaması"};
@@ -62,7 +78,7 @@ function history(){
  select.replaceChildren(...dates.map(d=>{const o=el("option",dayMonth(d));o.value=d;return o}));if(dates.includes(old))select.value=old;select.disabled=!dates.length;
  const root=clear("history"),rows=daily().filter(r=>r.date===select.value).sort((a,b)=>b.lead-a.lead);
  if(!rows.length){root.append(el("p","Ölçümle eşleşen gün henüz yok.","quiet"));return}
- root.append(el("p",`Ölçülen en düşük ${deg(rows[0].tmin_observed)}, en yüksek ${deg(rows[0].tmax_observed)}.`));
+ root.append(el("p",`Ölçülen en düşük ${deg(rows[0].tmin_observed)}, en yüksek ${deg(rows[0].tmax_observed)}${num(rows[0].rain_observed)?`, yağış ${fmt(rows[0].rain_observed)} mm`:""}.${rows[0].provisional?" Sıcaklıklar geçicidir.":""}`));
  table(root,["Tahmin tarihi","Kaç gün önce","En düşük","En yüksek"],rows.map(r=>[dayMonth(r.issue),r.lead,deg(r.tmin),deg(r.tmax)]),[1,2,3]);
 }
 function observations(){
@@ -75,7 +91,7 @@ function network(){
  if(n){const off=n.stations.length-known.length;root.append(el("p",`${known.length} istasyondan ölçüm alınıyor. Taranan ${off} istasyon açık veri yayımlamıyor.`));
  table(root,["İstasyon","Son ölçüm","Sıcaklık","Kabul edilen gün","Ölçülenler"],known.map(x=>[x.name,x.latest?localTime(x.latest.time,{dateStyle:"short",timeStyle:"short"}):"—",deg(x.latest?.values?.temp),x.qc_days,x.parameters.map(f=>PARAM[f]||f).join(", ")]),[2,3])}
  const st=site.reference_network?.status;if(st){const bad=st.sources.filter(x=>x.status==="failed"||x.status==="empty");root.append(el("p",`Son veri taraması ${localTime(st.checked_at,{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})}. `+(bad.length?"Alınamayan kaynaklar: "+bad.map(x=>x.source).join(", ")+".":"Tüm model ve havalimanı kaynakları alındı.")))}
- const p=el("p","Ölçümler: NOAA NCEI, Meteostat ve IEM. Modeller: Open-Meteo. ","quiet small");p.append(link("Kaynak ve lisanslar",REPO+"SOURCES.md"));root.append(p);
+ const p=el("p","Ölçümler: NOAA, Meteostat, IEM ve Deutscher Wetterdienst. Modeller: Open-Meteo. ","quiet small");p.append(link("Kaynak ve lisanslar",REPO+"SOURCES.md"));root.append(p);
 }
 loadSite().then(d=>{site=d;const s=saved("meteo-station");if(s==="LTAC"||saved("meteo-place")==="LTAC"&&!s)station="LTAC";
  network();modelScores();update();observations();

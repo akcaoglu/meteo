@@ -137,13 +137,20 @@ def station_runs(target):
         out.append(r)
     return out
 
-def station_obs(target):
-    """Measured daily extremes in the shape matches() expects."""
-    out=[]
-    for p in sorted((ROOT/"data/reference/observations"/target).glob("*.json")):
-        o=json.loads(p.read_text(encoding="utf-8"))
-        out.append({"source_code":"A","date":o["date"],"available_at":o["available_at"],"temp_qc":o["temp_qc"],"tmin":o["tmin"],"tmax":o["tmax"],"rain_qc":False,"wind_qc":False})
-    return out
+def station_obs(target,root=None):
+    """Measured days in the shape matches() expects.
+
+    Temperature: the hourly record; until it arrives, the provisional day from
+    station reports. Rain: station reports only, 21.00-21.00 local time.
+    """
+    root=root or ROOT;out={}
+    def read(folder):return [json.loads(p.read_text(encoding="utf-8")) for p in sorted((root/"data/reference"/folder/target).glob("*.json"))]
+    for o in read("synop/days"):
+        out[o["date"]]={"source_code":"A","date":o["date"],"available_at":o["available_at"],"temp_qc":o["temp_qc"],"tmin":o["tmin"],"tmax":o["tmax"],"provisional":o["temp_qc"],"rain_qc":o["rain_qc"],"rain_mm":o["rain_mm"],"wind_qc":False}
+    for o in read("observations"):
+        d=out.setdefault(o["date"],{"source_code":"A","date":o["date"],"available_at":o["available_at"],"temp_qc":False,"rain_qc":False,"rain_mm":None,"wind_qc":False})
+        if o["temp_qc"] or not d["temp_qc"]:d.update(temp_qc=o["temp_qc"],tmin=o["tmin"],tmax=o["tmax"],provisional=False)
+    return [out[k] for k in sorted(out)]
 
 def build(runs,obs,asof,target=TARGET):
     rows=matches(runs,obs,asof,target)
@@ -153,11 +160,11 @@ def build(runs,obs,asof,target=TARGET):
     daily=[]
     for r in rows:
         o=r["obs"]; f=r["forecast"]
-        daily.append({"issue":r["issue"],"date":r["date"],"lead":r["lead"],"method":r["method"],"tmin":f.get("tmin"),"tmax":f.get("tmax"),"tmin_observed":o["tmin"] if o and o["temp_qc"] else None,"tmax_observed":o["tmax"] if o and o["temp_qc"] else None,"rain_probability":f.get("rain_probability"),"rain_observed":o["rain_mm"] if o and o["rain_qc"] else None})
+        daily.append({"issue":r["issue"],"date":r["date"],"lead":r["lead"],"method":r["method"],"tmin":f.get("tmin"),"tmax":f.get("tmax"),"tmin_observed":o["tmin"] if o and o["temp_qc"] else None,"tmax_observed":o["tmax"] if o and o["temp_qc"] else None,"provisional":bool(o and o["temp_qc"] and o.get("provisional")),"rain_probability":f.get("rain_probability"),"rain_observed":o["rain_mm"] if o and o["rain_qc"] else None})
     return {"schema":1,"asof":asof,"runs":sorted(runs,key=lambda r:r["issued_date"],reverse=True),"metrics":{"all":leads,"rolling":rolling,"monthly":months,"unique_observation_days":len({r["date"] for r in rows if r["obs"] and r["obs"]["temp_qc"]}),"daily":daily}}
 
-STATIONS={"17130":{"name":"Ankara Bölge","detail":"Keçiören · WMO 17130 · Çankaya tahmin noktasına yaklaşık 6 km","source":"NOAA GHCNh, Meteostat"},
-          "LTAC":{"name":"Esenboğa","detail":"Havalimanı · Çankaya tahmin noktasına yaklaşık 28 km","source":"IEM / NOAA METAR"}}
+STATIONS={"17130":{"name":"Ankara Bölge","detail":"Keçiören · WMO 17130 · Çankaya tahmin noktasına yaklaşık 6 km","source":"NOAA GHCNh ve SYNOP, Meteostat"},
+          "LTAC":{"name":"Esenboğa","detail":"Havalimanı · Çankaya tahmin noktasına yaklaşık 28 km","source":"IEM / NOAA METAR, NOAA ve DWD SYNOP"}}
 FULL_RUNS=30   # older runs keep only their archive line on the site
 
 def main():
@@ -181,6 +188,8 @@ def main():
         mp=ROOT/"data/learning/method.json"
         if mp.exists():
             m=json.loads(mp.read_text());payload["learning"]["contests"]=m["contests"][:12]
+    for key,p in (("synop",ROOT/"data/reference/synop/status.json"),("candidates",ROOT/"data/candidates/report.json")):
+        payload[key]=json.loads(p.read_text()) if p.exists() else None
     np=ROOT/"data/network/status.json"
     payload["network"]=json.loads(np.read_text()) if np.exists() else None
     payload["stations"]={}

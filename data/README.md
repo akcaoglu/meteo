@@ -11,6 +11,10 @@ Zamanlar ISO 8601, günler Europe/Istanbul (00.00–24.00). Sıcaklık °C, yağ
 | `reference/models/<gün>/` | Modellerin yayın günündeki kayıtları |
 | `reference/ensembles/<gün>/` | Topluluk üyelerinin günlük değerleri |
 | `reference/observations/<istasyon>/` | Günlük ölçülen uç değerler ve kalite |
+| `reference/synop/reports/<istasyon>/` | Çözülmüş üç saatlik istasyon raporları, UTC gününe göre |
+| `reference/synop/days/<istasyon>/` | Geçici günlük sıcaklık ve 21.00–21.00 yağış toplamı |
+| `candidates/<gün>/` | Denenen kaynakların tahminleri; kullanılmaz |
+| `candidates/report.json` | Denenen kaynakların karşılaştırması |
 | `network/hourly/<istasyon>/` | Saatlik ölçümler; her değerin kaynağı yazılıdır |
 | `network/daily_reports/` | GHCN-Daily raporları; puanlanmaz |
 | `backtest/<istasyon>.csv` | Geçmiş model tahminleri ve ölçümler. Sütun: `model\|gün önce\|alan` |

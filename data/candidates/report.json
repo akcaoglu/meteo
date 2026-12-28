@@ -1,0 +1,95 @@
+{
+  "asof": "2026-12-28",
+  "min_days": 60,
+  "min_rain_days": 15,
+  "rows": [
+    {
+      "station": "17130",
+      "source": "ECMWF AIFS ENS",
+      "kind": "rain",
+      "days": 0,
+      "rain_days": 0,
+      "candidate": null,
+      "current": null,
+      "gain": null,
+      "enough": false
+    },
+    {
+      "station": "17130",
+      "source": "NOAA AIGEFS",
+      "kind": "rain",
+      "days": 0,
+      "rain_days": 0,
+      "candidate": null,
+      "current": null,
+      "gain": null,
+      "enough": false
+    },
+    {
+      "station": "17130",
+      "source": "CMC GEPS",
+      "kind": "rain",
+      "days": 0,
+      "rain_days": 0,
+      "candidate": null,
+      "current": null,
+      "gain": null,
+      "enough": false
+    },
+    {
+      "station": "LTAC",
+      "source": "ECMWF AIFS ENS",
+      "kind": "rain",
+      "days": 0,
+      "rain_days": 0,
+      "candidate": null,
+      "current": null,
+      "gain": null,
+      "enough": false
+    },
+    {
+      "station": "LTAC",
+      "source": "NOAA AIGEFS",
+      "kind": "rain",
+      "days": 0,
+      "rain_days": 0,
+      "candidate": null,
+      "current": null,
+      "gain": null,
+      "enough": false
+    },
+    {
+      "station": "LTAC",
+      "source": "CMC GEPS",
+      "kind": "rain",
+      "days": 0,
+      "rain_days": 0,
+      "candidate": null,
+      "current": null,
+      "gain": null,
+      "enough": false
+    },
+    {
+      "station": "LTAC",
+      "source": "DWD MOSMIX",
+      "kind": "rain",
+      "days": 0,
+      "rain_days": 0,
+      "candidate": null,
+      "current": null,
+      "gain": null,
+      "enough": false
+    },
+    {
+      "station": "LTAC",
+      "source": "DWD MOSMIX",
+      "kind": "temperature",
+      "days": 0,
+      "rain_days": null,
+      "candidate": null,
+      "current": null,
+      "gain": null,
+      "enough": false
+    }
+  ]
+}

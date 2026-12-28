@@ -1,5 +1,12 @@
 # Yöntem ve yayın değişiklikleri
 
+## 2026-12-28 — 2.3 istasyon raporları ve yağış karnesi
+
+- 17130 ve Esenboğa'nın üç saatlik raporları NOAA'dan alınıyor, Esenboğa'da DWD yedek. Ankara Bölge'nin karnesi beş gün yerine ertesi gün güncellenebilir.
+- Yağış ilk kez ölçülüyor; yağış olasılığı puanlanıyor.
+- Dört yeni kaynak tahmine karışmadan deneniyor.
+- Dokuz ek model sınandı, hiçbiri eklenmedi. Tahmin yöntemi değişmedi.
+
 ## 2026-12-28 — 2.2 aylık yöntem yarışması
 
 - Her ay 16 sıcaklık ayarı ve üç don olasılığı hesabı geçmiş veride yarışır; yalnız anlamlı ve şansla açıklanamayan kazanç yöntemi değiştirir.
