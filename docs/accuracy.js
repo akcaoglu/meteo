@@ -11,7 +11,7 @@ function update(){
  else $("claim").textContent="Bu istasyon için sınama sonucu henüz yok.";
  lineChart($("error-chart"),cells.map(c=>({label:c.lead+" gün",now:shown(c),old:c.median_mae,same:c.persistence_mae})),[{key:"now",label:"METEO",color:"var(--stone)",strong:true},{key:"old",label:"Eski yöntem",color:"var(--frost-ink)"},{key:"same",label:"Bilinen son gün sürseydi",color:"var(--c3)"}]);
  $("method-note").textContent=one?`${PLACES[station]} istasyonunda ${when(one.first,{month:"long",year:"numeric"})} ile ${when(one.last,{month:"long",year:"numeric"})} arasındaki ${one.n} gün, yalnız o tarihte bilinebilecek verilerle yeniden tahmin edildi. Eski yöntem, üç modelin düzeltilmemiş ortancasıdır.${station==="17130"?" Bu istasyon Çankaya noktasına yaklaşık 6 km uzaktadır; Çankaya’da kamuya açık ölçüm yoktur.":""}`:"";
- trend();learning();liveTable();models();history();
+ trend();learning();contests();liveTable();models();history();
 }
 const daily=()=>site.stations?.[station]?.metrics?.daily||[];
 const since=()=>{const p=$("period").value;return p==="all"?"0":new Date(Date.parse(site.asof+"T00:00:00Z")-Number(p)*864e5).toISOString().slice(0,10)};
@@ -26,10 +26,20 @@ function trend(){
  const btn=el("button","Verileri CSV olarak indir","button");btn.type="button";btn.style.marginTop="1rem";
  btn.addEventListener("click",()=>{const csv=["date,lead,forecast,observed",...rows.map(r=>[r.date,r.lead,r[field],r[field+"_observed"]].join(","))].join("\n"),a=el("a"),u=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.href=u;a.download=`meteo-${station}-${field}-${lead}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});root.append(btn);
 }
+const recipe=c=>c?`son ${c.window} gün, geçen yılın aynı dönemi ±${c.season} gün, ${c.power>=2?"güçlü":"ılımlı"} ağırlık farkı`:"";
+const FROST={ensemble:"topluluk üyelerinin payı",errors:"istasyondaki geçmiş hatalar",blend:"istasyondaki geçmiş hatalar ile altı modelin payının ortalaması"};
+const WHY={better:"yeni yöntem kazandı","gain too small":"fark çok küçüktü, değişmedi","could be luck":"fark şans olabilirdi, değişmedi","current is best":"yürürlükteki en iyisiydi","too few days":"yeterli gün yoktu","too few frost days":"yeterli don günü yoktu"};
 function learning(){
- const root=clear("learning"),d=site.stations?.[station]?.runs?.[0]?.days.find(x=>x.lead===1),w=d?.weights?.[field];
- root.append(el("p","Her gün her modelin bu istasyondaki son 60 günlük ve geçen yılın aynı dönemindeki hatası yeniden ölçülür. Modelin alışılmış sapması çıkarılır, daha tutarlı olan modele daha çok ağırlık verilir.","measure"),el("p","Düzeltme, son bir yılın sınamasında eski yöntemi geçemezse kendiliğinden kapanır.","measure"));
+ const root=clear("learning"),d=site.stations?.[station]?.runs?.[0]?.days.find(x=>x.lead===1),w=d?.weights?.[field],m=site.learning?.methods?.[station];
+ root.append(el("p","Her gün her modelin bu istasyondaki hatası yeniden ölçülür. Modelin alışılmış sapması çıkarılır, daha tutarlı olan modele daha çok ağırlık verilir. Düzeltme, son bir yılın sınamasında eski yöntemi geçemezse kendiliğinden kapanır.","measure"));
+ if(m)root.append(el("p",`Yürürlükteki ayar: ${recipe(m.temperature)}. Don olasılığı: ${FROST[m.frost]}.`,"measure"));
  if(w&&Object.keys(w).length){root.append(el("h3",`Yarının ${fieldName()} sıcaklığı için bugünkü ağırlıklar`));table(root,["Model","Çıkarılan sapma","Ağırlık"],Object.entries(w).sort((a,b)=>b[1].weight-a[1].weight).map(([n,x])=>[n,(x.bias>0?"+":"")+deg(x.bias),pct(x.weight)]),[1,2])}
+}
+function contests(){
+ const root=clear("contests"),list=site.learning?.contests||[];
+ root.append(el("p","Her ay 16 sıcaklık ayarı ve üç don hesabı geçmiş veride yarışır. Sıcaklıkta aday eski günlerle seçilir, seçimde kullanılmayan son 180 günde yürürlükteki yöntemle karşılaştırılır. Don hesapları son bir yılda karşılaştırılır. Fark küçükse veya şansla açıklanabiliyorsa hiçbir şey değişmez.","measure"));
+ if(!list.length){root.append(el("p","İlk yarışma henüz yapılmadı.","quiet"));return}
+ table(root,["Tarih","Konu","Sonuç","Hatadaki azalma","Gün"],list.flatMap(c=>{const r=c.stations[station];return r?[["Sıcaklık",r.temperature],["Don olasılığı",r.frost]].map(([n,x])=>[when(c.date,{day:"numeric",month:"long",year:"numeric"}),n,WHY[x.reason]||x.reason,num(x.gain)?"%"+fmt(100*x.gain):"—",x.days??"—"]):[]}),[3,4]);
 }
 function liveTable(){
  const root=clear("live-table"),rows=(site.stations?.[station]?.metrics?.all||[]).filter(r=>r.tmin.n||r.tmax.n);

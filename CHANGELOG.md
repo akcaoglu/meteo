@@ -1,5 +1,13 @@
 # Yöntem ve yayın değişiklikleri
 
+## 2026-12-28 — 2.2 aylık yöntem yarışması
+
+- Her ay 16 sıcaklık ayarı ve üç don olasılığı hesabı geçmiş veride yarışır; yalnız anlamlı ve şansla açıklanamayan kazanç yöntemi değiştirir.
+- İlk yarışma: 17130'da yeni ayar son 180 günde ortalama hatayı %2,4, LTAC'de %3,2 azalttı.
+- Don olasılığı: 17130'da iki hesabın ortalaması (Brier %6 daha iyi, sınırda), LTAC'de geçmiş hatalar (%18 daha iyi) seçildi. Karşılaştırma topluluk arşivi olmadığı için altı modelin payıyla yapıldı.
+- İlk denemede model payı, canlı sistemdeki sıcaklık düzeltmesini içermiyordu; bu haliyle don hesapları sınavı geçememişti. Karşılaştırma canlı sisteme benzetilince geçtiler.
+- Yeni yöntem 29 Aralık 2026 tahminiyle devreye girer.
+
 ## 2026-12-28 — 2.1 yeni site tasarımı
 
 - Tek uzun sayfa üçe bölündü: Tahmin, Doğruluk, Arşiv. Eski bağlantılar yeni sayfalara yönlenir.

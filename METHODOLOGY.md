@@ -1,6 +1,6 @@
 # Tahmin yöntemi
 
-Sürüm 2.0, 28 Aralık 2026. METEO deneysel, amatör bir projedir; resmi meteoroloji hizmeti değildir.
+Sürüm 2.2, 28 Aralık 2026. METEO deneysel, amatör bir projedir; resmi meteoroloji hizmeti değildir.
 
 ## Noktalar
 
@@ -25,9 +25,9 @@ UKMO ve ICON yedinci günü kapsamaz; o gün kalan modellerle hesaplanır.
 
 Kod: [calibration.py](verification/calibration.py). Her istasyon, gün sayısı ve sıcaklık türü için ayrı yapılır.
 
-1. Her modelin hatası, son 60 gün ile geçen yılın aynı döneminin ±20 gününden hesaplanır. En az 15 hata gerekir.
+1. Her modelin hatası, yakın geçmiş ile geçen yılın aynı döneminden hesaplanır. En az 15 hata gerekir. Pencere uzunlukları istasyona göre değişir ve `data/learning/method.json` dosyasındadır.
 2. Ortalama sapma, örnek sayısına göre daraltılıp modelden çıkarılır.
-3. Düzeltilmiş modeller, hata varyanslarının tersiyle ağırlıklandırılıp ortalanır. En az iki model gerekir.
+3. Düzeltilmiş modeller, hata varyanslarının tersiyle (veya tersinin karesiyle) ağırlıklandırılıp ortalanır. En az iki model gerekir.
 
 **Geçmiş veri.** Open-Meteo Previous Runs arşivi, modellerin o tarihlerde gerçekten verdiği tahminleri saklar. Bu arşiv yalnız düzeltme ve sınama için `data/backtest` altında tutulur, yayımlanmış METEO tahmini sayılmaz.
 
@@ -37,17 +37,28 @@ Kod: [calibration.py](verification/calibration.py). Her istasyon, gün sayısı 
 - eski yöntemden (üç model ortancası) en az %2 düşük ortalama mutlak hata,
 - son 60 örnekte eski yöntemin hatasını %10'dan fazla aşmamak.
 
-Koşul bozulursa model ortancasına dönülür. Karar her gün otomatik yenilenir. Pencere uzunluğu ve ağırlık yöntemi 2024–2025 verisiyle seçilmiş, 2026 verisiyle sınanmıştır.
+Koşul bozulursa model ortancasına dönülür. Karar her gün otomatik yenilenir.
+
+## Aylık yöntem yarışması
+
+Kod: [contest.py](verification/contest.py). Her ayın 3'ünde, sınama seti yenilendikten sonra çalışır.
+
+- **Sıcaklık.** 16 sabit aday vardır: pencere 45, 60, 90 veya 120 gün; mevsim ±20 veya ±30 gün; ağırlık üssü 1 veya 2. En iyi aday yalnız eski günlerle seçilir, sonra seçimde kullanılmayan son 180 günde yürürlükteki ayarla karşılaştırılır.
+- **Don olasılığı.** Üç hesap son bir yılda Brier skoruyla karşılaştırılır: topluluk payı, istasyondaki geçmiş hatalar ve ikisinin ortalaması. Topluluk üyelerinin geçmiş arşivi bulunmadığından yerine aynı düzeltmeyle kaydırılmış altı modelin payı kullanılır.
+- **Değişim kuralı.** Kazanç sıcaklıkta en az %1, don olasılığında en az %3 olmalıdır. Ayrıca haftalık bloklarla yapılan yeniden örneklemede kazancın alt %5 sınırı sıfırın üstünde kalmalıdır. İki koşul birlikte sağlanmazsa hiçbir şey değişmez.
+- Her yarışmanın sonucu, değişiklik olmasa da kaydedilir ve sitede gösterilir.
+
+Yürürlükteki ayar geçmiş veride seçildiği için, sitedeki bir yıllık sınama sonucu biraz iyimser olabilir. Asıl ölçü, yayımlanan tahminlerin karnesidir. Aday listesi ve kural sonuçlara bakılarak değiştirilmez; değişirse sürüm notuna yazılır.
 
 ## Aralık, olasılık ve etiketler
 
 - **Sıcaklık aralığı.** İstasyonlarda sınama hatalarının %10 ve %90 değerleridir. Çankaya'da yalnız modellerin en düşük ve en yüksek değeridir, olasılık anlamı taşımaz.
 - **Yağış olasılığı.** Günde en az 1 mm veren topluluk üyelerinin payı. Her sistemin payı eşit ağırlıkla ortalanır.
-- **Don olasılığı.** En düşük sıcaklığı 0 °C altında veren üyelerin payı. İstasyonlarda üyeler, sıcaklık tahminine uygulanan düzeltme kadar kaydırılır.
+- **Don olasılığı.** En düşük sıcaklığı 0 °C altında veren topluluk üyelerinin payı; istasyonlarda üyeler, sıcaklık tahminine uygulanan düzeltme kadar kaydırılır. Yarışma başka bir hesabı seçerse o istasyonda o kullanılır; topluluk payı `frost_probability_ensemble` alanında ayrıca saklanır.
 - **Yağış türü.** Kar suyu eşdeğerinin toplam yağıştaki payı: %70 ve üstü kar, %20–70 karla karışık, altı yağmur.
 - **Gece don.** En düşük sıcaklık 0 °C altındaysa yazılır. Üyelerin yarısından azı aynı görüşteyse "olası" denir.
 
-Olasılıklar henüz kalibre edilmemiştir. Don olasılığı Brier skoruyla izlenir. Yağış, güvenilir yerel gün toplamı bulunmadığı için puanlanmaz.
+Yağış olasılığı kalibre edilmemiştir. Don olasılığı Brier skoruyla izlenir. Yağış, güvenilir yerel gün toplamı bulunmadığı için puanlanmaz.
 
 ## Ölçüm kalitesi
 

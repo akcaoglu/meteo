@@ -13,6 +13,7 @@ Her ikisinde de ortalama mutlak hata ve sapma (tahmin eksi ölçüm) verilir. Ka
 | `network_collect.py` | İstasyon ağı: GHCNh, Meteostat, METAR |
 | `quality.py` | Tek ölçümlük sıçramaları eler |
 | `calibration.py` | Düzeltme ve sıralı sınama |
+| `contest.py` | Aylık yöntem yarışması |
 | `auto_forecast.py` | Üç noktanın tahmini ve günlük rapor |
 | `build.py`, `reference_score.py` | Skorlar ve site verisi |
 | `backfill.py` | Geçmiş sınama seti, ayda bir yenilenir |

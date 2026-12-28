@@ -175,6 +175,12 @@ def main():
     payload["runs"]=payload["runs"][:FULL_RUNS]
     lp=ROOT/"data/learning/state.json"
     payload["learning"]=json.loads(lp.read_text()) if lp.exists() else None
+    if payload["learning"]:
+        # Pages need the scores, not the error lists used for issuing.
+        for c in payload["learning"]["cells"].values():c.pop("error_quantiles",None)
+        mp=ROOT/"data/learning/method.json"
+        if mp.exists():
+            m=json.loads(mp.read_text());payload["learning"]["contests"]=m["contests"][:12]
     np=ROOT/"data/network/status.json"
     payload["network"]=json.loads(np.read_text()) if np.exists() else None
     payload["stations"]={}

@@ -6,10 +6,10 @@ No paid service, server or LLM; an issued forecast is never changed.
 """
 import json,re
 from datetime import datetime,timedelta,date
-from calibration import MODELS,CORE,ALGORITHM,forecast,history,median,num
+from calibration import MODELS,CORE,ALGORITHM,forecast,frost as frost_probability,history,median,num
 from build import valid_run
 from reference_collect import ROOT,TZ,write,ISSUE_HOUR
-METHOD="2.0-calibrated"
+METHOD="2.2-contest"
 PLACES={"cankaya":"Çankaya","17130":"Ankara Bölge","LTAC":"Esenboğa"}
 RAIN_MM=1.0
 DIRECTIONS=("K","KD","D","GD","G","GB","B","KB")
@@ -78,13 +78,15 @@ def make_day(target,issue,lead,found,ens,state,hist):
     core=median(rows[m]["tmin"] for m in CORE if m in rows)
     shift=value["tmin"]-core if active and core is not None else 0
     p_frost,n_frost=share(ens,valid,"tmin",lambda x:x+shift<0)
+    p_ens=p_frost;frost_method="ensemble"
+    if target!="cankaya" and lead>=1 and on.get("tmin"):p_frost,frost_method=frost_probability(state,target,lead,value["tmin"],[x+shift for x in get("tmin")],p_ens)
     spread=max(max(get("tmin"))-min(get("tmin")),max(get("tmax"))-min(get("tmax"))) if len(rows)>1 else None
     kind=precipitation_type(rain,snow,tmin,tmax);frost=tmin<0;cloud=rnd(mean(get("cloud")),0);b=[band[f] for f in band if band[f]]
     ref=rows.get("ECMWF IFS")
     return {"date":valid,"lead":lead,"tmin":tmin,"tmax":tmax,"tmin_range":lo,"tmax_range":hi,"range_kind":"error80" if b else "models","adaptive":active,
         "local_baseline":{"name":"Eski yöntem: üç model medyanı","tmin":rnd(median(rows[m]["tmin"] for m in CORE if m in rows)),"tmax":rnd(median(rows[m]["tmax"] for m in CORE if m in rows))},
         "rain_mm":rain,"rain_range":[min(x),max(x)] if len(x:=[v for v in get("rain_mm") if num(v)])>1 else None,"snow_cm":snow,"precipitation_type":kind,
-        "rain_probability":p_rain,"frost_probability":p_frost,"ensemble_members":max(n_rain,n_frost),"rain_event":rain>=RAIN_MM if rain is not None else None,"frost_event":frost,
+        "rain_probability":p_rain,"frost_probability":p_frost,"frost_probability_ensemble":p_ens,"frost_method":frost_method,"ensemble_members":max(n_rain,n_frost),"rain_event":rain>=RAIN_MM if rain is not None else None,"frost_event":frost,
         "wind_kmh":None,"wind_max_kmh":rnd(median(get("wind_kmh")),0),"gust_kmh":rnd(median(get("gust_kmh")),0),"wind_direction":direction(get("wind_deg")),"cloud":cloud,
         "weather":label(rain,p_rain,kind,cloud,frost,p_frost),"confidence":confidence(lead,spread,max(b,key=lambda a:a[1]-a[0]) if b else None),
         "model_count":len(rows),"model_agreement":"Yetersiz" if spread is None else "Yakın" if spread<=2.5 else "Farklı" if spread<=5 else "Belirgin fark",
@@ -107,7 +109,7 @@ def make_run(models,now,state=None,target="cankaya",ens=None,hist=None):
     if any(d is None for d in days):return None
     calibrated=any(d["adaptive"] for d in days);place=PLACES[target]
     note=("Çankaya noktasında kamuya açık ölçüm yok; bu tahmin modellerin düzeltilmemiş medyanıdır ve başarısı ölçülemez." if target=="cankaya" else f"{place} istasyonunun kendi ölçümleriyle düzeltilmiştir; başka yere uygulanmaz." if calibrated else "Bu istasyonda düzeltme etkin değil; model medyanı kullanıldı.")
-    return {"schema":1,"id":key,"issued_date":key,"issued_at":now.isoformat(),"target":target,"place":place,"status":"regular","method":METHOD,"summary":summarize(days),"limitations":note+" Olasılıklar topluluk üyelerinin payıdır.","learning_algorithm":ALGORITHM if calibrated else None,"learning_evaluated_at":state.get("evaluated_at") if calibrated else None,
+    return {"schema":1,"id":key,"issued_date":key,"issued_at":now.isoformat(),"target":target,"place":place,"status":"regular","method":METHOD,"summary":summarize(days),"limitations":note+(" Yağış olasılığı topluluk üyelerinin payıdır; don olasılığı istasyondaki geçmiş hatalara göre düzeltilmiştir." if any(d["frost_method"]!="ensemble" for d in days) else " Olasılıklar topluluk üyelerinin payıdır."),"learning_algorithm":ALGORITHM if calibrated else None,"learning_evaluated_at":state.get("evaluated_at") if calibrated else None,
         "report":f"reports/{key[:4]}/{key[5:7]}/{key}.md","sources":[{"label":"Open-Meteo · "+n+" (CC BY 4.0)","url":"https://open-meteo.com/"} for n in found],"model_access":[{"model":n,"retrieved_at":m["retrieved_at"]} for n,m in found.items()],"today":make_day(target,issue,0,found,ens,{},None),"days":days}
 def percent(v):return "—" if v is None else "%"+str(round(v*100))
 def report(runs):

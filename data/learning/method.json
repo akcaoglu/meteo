@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "stations": {
+    "17130": {
+      "temperature": {
+        "window": 60,
+        "season": 30,
+        "power": 2
+      },
+      "frost": "blend"
+    },
+    "LTAC": {
+      "temperature": {
+        "window": 45,
+        "season": 30,
+        "power": 2
+      },
+      "frost": "errors"
+    }
+  },
+  "contests": [
+    {
+      "date": "2026-12-28",
+      "stations": {
+        "17130": {
+          "temperature": {
+            "candidate": {
+              "window": 60,
+              "season": 30,
+              "power": 2
+            },
+            "days": 164,
+            "before": 1.0374,
+            "after": 1.0124,
+            "gain": 0.0241,
+            "lower_bound": 0.01124,
+            "switch": true,
+            "reason": "better"
+          },
+          "frost": {
+            "candidate": "blend",
+            "events": 40,
+            "days": 292,
+            "before": 0.0351,
+            "after": 0.0329,
+            "gain": 0.0621,
+            "lower_bound": 0.00056,
+            "switch": true,
+            "reason": "better"
+          }
+        },
+        "LTAC": {
+          "temperature": {
+            "candidate": {
+              "window": 45,
+              "season": 30,
+              "power": 2
+            },
+            "days": 180,
+            "before": 1.3321,
+            "after": 1.2889,
+            "gain": 0.0324,
+            "lower_bound": 0.02619,
+            "switch": true,
+            "reason": "better"
+          },
+          "frost": {
+            "candidate": "errors",
+            "events": 85,
+            "days": 365,
+            "before": 0.0532,
+            "after": 0.0437,
+            "gain": 0.1781,
+            "lower_bound": 0.00466,
+            "switch": true,
+            "reason": "better"
+          }
+        }
+      }
+    }
+  ]
+}
