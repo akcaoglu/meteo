@@ -23,6 +23,8 @@ const backup=()=>{const today=new Date().toLocaleDateString("sv-SE",{timeZone:"E
   await page.evaluate(()=>document.querySelectorAll("main section:last-of-type details").forEach(d=>d.open=true));await page.waitForTimeout(100);await check("dogruluk");
   await page.goto(base+"arsiv.html");await page.waitForSelector(".reports li");await check("arsiv");await page.locator(".reports a").first().click();await page.waitForSelector(".day");
   await page.goto(base+"#performance");await page.waitForURL(/dogruluk/);
+  // Data may arrive from cache before a slow script: nothing may depend on luck.
+  await page.route("**/backup.js*",async r=>{await new Promise(f=>setTimeout(f,600));await r.continue()});await page.goto(base);await page.waitForSelector(".day");await page.waitForTimeout(700);assert.doesNotMatch(await page.locator("#summary").textContent(),/yüklenemedi/);assert.ok(await page.locator("#forecast").isVisible());
   assert.deepEqual(errors,[]);console.log("Passed",theme,width);await context.close();
  }}finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});
