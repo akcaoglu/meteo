@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-28T16:07:31.449252+00:00",
-  "noaa_until": "2026-12-28T16:07:31.449252+00:00",
+  "checked_at": "2026-12-28T16:11:05.145556+00:00",
+  "noaa_until": "2026-12-28T16:11:05.145556+00:00",
   "sources": [
     {
       "source": "NOAA SYNOP",
       "status": "available",
-      "new": 17
+      "new": 0
     }
   ],
   "latest": {
