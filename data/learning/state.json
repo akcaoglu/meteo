@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "algorithm": "adaptive-ensemble-v1",
-  "evaluated_at": "2026-12-28T06:00:59.889116+03:00",
+  "evaluated_at": "2026-12-28T14:32:01.387191+03:00",
   "cells": {
     "17130|1|tmin|DWD ICON|ECMWF IFS": {
       "target": "17130",
