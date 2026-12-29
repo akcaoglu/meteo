@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "station": "LTAC",
+  "date": "2026-12-28",
+  "available_at": "2026-12-29T03:12:16.156358+03:00",
+  "kind": "provisional_synop_day",
+  "rain_window": "21.00-21.00 Europe/Istanbul",
+  "tmin": 4.4,
+  "tmax": 7.6,
+  "temp_qc": true,
+  "rain_mm": 1.2,
+  "rain_qc": true
+}
