@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-29T06:59:58.952815+03:00",
+  "checked_at": "2026-12-29T09:49:36.143179+03:00",
   "districts": [
     "Akyurt",
     "Altındağ",
@@ -43,18 +43,18 @@
       "sources": [
         {
           "source": "Meteostat",
-          "n": 1001
+          "n": 998
         },
         {
           "source": "NOAA GHCNh",
-          "n": 870
+          "n": 869
         },
         {
           "source": "NOAA GHCN-Daily",
           "n_days": 81
         }
       ],
-      "sample_count": 1001,
+      "sample_count": 998,
       "qc_days": 39,
       "latest": {
         "time": "2026-12-28T15:00:00+00:00",
@@ -133,18 +133,18 @@
       "sources": [
         {
           "source": "Meteostat",
-          "n": 872
+          "n": 871
         },
         {
           "source": "NOAA GHCNh",
-          "n": 872
+          "n": 871
         },
         {
           "source": "NOAA GHCN-Daily",
           "n_days": 81
         }
       ],
-      "sample_count": 872,
+      "sample_count": 871,
       "qc_days": 34,
       "latest": {
         "time": "2026-12-26T18:00:00+00:00",
@@ -259,11 +259,11 @@
         },
         {
           "source": "IEM",
-          "n": 1572
+          "n": 1578
         },
         {
           "source": "Meteostat",
-          "n": 1070
+          "n": 1067
         },
         {
           "source": "NOAA GHCNh",
@@ -274,21 +274,23 @@
           "error": "HTTPError 404"
         }
       ],
-      "sample_count": 2642,
+      "sample_count": 2644,
       "qc_days": 46,
       "latest": {
-        "time": "2026-12-29T03:50:00+00:00",
+        "time": "2026-12-29T06:20:00+00:00",
         "values": {
           "temp": 3.0,
-          "dwpt": 3.0,
-          "wspd": 11.11,
-          "wdir": 230.0
+          "dwpt": 2.0,
+          "wspd": 12.96,
+          "wdir": 240.0,
+          "rhum": 93.13
         },
         "sources": {
-          "temp": "NOAA/AWC METAR",
-          "dwpt": "NOAA/AWC METAR",
-          "wspd": "NOAA/AWC METAR",
-          "wdir": "NOAA/AWC METAR"
+          "temp": "IEM/METAR",
+          "dwpt": "IEM/METAR",
+          "wspd": "IEM/METAR",
+          "wdir": "IEM/METAR",
+          "rhum": "IEM/METAR"
         }
       },
       "parameters": [
@@ -325,18 +327,18 @@
         },
         {
           "source": "Meteostat",
-          "n": 340
+          "n": 339
         },
         {
           "source": "NOAA GHCNh",
-          "n": 340
+          "n": 339
         },
         {
           "source": "NOAA GHCN-Daily",
           "error": "HTTPError 404"
         }
       ],
-      "sample_count": 340,
+      "sample_count": 339,
       "qc_days": 0,
       "latest": {
         "time": "2026-12-26T18:00:00+00:00",
@@ -377,18 +379,18 @@
       "sources": [
         {
           "source": "Meteostat",
-          "n": 894
+          "n": 893
         },
         {
           "source": "NOAA GHCNh",
-          "n": 894
+          "n": 893
         },
         {
           "source": "NOAA GHCN-Daily",
           "n_days": 80
         }
       ],
-      "sample_count": 894,
+      "sample_count": 893,
       "qc_days": 38,
       "latest": {
         "time": "2026-12-26T19:00:00+00:00",
@@ -447,14 +449,14 @@
         },
         {
           "source": "NOAA GHCNh",
-          "n": 342
+          "n": 341
         },
         {
           "source": "NOAA GHCN-Daily",
           "error": "HTTPError 404"
         }
       ],
-      "sample_count": 342,
+      "sample_count": 341,
       "qc_days": 0,
       "latest": {
         "time": "2026-12-26T18:00:00+00:00",
@@ -497,14 +499,14 @@
         },
         {
           "source": "NOAA GHCNh",
-          "n": 879
+          "n": 878
         },
         {
           "source": "NOAA GHCN-Daily",
           "error": "HTTPError 404"
         }
       ],
-      "sample_count": 879,
+      "sample_count": 878,
       "qc_days": 34,
       "latest": {
         "time": "2026-12-26T18:00:00+00:00",
@@ -543,7 +545,7 @@
       "sources": [
         {
           "source": "Meteostat",
-          "n": 887
+          "n": 886
         },
         {
           "source": "NOAA GHCNh",
@@ -554,7 +556,7 @@
           "n_days": 81
         }
       ],
-      "sample_count": 887,
+      "sample_count": 886,
       "qc_days": 35,
       "latest": {
         "time": "2026-12-26T18:00:00+00:00",
@@ -592,7 +594,7 @@
       "sources": [
         {
           "source": "Meteostat",
-          "n": 903
+          "n": 902
         },
         {
           "source": "NOAA GHCNh",
@@ -603,7 +605,7 @@
           "n_days": 0
         }
       ],
-      "sample_count": 903,
+      "sample_count": 902,
       "qc_days": 38,
       "latest": {
         "time": "2026-12-26T19:00:00+00:00",
