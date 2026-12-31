@@ -4,11 +4,11 @@
     {
       "kind": "station_observation",
       "station": "LTAC",
-      "observed_at": "2026-12-31T17:50:00+00:00",
-      "temperature_c": -1.0,
-      "humidity_percent": 86,
-      "wind_kmh": 1.9,
-      "condition": "Görüş iyi; belirgin bulut yok",
+      "observed_at": "2026-12-31T23:20:00+00:00",
+      "temperature_c": -4.0,
+      "humidity_percent": 100,
+      "wind_kmh": 3.7,
+      "condition": "Açık",
       "source": "awc"
     }
   ]
