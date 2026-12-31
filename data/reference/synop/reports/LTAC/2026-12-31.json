@@ -1,1 +1,1 @@
-{"schema":1,"station":"LTAC","date_utc":"2026-12-31","reports":{"2026-12-31T00:00:00+00:00":{"temp":-1.0,"rain_mm":0.0,"rain_hours":6,"source":"NOAA"}}}
+{"schema":1,"station":"LTAC","date_utc":"2026-12-31","reports":{"2026-12-31T00:00:00+00:00":{"temp":-1.0,"rain_mm":0.0,"rain_hours":6,"source":"NOAA"},"2026-12-31T03:00:00+00:00":{"temp":-1.6,"source":"NOAA"}}}
