@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "station": "17130",
+  "date": "2026-12-31",
+  "available_at": "2027-01-01T02:37:08.874498+03:00",
+  "kind": "provisional_synop_day",
+  "rain_window": "21.00-21.00 Europe/Istanbul",
+  "tmin": -0.1,
+  "tmax": 7.2,
+  "temp_qc": true,
+  "rain_mm": 0.0,
+  "rain_qc": true
+}

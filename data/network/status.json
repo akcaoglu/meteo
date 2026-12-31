@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-31T18:18:16.626426+03:00",
+  "checked_at": "2027-01-01T02:37:13.755232+03:00",
   "districts": [
     "Akyurt",
     "Altındağ",
@@ -43,18 +43,26 @@
       "sources": [
         {
           "source": "Meteostat",
-          "n": 1000
+          "n": 992
         },
         {
           "source": "NOAA GHCNh",
-          "n": 867
+          "n": 865
+        },
+        {
+          "source": "Meteostat",
+          "n": 0
+        },
+        {
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
         },
         {
           "source": "NOAA GHCN-Daily",
-          "n_days": 82
+          "n_days": 81
         }
       ],
-      "sample_count": 1000,
+      "sample_count": 992,
       "qc_days": 40,
       "latest": {
         "time": "2026-12-31T10:00:00+00:00",
@@ -107,6 +115,14 @@
           "error": "HTTPError 404"
         },
         {
+          "source": "Meteostat",
+          "error": "HTTPError 404"
+        },
+        {
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
+        },
+        {
           "source": "NOAA GHCN-Daily",
           "error": "HTTPError 404"
         }
@@ -131,18 +147,26 @@
       "sources": [
         {
           "source": "Meteostat",
-          "n": 861
+          "n": 859
         },
         {
           "source": "NOAA GHCNh",
-          "n": 861
+          "n": 859
+        },
+        {
+          "source": "Meteostat",
+          "n": 0
+        },
+        {
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
         },
         {
           "source": "NOAA GHCN-Daily",
-          "n_days": 82
+          "n_days": 81
         }
       ],
-      "sample_count": 861,
+      "sample_count": 859,
       "qc_days": 34,
       "latest": {
         "time": "2026-12-28T18:00:00+00:00",
@@ -181,6 +205,14 @@
       "metadata_end": "20250822",
       "scope": "regional search candidate",
       "sources": [
+        {
+          "source": "Meteostat",
+          "error": "HTTPError 404"
+        },
+        {
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
+        },
         {
           "source": "Meteostat",
           "error": "HTTPError 404"
@@ -229,6 +261,14 @@
           "error": "HTTPError 404"
         },
         {
+          "source": "Meteostat",
+          "error": "HTTPError 404"
+        },
+        {
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
+        },
+        {
           "source": "NOAA GHCN-Daily",
           "error": "HTTPError 404"
         }
@@ -253,15 +293,23 @@
       "sources": [
         {
           "source": "AWC",
-          "n": 196
+          "n": 195
         },
         {
           "source": "IEM",
-          "n": 1596
+          "n": 1565
         },
         {
           "source": "Meteostat",
-          "n": 1076
+          "n": 1068
+        },
+        {
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
+        },
+        {
+          "source": "Meteostat",
+          "n": 0
         },
         {
           "source": "NOAA GHCNh",
@@ -272,22 +320,20 @@
           "error": "HTTPError 404"
         }
       ],
-      "sample_count": 2671,
-      "qc_days": 48,
+      "sample_count": 2632,
+      "qc_days": 49,
       "latest": {
-        "time": "2026-12-31T14:50:00+00:00",
+        "time": "2026-12-31T23:20:00+00:00",
         "values": {
-          "temp": 3.0,
-          "dwpt": -3.0,
-          "wspd": 7.41,
-          "wdir": 310.0,
-          "rhum": 64.67
+          "temp": -4.0,
+          "dwpt": -4.0,
+          "wspd": 3.7,
+          "rhum": 100.0
         },
         "sources": {
           "temp": "IEM/METAR",
           "dwpt": "IEM/METAR",
           "wspd": "IEM/METAR",
-          "wdir": "IEM/METAR",
           "rhum": "IEM/METAR"
         }
       },
@@ -326,18 +372,26 @@
         },
         {
           "source": "Meteostat",
-          "n": 336
+          "n": 334
         },
         {
           "source": "NOAA GHCNh",
-          "n": 336
+          "n": 334
+        },
+        {
+          "source": "Meteostat",
+          "n": 0
+        },
+        {
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
         },
         {
           "source": "NOAA GHCN-Daily",
           "error": "HTTPError 404"
         }
       ],
-      "sample_count": 336,
+      "sample_count": 334,
       "qc_days": 0,
       "latest": {
         "time": "2026-12-28T18:00:00+00:00",
@@ -378,18 +432,26 @@
       "sources": [
         {
           "source": "Meteostat",
-          "n": 921
+          "n": 919
         },
         {
           "source": "NOAA GHCNh",
-          "n": 921
+          "n": 919
+        },
+        {
+          "source": "Meteostat",
+          "n": 0
+        },
+        {
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
         },
         {
           "source": "NOAA GHCN-Daily",
-          "n_days": 81
+          "n_days": 80
         }
       ],
-      "sample_count": 921,
+      "sample_count": 919,
       "qc_days": 40,
       "latest": {
         "time": "2026-12-28T19:00:00+00:00",
@@ -448,14 +510,22 @@
         },
         {
           "source": "NOAA GHCNh",
-          "n": 337
+          "n": 335
+        },
+        {
+          "source": "Meteostat",
+          "error": "HTTPError 404"
+        },
+        {
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
         },
         {
           "source": "NOAA GHCN-Daily",
           "error": "HTTPError 404"
         }
       ],
-      "sample_count": 337,
+      "sample_count": 335,
       "qc_days": 0,
       "latest": {
         "time": "2026-12-28T18:00:00+00:00",
@@ -498,14 +568,22 @@
         },
         {
           "source": "NOAA GHCNh",
-          "n": 868
+          "n": 866
+        },
+        {
+          "source": "Meteostat",
+          "error": "HTTPError 404"
+        },
+        {
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
         },
         {
           "source": "NOAA GHCN-Daily",
           "error": "HTTPError 404"
         }
       ],
-      "sample_count": 868,
+      "sample_count": 866,
       "qc_days": 34,
       "latest": {
         "time": "2026-12-28T18:00:00+00:00",
@@ -544,7 +622,15 @@
       "sources": [
         {
           "source": "Meteostat",
-          "n": 877
+          "n": 875
+        },
+        {
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
+        },
+        {
+          "source": "Meteostat",
+          "n": 0
         },
         {
           "source": "NOAA GHCNh",
@@ -552,10 +638,10 @@
         },
         {
           "source": "NOAA GHCN-Daily",
-          "n_days": 82
+          "n_days": 81
         }
       ],
-      "sample_count": 877,
+      "sample_count": 875,
       "qc_days": 35,
       "latest": {
         "time": "2026-12-28T18:00:00+00:00",
@@ -593,7 +679,15 @@
       "sources": [
         {
           "source": "Meteostat",
-          "n": 927
+          "n": 925
+        },
+        {
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
+        },
+        {
+          "source": "Meteostat",
+          "n": 0
         },
         {
           "source": "NOAA GHCNh",
@@ -604,7 +698,7 @@
           "n_days": 0
         }
       ],
-      "sample_count": 927,
+      "sample_count": 925,
       "qc_days": 40,
       "latest": {
         "time": "2026-12-28T19:00:00+00:00",
@@ -653,6 +747,14 @@
           "error": "HTTPError 404"
         },
         {
+          "source": "Meteostat",
+          "error": "HTTPError 404"
+        },
+        {
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
+        },
+        {
           "source": "NOAA GHCN-Daily",
           "error": "HTTPError 404"
         }
@@ -675,6 +777,14 @@
       "metadata_end": "20250824",
       "scope": "regional search candidate",
       "sources": [
+        {
+          "source": "Meteostat",
+          "error": "HTTPError 404"
+        },
+        {
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
+        },
         {
           "source": "Meteostat",
           "error": "HTTPError 404"
@@ -714,6 +824,14 @@
           "error": "HTTPError 404"
         },
         {
+          "source": "Meteostat",
+          "error": "HTTPError 404"
+        },
+        {
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
+        },
+        {
           "source": "NOAA GHCN-Daily",
           "error": "HTTPError 404"
         }
@@ -735,6 +853,14 @@
       "scope": "Ankara public station",
       "metadata_source": "public station identifier; coordinates not verified",
       "sources": [
+        {
+          "source": "Meteostat",
+          "error": "HTTPError 404"
+        },
+        {
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
+        },
         {
           "source": "Meteostat",
           "error": "HTTPError 404"
@@ -774,6 +900,14 @@
           "error": "HTTPError 404"
         },
         {
+          "source": "Meteostat",
+          "error": "HTTPError 404"
+        },
+        {
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
+        },
+        {
           "source": "NOAA GHCN-Daily",
           "error": "HTTPError 404"
         }
@@ -795,6 +929,14 @@
       "scope": "Ankara public station",
       "metadata_source": "public station identifier; coordinates not verified",
       "sources": [
+        {
+          "source": "Meteostat",
+          "error": "HTTPError 404"
+        },
+        {
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
+        },
         {
           "source": "Meteostat",
           "error": "HTTPError 404"
@@ -834,6 +976,14 @@
           "error": "HTTPError 404"
         },
         {
+          "source": "Meteostat",
+          "error": "HTTPError 404"
+        },
+        {
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
+        },
+        {
           "source": "NOAA GHCN-Daily",
           "error": "HTTPError 404"
         }
@@ -855,6 +1005,14 @@
       "scope": "Ankara public station",
       "metadata_source": "public station identifier; coordinates not verified",
       "sources": [
+        {
+          "source": "Meteostat",
+          "error": "HTTPError 404"
+        },
+        {
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
+        },
         {
           "source": "Meteostat",
           "error": "HTTPError 404"
@@ -894,6 +1052,14 @@
           "error": "HTTPError 404"
         },
         {
+          "source": "Meteostat",
+          "error": "HTTPError 404"
+        },
+        {
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
+        },
+        {
           "source": "NOAA GHCN-Daily",
           "error": "HTTPError 404"
         }
@@ -915,6 +1081,14 @@
       "scope": "Ankara public station",
       "metadata_source": "public station identifier; coordinates not verified",
       "sources": [
+        {
+          "source": "Meteostat",
+          "error": "HTTPError 404"
+        },
+        {
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
+        },
         {
           "source": "Meteostat",
           "error": "HTTPError 404"
@@ -954,6 +1128,14 @@
           "error": "HTTPError 404"
         },
         {
+          "source": "Meteostat",
+          "error": "HTTPError 404"
+        },
+        {
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
+        },
+        {
           "source": "NOAA GHCN-Daily",
           "error": "HTTPError 404"
         }
@@ -975,6 +1157,14 @@
       "scope": "Ankara public station",
       "metadata_source": "public station identifier; coordinates not verified",
       "sources": [
+        {
+          "source": "Meteostat",
+          "error": "HTTPError 404"
+        },
+        {
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
+        },
         {
           "source": "Meteostat",
           "error": "HTTPError 404"
@@ -1014,6 +1204,14 @@
           "error": "HTTPError 404"
         },
         {
+          "source": "Meteostat",
+          "error": "HTTPError 404"
+        },
+        {
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
+        },
+        {
           "source": "NOAA GHCN-Daily",
           "error": "HTTPError 404"
         }
@@ -1035,6 +1233,14 @@
       "scope": "Ankara public station",
       "metadata_source": "public station identifier; coordinates not verified",
       "sources": [
+        {
+          "source": "Meteostat",
+          "error": "HTTPError 404"
+        },
+        {
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
+        },
         {
           "source": "Meteostat",
           "error": "HTTPError 404"
@@ -1074,6 +1280,14 @@
           "error": "HTTPError 404"
         },
         {
+          "source": "Meteostat",
+          "error": "HTTPError 404"
+        },
+        {
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
+        },
+        {
           "source": "NOAA GHCN-Daily",
           "error": "HTTPError 404"
         }
@@ -1095,6 +1309,14 @@
       "scope": "Ankara public station",
       "metadata_source": "public station identifier; coordinates not verified",
       "sources": [
+        {
+          "source": "Meteostat",
+          "error": "HTTPError 404"
+        },
+        {
+          "source": "NOAA GHCNh",
+          "error": "HTTPError 404"
+        },
         {
           "source": "Meteostat",
           "error": "HTTPError 404"
