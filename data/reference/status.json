@@ -1,102 +1,18 @@
 {
-  "checked_at": "2027-01-01T18:50:24.199860+03:00",
+  "checked_at": "2027-01-02T02:36:46.662435+03:00",
   "sources": [
-    {
-      "source": "ECMWF IFS cankaya",
-      "status": "retained"
-    },
-    {
-      "source": "ECMWF IFS 17130",
-      "status": "retained"
-    },
-    {
-      "source": "ECMWF IFS LTAC",
-      "status": "retained"
-    },
-    {
-      "source": "ECMWF AIFS cankaya",
-      "status": "retained"
-    },
-    {
-      "source": "ECMWF AIFS 17130",
-      "status": "retained"
-    },
-    {
-      "source": "ECMWF AIFS LTAC",
-      "status": "retained"
-    },
-    {
-      "source": "NOAA GFS cankaya",
-      "status": "retained"
-    },
-    {
-      "source": "NOAA GFS 17130",
-      "status": "retained"
-    },
-    {
-      "source": "NOAA GFS LTAC",
-      "status": "retained"
-    },
-    {
-      "source": "DWD ICON cankaya",
-      "status": "retained"
-    },
-    {
-      "source": "DWD ICON 17130",
-      "status": "retained"
-    },
-    {
-      "source": "DWD ICON LTAC",
-      "status": "retained"
-    },
-    {
-      "source": "CMC GEM cankaya",
-      "status": "retained"
-    },
-    {
-      "source": "CMC GEM 17130",
-      "status": "retained"
-    },
-    {
-      "source": "CMC GEM LTAC",
-      "status": "retained"
-    },
-    {
-      "source": "UKMO cankaya",
-      "status": "retained"
-    },
-    {
-      "source": "UKMO 17130",
-      "status": "retained"
-    },
-    {
-      "source": "UKMO LTAC",
-      "status": "retained"
-    },
-    {
-      "source": "Ensemble cankaya",
-      "status": "retained"
-    },
-    {
-      "source": "Ensemble 17130",
-      "status": "retained"
-    },
-    {
-      "source": "Ensemble LTAC",
-      "status": "retained"
-    },
     {
       "source": "IEM LTAC",
       "status": "available",
-      "days": 31,
-      "qc_days": 30,
-      "new_or_improved": 0
+      "days": 32,
+      "qc_days": 31,
+      "new_or_improved": 1
     },
     {
       "source": "AWC LTAC",
       "status": "available",
       "days": 4,
-      "qc_days": 3,
+      "qc_days": 4,
       "new_or_improved": 0
     }
   ]
