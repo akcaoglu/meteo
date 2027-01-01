@@ -1,0 +1,106 @@
+{
+  "model": "DWD ICON",
+  "point": "17130",
+  "retrieved_at": "2027-01-01T07:08:24.058323+03:00",
+  "run_initialized_at": null,
+  "kind": "prospective_live_api_snapshot",
+  "source_url": "https://open-meteo.com/",
+  "days": [
+    {
+      "date": "2027-01-01",
+      "lead": 0,
+      "tmin": -3.2,
+      "tmax": 6.2,
+      "rain_mm": 0.0,
+      "snow_cm": 0.0,
+      "wind_kmh": 4.1,
+      "gust_kmh": 8.3,
+      "wind_deg": 55.0,
+      "cloud": 22.0
+    },
+    {
+      "date": "2027-01-02",
+      "lead": 1,
+      "tmin": 0.1,
+      "tmax": 6.4,
+      "rain_mm": 0.0,
+      "snow_cm": 0.0,
+      "wind_kmh": 5.0,
+      "gust_kmh": 9.7,
+      "wind_deg": 49.0,
+      "cloud": 94.0
+    },
+    {
+      "date": "2027-01-03",
+      "lead": 2,
+      "tmin": 0.1,
+      "tmax": 10.3,
+      "rain_mm": 0.0,
+      "snow_cm": 0.0,
+      "wind_kmh": 5.5,
+      "gust_kmh": 11.2,
+      "wind_deg": 68.0,
+      "cloud": 58.0
+    },
+    {
+      "date": "2027-01-04",
+      "lead": 3,
+      "tmin": 0.2,
+      "tmax": 9.9,
+      "rain_mm": 0.4,
+      "snow_cm": 0.0,
+      "wind_kmh": 19.3,
+      "gust_kmh": 40.0,
+      "wind_deg": 128.0,
+      "cloud": 59.0
+    },
+    {
+      "date": "2027-01-05",
+      "lead": 4,
+      "tmin": 4.7,
+      "tmax": 8.3,
+      "rain_mm": 5.65,
+      "snow_cm": 0.0,
+      "wind_kmh": 18.8,
+      "gust_kmh": 39.6,
+      "wind_deg": 114.0,
+      "cloud": 96.0
+    },
+    {
+      "date": "2027-01-06",
+      "lead": 5,
+      "tmin": 3.0,
+      "tmax": 10.0,
+      "rain_mm": 1.9,
+      "snow_cm": 0.0,
+      "wind_kmh": 13.2,
+      "gust_kmh": 28.8,
+      "wind_deg": 67.0,
+      "cloud": 83.0
+    },
+    {
+      "date": "2027-01-07",
+      "lead": 6,
+      "tmin": 1.7,
+      "tmax": 7.6,
+      "rain_mm": 0.0,
+      "snow_cm": 0.0,
+      "wind_kmh": 15.0,
+      "gust_kmh": 33.1,
+      "wind_deg": 345.0,
+      "cloud": 82.0
+    },
+    {
+      "date": "2027-01-08",
+      "lead": 7,
+      "tmin": null,
+      "tmax": null,
+      "rain_mm": null,
+      "snow_cm": null,
+      "wind_kmh": null,
+      "gust_kmh": null,
+      "wind_deg": null,
+      "cloud": null
+    }
+  ]
+}

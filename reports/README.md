@@ -4,6 +4,10 @@ METEO deneysel, amatör bir meteoroloji projesidir. Resmi tahmin ve uyarılar i�
 
 [METEO web sitesi](https://meteo.akcaoglu.com/) · [Ana sayfa](../README.md)
 
+## Ocak 2027
+
+- [1 Ocak 2027](2027/01/2027-01-01.md)
+
 ## Aralık 2026
 
 - [31 Aralık 2026](2026/12/2026-12-31.md)

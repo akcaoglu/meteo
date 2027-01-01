@@ -1,18 +1,123 @@
 {
-  "checked_at": "2027-01-01T02:37:08.808806+03:00",
+  "checked_at": "2027-01-01T07:08:51.455427+03:00",
   "sources": [
+    {
+      "source": "ECMWF IFS cankaya",
+      "status": "available",
+      "days": 8
+    },
+    {
+      "source": "ECMWF IFS 17130",
+      "status": "available",
+      "days": 8
+    },
+    {
+      "source": "ECMWF IFS LTAC",
+      "status": "available",
+      "days": 8
+    },
+    {
+      "source": "ECMWF AIFS cankaya",
+      "status": "available",
+      "days": 8
+    },
+    {
+      "source": "ECMWF AIFS 17130",
+      "status": "available",
+      "days": 8
+    },
+    {
+      "source": "ECMWF AIFS LTAC",
+      "status": "available",
+      "days": 8
+    },
+    {
+      "source": "NOAA GFS cankaya",
+      "status": "available",
+      "days": 8
+    },
+    {
+      "source": "NOAA GFS 17130",
+      "status": "available",
+      "days": 8
+    },
+    {
+      "source": "NOAA GFS LTAC",
+      "status": "available",
+      "days": 8
+    },
+    {
+      "source": "DWD ICON cankaya",
+      "status": "available",
+      "days": 7
+    },
+    {
+      "source": "DWD ICON 17130",
+      "status": "available",
+      "days": 7
+    },
+    {
+      "source": "DWD ICON LTAC",
+      "status": "available",
+      "days": 7
+    },
+    {
+      "source": "CMC GEM cankaya",
+      "status": "available",
+      "days": 8
+    },
+    {
+      "source": "CMC GEM 17130",
+      "status": "available",
+      "days": 8
+    },
+    {
+      "source": "CMC GEM LTAC",
+      "status": "available",
+      "days": 8
+    },
+    {
+      "source": "UKMO cankaya",
+      "status": "available",
+      "days": 6
+    },
+    {
+      "source": "UKMO 17130",
+      "status": "available",
+      "days": 6
+    },
+    {
+      "source": "UKMO LTAC",
+      "status": "available",
+      "days": 6
+    },
+    {
+      "source": "Ensemble cankaya",
+      "status": "available",
+      "days": 3
+    },
+    {
+      "source": "Ensemble 17130",
+      "status": "available",
+      "days": 3
+    },
+    {
+      "source": "Ensemble LTAC",
+      "status": "available",
+      "days": 3
+    },
     {
       "source": "IEM LTAC",
       "status": "available",
-      "days": 32,
-      "qc_days": 31,
-      "new_or_improved": 1
+      "days": 31,
+      "qc_days": 30,
+      "new_or_improved": 0
     },
     {
       "source": "AWC LTAC",
       "status": "available",
       "days": 4,
-      "qc_days": 4,
+      "qc_days": 3,
       "new_or_improved": 0
     }
   ]
