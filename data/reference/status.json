@@ -1,110 +1,89 @@
 {
-  "checked_at": "2027-01-01T07:08:51.455427+03:00",
+  "checked_at": "2027-01-01T09:20:37.419694+03:00",
   "sources": [
     {
       "source": "ECMWF IFS cankaya",
-      "status": "available",
-      "days": 8
+      "status": "retained"
     },
     {
       "source": "ECMWF IFS 17130",
-      "status": "available",
-      "days": 8
+      "status": "retained"
     },
     {
       "source": "ECMWF IFS LTAC",
-      "status": "available",
-      "days": 8
+      "status": "retained"
     },
     {
       "source": "ECMWF AIFS cankaya",
-      "status": "available",
-      "days": 8
+      "status": "retained"
     },
     {
       "source": "ECMWF AIFS 17130",
-      "status": "available",
-      "days": 8
+      "status": "retained"
     },
     {
       "source": "ECMWF AIFS LTAC",
-      "status": "available",
-      "days": 8
+      "status": "retained"
     },
     {
       "source": "NOAA GFS cankaya",
-      "status": "available",
-      "days": 8
+      "status": "retained"
     },
     {
       "source": "NOAA GFS 17130",
-      "status": "available",
-      "days": 8
+      "status": "retained"
     },
     {
       "source": "NOAA GFS LTAC",
-      "status": "available",
-      "days": 8
+      "status": "retained"
     },
     {
       "source": "DWD ICON cankaya",
-      "status": "available",
-      "days": 7
+      "status": "retained"
     },
     {
       "source": "DWD ICON 17130",
-      "status": "available",
-      "days": 7
+      "status": "retained"
     },
     {
       "source": "DWD ICON LTAC",
-      "status": "available",
-      "days": 7
+      "status": "retained"
     },
     {
       "source": "CMC GEM cankaya",
-      "status": "available",
-      "days": 8
+      "status": "retained"
     },
     {
       "source": "CMC GEM 17130",
-      "status": "available",
-      "days": 8
+      "status": "retained"
     },
     {
       "source": "CMC GEM LTAC",
-      "status": "available",
-      "days": 8
+      "status": "retained"
     },
     {
       "source": "UKMO cankaya",
-      "status": "available",
-      "days": 6
+      "status": "retained"
     },
     {
       "source": "UKMO 17130",
-      "status": "available",
-      "days": 6
+      "status": "retained"
     },
     {
       "source": "UKMO LTAC",
-      "status": "available",
-      "days": 6
+      "status": "retained"
     },
     {
       "source": "Ensemble cankaya",
-      "status": "available",
-      "days": 3
+      "status": "retained"
     },
     {
       "source": "Ensemble 17130",
-      "status": "available",
-      "days": 3
+      "status": "retained"
     },
     {
       "source": "Ensemble LTAC",
-      "status": "available",
-      "days": 3
+      "status": "retained"
     },
     {
       "source": "IEM LTAC",
