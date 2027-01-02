@@ -1,0 +1,106 @@
+{
+  "model": "DWD ICON",
+  "point": "cankaya",
+  "retrieved_at": "2027-01-02T08:45:10.764708+03:00",
+  "run_initialized_at": null,
+  "kind": "prospective_live_api_snapshot",
+  "source_url": "https://open-meteo.com/",
+  "days": [
+    {
+      "date": "2027-01-02",
+      "lead": 0,
+      "tmin": -0.7,
+      "tmax": 5.9,
+      "rain_mm": 0.0,
+      "snow_cm": 0.0,
+      "wind_kmh": 4.6,
+      "gust_kmh": 8.6,
+      "wind_deg": 120.0,
+      "cloud": 86.0
+    },
+    {
+      "date": "2027-01-03",
+      "lead": 1,
+      "tmin": 0.0,
+      "tmax": 10.3,
+      "rain_mm": 0.0,
+      "snow_cm": 0.0,
+      "wind_kmh": 4.6,
+      "gust_kmh": 10.1,
+      "wind_deg": 136.0,
+      "cloud": 65.0
+    },
+    {
+      "date": "2027-01-04",
+      "lead": 2,
+      "tmin": -0.7,
+      "tmax": 9.3,
+      "rain_mm": 1.0,
+      "snow_cm": 0.0,
+      "wind_kmh": 13.3,
+      "gust_kmh": 27.7,
+      "wind_deg": 144.0,
+      "cloud": 58.0
+    },
+    {
+      "date": "2027-01-05",
+      "lead": 3,
+      "tmin": 6.4,
+      "tmax": 9.3,
+      "rain_mm": 0.6,
+      "snow_cm": 0.0,
+      "wind_kmh": 23.7,
+      "gust_kmh": 51.5,
+      "wind_deg": 144.0,
+      "cloud": 98.0
+    },
+    {
+      "date": "2027-01-06",
+      "lead": 4,
+      "tmin": 4.1,
+      "tmax": 8.5,
+      "rain_mm": 7.2,
+      "snow_cm": 0.0,
+      "wind_kmh": 17.5,
+      "gust_kmh": 34.2,
+      "wind_deg": 131.0,
+      "cloud": 99.0
+    },
+    {
+      "date": "2027-01-07",
+      "lead": 5,
+      "tmin": 1.1,
+      "tmax": 6.0,
+      "rain_mm": 1.2,
+      "snow_cm": 0.0,
+      "wind_kmh": 5.7,
+      "gust_kmh": 14.4,
+      "wind_deg": 304.0,
+      "cloud": 100.0
+    },
+    {
+      "date": "2027-01-08",
+      "lead": 6,
+      "tmin": null,
+      "tmax": null,
+      "rain_mm": null,
+      "snow_cm": null,
+      "wind_kmh": null,
+      "gust_kmh": null,
+      "wind_deg": null,
+      "cloud": null
+    },
+    {
+      "date": "2027-01-09",
+      "lead": 7,
+      "tmin": null,
+      "tmax": null,
+      "rain_mm": null,
+      "snow_cm": null,
+      "wind_kmh": null,
+      "gust_kmh": null,
+      "wind_deg": null,
+      "cloud": null
+    }
+  ]
+}

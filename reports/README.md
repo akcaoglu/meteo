@@ -6,6 +6,7 @@ METEO deneysel, amatör bir meteoroloji projesidir. Resmi tahmin ve uyarılar i�
 
 ## Ocak 2027
 
+- [2 Ocak 2027](2027/01/2027-01-02.md)
 - [1 Ocak 2027](2027/01/2027-01-01.md)
 
 ## Aralık 2026
